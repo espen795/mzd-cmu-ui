@@ -69,9 +69,9 @@ cp "$REPO/stock/v74/sm.conf" $R/jci/sm/sm.conf
 # stock .so's reconstrueren uit de GEPARKEERDE aa-payloads (1 byte terug) - cmu/modules/aa
 # bestaat niet meer (besluit 2026-12-02); parked/modules-aa is de bron.
 PARKED="$REPO/tests/fixtures/modules-aa"   # synthetic AA-module fixtures (no real binaries)
-cp "$PARKED/payload/svcjciusbmgr.so.patched" $R/jci/usbmgr/svcjciusbmgr.so
+cp "$PARKED/payload/svcjciusbmgr.so.stub" $R/jci/usbmgr/svcjciusbmgr.so
 printf '\012' | dd of=$R/jci/usbmgr/svcjciusbmgr.so bs=1 seek=$((0xbca27)) conv=notrunc 2>/dev/null
-cp "$PARKED/payload/blmjciaapa.so.patched" $R/jci/aapa/blmjciaapa.so
+cp "$PARKED/payload/blmjciaapa.so.stub" $R/jci/aapa/blmjciaapa.so
 printf '\001' | dd of=$R/jci/aapa/blmjciaapa.so bs=1 seek=$((0x653b4)) conv=notrunc 2>/dev/null
 # md5 asserts (stock moet kloppen)
 [ "$(md5sum $R/jci/usbmgr/svcjciusbmgr.so | cut -d' ' -f1)" = 413a2569b6528d11a00eb8773a60de80 ] || { echo "stock usbmgr md5 fout"; exit 1; }
@@ -96,6 +96,7 @@ mkdir -p "$R/data_persist/oemplus/guard/modules"
 for m in uitest aatest; do
   uk=ui; [ "$m" = aatest ] && uk=aa
   cp -r "$PARKED" "$R/data_persist/oemplus/guard/modules/$m"
+  for s in "$R/data_persist/oemplus/guard/modules/$m"/payload/*.stub; do mv "$s" "${s%.stub}.patched"; done
   sed -i -e "s/^name=NAMEPLACEHOLDER$/name=$m/" -e "s/^usbkey=.*/usbkey=$(echo $uk | tr a-z A-Z)/" "$R/data_persist/oemplus/guard/modules/$m/module.conf"
   # module.conf is nu gewzijigd -> MANIFEST.md5 opnieuw genereren zodat g_check_manifest groen is
   ( cd "$R/data_persist/oemplus/guard/modules/$m" && md5sum mod.sh aa-kit.sh module.conf payload/blmjciaapa.so.patched payload/svcjciusbmgr.so.patched > MANIFEST.md5 )
@@ -120,7 +121,7 @@ echo "x" > $R/data_persist/dev/aa/DISABLE_AAPA
 # backup van stock bestanden voor herstel na scenario's
 cp $R/jci/sm/sm.conf $R/data_persist/oemplus/guard/.sm-stock.conf
 mkdir -p $R/data_persist/oemplus/guard/.payload-stock
-cp "$PARKED/payload/svcjciusbmgr.so.patched" $R/data_persist/oemplus/guard/.payload-stock/
+cp "$PARKED/payload/svcjciusbmgr.so.stub" $R/data_persist/oemplus/guard/.payload-stock/svcjciusbmgr.so.patched
 # RONDE 2b: stock /jci/gui backup voor reset_env (uiterm/uib2 mounten over /jci/gui*)
 cp -r $R/jci/gui $R/data_persist/oemplus/guard/.gui-stock
 # SPLASH (2026-12-04): stock /jci/resources backup voor reset_env/reboot_keep (splash mount
@@ -131,6 +132,16 @@ cp -r $R/jci/resources $R/data_persist/oemplus/guard/.res-stock
 # STOCK -> in het harnas patchen we de STOCK/PATCH md5's van de module naar de placeholders).
 mkdir -p "$R/data_persist/oemplus/guard/modules"
 cp -r "$CMU/modules/uiterm" "$R/data_persist/oemplus/guard/modules/uiterm"
+# systemApp.js.patched is not shipped (stock file): build it from the stock dump if present,
+# otherwise use a synthetic placeholder (the harness only needs a distinct md5).
+UP="$R/data_persist/oemplus/guard/modules/uiterm/payload/systemApp.js.patched"
+if [ ! -f "$UP" ]; then
+  if [ -f "$REPO/stock/v74/jci/gui/apps/system/js/systemApp.js" ]; then
+    patch -s -o "$UP" "$REPO/stock/v74/jci/gui/apps/system/js/systemApp.js" "$CMU/modules/uiterm/payload/systemApp-terminal.diff"
+  else
+    printf '/* synthetic uiterm payload placeholder (harness only) */\n' > "$UP"
+  fi
+fi
 cp -r "$CMU/modules/uib2"   "$R/data_persist/oemplus/guard/modules/uib2"
 # SPLASH (2026-12-04): splash-module in de testroot (echte payload = fabrieks-ivf's, dus de
 # MANIFEST.md5 uit de repo klopt hier letterlijk; geen sed nodig - RES pad loopt via env)

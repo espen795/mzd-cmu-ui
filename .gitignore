@@ -35,3 +35,4 @@ stock/splash/
 guard/cmu/modules/uib2/payload/overlay/
 # guard test roots
 /tmp/guardv2-bb119/
+*.patched

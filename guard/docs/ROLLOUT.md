@@ -18,6 +18,8 @@ at 180 s; a shorter boot counts as a failure).
        modules/*/MANIFEST.md5 modules/*/mod.sh modules/*/module.conf modules/*/payload/* > GUARD.md5 )
    ```
    (payload/overlay/ itself is never committed to git - it is built per user.)
+   Build the Terminal payload from the same dump (stock file, not in git):
+   `sh guard/tools/make-uiterm-payload.sh stock/v74/jci/gui/apps/system/js/systemApp.js`
 3. Bundle: `tar -cf guard-cmu.tar cmu` + `find cmu -type f | sort | xargs md5sum > push.MD5SUMS`.
 4. Run the harness first: `sh guard/tests/run-bb119-tests.sh` (bb119 chroot, all scenarios
    must pass, 0 FAIL) and `node guard/tests/b2-static-node-test.js`.
