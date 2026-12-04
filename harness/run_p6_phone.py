@@ -44,7 +44,7 @@ Output:   harness/shots/p6-*.png + harness/RESULTS-V15-P6.json ; exit 1 bij fail
 """
 import os, sys, json, re
 HERE = os.path.dirname(os.path.abspath(__file__))
-B2H = os.path.join(HERE, "lib")
+B2H = os.path.join(os.path.dirname(os.path.abspath(__file__)), "lib")
 sys.path.insert(0, B2H)
 import hlib
 hlib.SHIM += ("\nObject.defineProperty(Element.prototype, 'currentStyle', { configurable: true,"
@@ -318,8 +318,8 @@ def main():
           {k: st[k] for k in ("app", "ctxt", "subCls")})
     # populateer de dialog zoals _populateDialogCtrl dat doet (contact + placeholder-foto)
     h.ev("""(function(){ var a = framework.getAppInstance('phone'); var t = a._currentContextTemplate;
-        if (t && t.dialog3Ctrl) t.dialog3Ctrl._setDialogConfig({contentStyle:'style04', text1:'Jan Jansen',
-          text2:'Mobiel +31 6 12345678', imagePath1:'common/images/icons/IcnContactImagePlaceholder_Active.png'}); })()""")
+        if (t && t.dialog3Ctrl) t.dialog3Ctrl._setDialogConfig({contentStyle:'style04', text1:'Test Contact',
+          text2:'Mobiel +31 6 00000000', imagePath1:'common/images/icons/IcnContactImagePlaceholder_Active.png'}); })()""")
     p.wait_for_timeout(400)
     on = h.ev(DLG_JS)
     p.screenshot(path=os.path.join(SHOTS, "p6-incoming-aan.png"))
@@ -375,7 +375,7 @@ def main():
           {"img1": img1, "content": content})
     check("S1 (H17): Style04_Image1 rond (border-radius 73px)", img1 and "73" in (img1[0].get("br") or ""), img1)
     h.ev("""(function(){ var a = framework.getAppInstance('phone'); var t = a._currentContextTemplate;
-        if (t && t.dialog3Ctrl) t.dialog3Ctrl._setDialogConfig({contentStyle:'style04', text1:'Jan Jansen',
+        if (t && t.dialog3Ctrl) t.dialog3Ctrl._setDialogConfig({contentStyle:'style04', text1:'Test Contact',
           text2:'Mobiel', imagePath1:'common/images/contacts/cto_12345.png'}); })()""")
     p.wait_for_timeout(300)
     on3 = h.ev(DLG_JS)
@@ -410,8 +410,8 @@ def main():
     goto(h, "phone", "CallWaiting", 3000)
     hide_panel(h)
     h.ev("""(function(){ var a = framework.getAppInstance('phone'); var t = a._currentContextTemplate;
-        if (t && t.dialog3Ctrl) t.dialog3Ctrl._setDialogConfig({contentStyle:'style04', text1:'Piet Pietersen',
-          text2:'Werk +31 20 1234567', imagePath1:'common/images/icons/IcnContactImagePlaceholder_Inactive.png'}); })()""")
+        if (t && t.dialog3Ctrl) t.dialog3Ctrl._setDialogConfig({contentStyle:'style04', text1:'Second Contact',
+          text2:'Werk +31 20 0000000', imagePath1:'common/images/icons/IcnContactImagePlaceholder_Inactive.png'}); })()""")
     p.wait_for_timeout(400)
     cw = h.ev(DLG_JS)
     p.screenshot(path=os.path.join(SHOTS, "p6-callwaiting-aan.png"))
@@ -449,8 +449,8 @@ def main():
     check("S3 ActiveCall: geladen met B2 (subCls=%s)" % st["subCls"], st["app"] == "phone" and st["ctxt"] == "ActiveCall" and st["subCls"] is True, {k: st[k] for k in ("app", "ctxt", "subCls")})
     # contact-data zoals de app ze zet (placeholder, want geen imagePath)
     h.ev("""(function(){ var a = framework.getAppInstance('phone'); var t = a._currentContextTemplate;
-        if (t && t.inCall2Ctrl) { t.inCall2Ctrl.setContact1Config({isActive: true, contactName: 'Jan Jansen',
-          phoneNumber: '+31 6 12345678', phoneType: 'Mobiel'}); t.inCall2Ctrl.setContact1ElapsedTime(83); } })()""")
+        if (t && t.inCall2Ctrl) { t.inCall2Ctrl.setContact1Config({isActive: true, contactName: 'Test Contact',
+          phoneNumber: '+31 6 00000000', phoneType: 'Mobiel'}); t.inCall2Ctrl.setContact1ElapsedTime(83); } })()""")
     p.wait_for_timeout(500)
     ic_on = h.ev(INCALL_JS)
     p.screenshot(path=os.path.join(SHOTS, "p6-activecall-aan.png"))
@@ -490,7 +490,7 @@ def main():
           {k: ic_off[k] for k in ("inCallBG", "activeBkg", "activePhone", "imgFrame")})
     # H17b InCall2: met echte foto blijft img zichtbaar
     h.ev("""(function(){ var a = framework.getAppInstance('phone'); var t = a._currentContextTemplate;
-        if (t && t.inCall2Ctrl) t.inCall2Ctrl.setContact1Config({isActive: true, contactName: 'Jan Jansen',
+        if (t && t.inCall2Ctrl) t.inCall2Ctrl.setContact1Config({isActive: true, contactName: 'Test Contact',
           imagePath: 'common/images/contacts/cto_999.png'}); })()""")
     p.wait_for_timeout(300)
     ic_foto = h.ev(INCALL_JS)
@@ -502,8 +502,8 @@ def main():
     goto(h, "phone", "ActiveCall1", 3200)
     hide_panel(h)
     h.ev("""(function(){ var a = framework.getAppInstance('phone'); var t = a._currentContextTemplate;
-        if (t && t.inCall2Ctrl) { t.inCall2Ctrl.setContact1Config({isActive: true, contactName: 'Jan Jansen', phoneNumber: '+31 6 1'});
-          t.inCall2Ctrl.setContact2Config({isActive: false, contactName: 'Piet Pietersen', phoneNumber: '+31 20 2'}); } })()""")
+        if (t && t.inCall2Ctrl) { t.inCall2Ctrl.setContact1Config({isActive: true, contactName: 'Test Contact', phoneNumber: '+31 6 0'});
+          t.inCall2Ctrl.setContact2Config({isActive: false, contactName: 'Second Contact', phoneNumber: '+31 20 0'}); } })()""")
     p.wait_for_timeout(500)
     ic4 = h.ev(INCALL_JS)
     p.screenshot(path=os.path.join(SHOTS, "p6-activecall1-aan.png"))

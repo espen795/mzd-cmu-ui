@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """v1.4-harnas punt 7 (ML4): SBN-zichtbaarheid met B2 aan -- reproduceert LIVE-LOG 2026-11-27:
 Common.js logde "Displaying new sbn" 3x (smsSMSAutoDownloadCompleteState 00:19:14,
-audiosettingsAmplifierVolumeSetting 00:22:39 + 00:25:04) maar de gebruiker zag GEEN banner.
+audiosettingsAmplifierVolumeSetting 00:22:39 + 00:25:04) maar the owner zag GEEN banner.
 
 Opzet = run_v14_bewaker.py. We sturen exact die SBN's via framework.common (dezelfde API als Common._displaySbn:
 startTimedSbn/showStateSbn met de bekende sbn-ids) op:
@@ -22,7 +22,7 @@ Output:   harness/RESULTS-V14-SBN.json + shots/v14-sbn-*.png ; exit 1 bij gefaal
 """
 import os, sys, json, re
 HERE = os.path.dirname(os.path.abspath(__file__))
-B2H = os.path.join(HERE, "lib")
+B2H = os.path.join(os.path.dirname(os.path.abspath(__file__)), "lib")
 sys.path.insert(0, B2H)
 import hlib
 hlib.SHIM += ("\nObject.defineProperty(Element.prototype, 'currentStyle', { configurable: true,"

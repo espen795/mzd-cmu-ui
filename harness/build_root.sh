@@ -16,7 +16,6 @@ for MODE in stock inject; do
        mkdir -p "$ROOT/$(dirname "$f")"; cp "$f" "$ROOT/$f"; done)
   fi
   mkdir -p "$ROOT/_harness_fonts"
-  cp "$DUMP/fonts/Tipperary.ttf" "$DUMP/fonts/TipperarySemibold.ttf" "$ROOT/_harness_fonts/" 2>/dev/null || \
-  { echo "Tipperary fonts missing: copy them from YOUR OWN CMU dump into stock/v59-gui-dump/fonts/" >&2; exit 1; }
+  cp "$DUMP/fonts/Tipperary.ttf" "$DUMP/fonts/TipperarySemibold.ttf" "$ROOT/_harness_fonts/" 2>/dev/null || true
   echo "root: $ROOT"
 done

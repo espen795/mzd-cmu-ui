@@ -1,0 +1,1479 @@
+{
+ "b2": true,
+ "time": {
+  "frame": [
+   {
+    "cls": "EcoStatusCtrl_iStop_Time_Frame",
+    "rect": [
+     236,
+     290,
+     328,
+     88
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "B2EcoTimeCard.png\")",
+    "color": "rgb(255, 255, 255)",
+    "fs": "12px",
+    "txt": "Tijd ActiefTotale tijd0m ",
+    "scrollH": 88,
+    "clientH": 88
+   }
+  ],
+  "value": [
+   {
+    "cls": "EcoStatusCtrl_iStop_Time_Value",
+    "rect": [
+     252,
+     324,
+     150,
+     44
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "none",
+    "color": "rgb(242, 243, 245)",
+    "fs": "40px",
+    "txt": "",
+    "scrollH": 44,
+    "clientH": 44
+   }
+  ],
+  "total": [
+   {
+    "cls": "EcoStatusCtrl_iStop_Time_TotalValue",
+    "rect": [
+     432,
+     332,
+     120,
+     32
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "none",
+    "color": "rgb(217, 221, 226)",
+    "fs": "28px",
+    "txt": "0m ",
+    "scrollH": 33,
+    "clientH": 32
+   }
+  ],
+  "title": [
+   {
+    "cls": "EcoStatusCtrl_iStop_Time_Title",
+    "rect": [
+     251,
+     293,
+     160,
+     35
+    ],
+    "disp": "block",
+    "vis": "hidden",
+    "bg": "none",
+    "color": "rgb(255, 255, 255)",
+    "fs": "28px",
+    "txt": "Tijd Actief",
+    "scrollH": 35,
+    "clientH": 35
+   }
+  ],
+  "totaltitle": [
+   {
+    "cls": "EcoStatusCtrl_iStop_Time_TotalTitle",
+    "rect": [
+     511,
+     293,
+     140,
+     35
+    ],
+    "disp": "block",
+    "vis": "hidden",
+    "bg": "none",
+    "color": "rgb(255, 255, 255)",
+    "fs": "28px",
+    "txt": "Totale tijd",
+    "scrollH": 35,
+    "clientH": 35
+   }
+  ],
+  "kpi": [
+   {
+    "cls": "EcoStatusCtrl_FuelEfficiency_Container",
+    "rect": [
+     612,
+     24,
+     176,
+     64
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "B2EcoKpiCard.png\")",
+    "color": "rgb(255, 255, 255)",
+    "fs": "12px",
+    "txt": "",
+    "scrollH": 64,
+    "clientH": 64
+   }
+  ],
+  "engine": [
+   {
+    "cls": "EcoStatusCtrl_iEloop_EngineGlow",
+    "rect": [
+     331,
+     193,
+     140,
+     172
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "B2EcoGlowOk.png\")",
+    "color": "rgb(255, 255, 255)",
+    "fs": "12px",
+    "txt": "",
+    "scrollH": 172,
+    "clientH": 172
+   }
+  ]
+ },
+ "error": {
+  "err": [
+   {
+    "cls": "EcoStatusCtrl_iStop_Error_Text",
+    "rect": [
+     236,
+     552,
+     364,
+     154
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "B2EcoErrorHead.png\")",
+    "color": "rgb(242, 243, 245)",
+    "fs": "24px",
+    "txt": "Kan niet worden geactiveerd.Draai stuurw",
+    "scrollH": 150,
+    "clientH": 150
+   }
+  ],
+  "l1": [
+   {
+    "cls": "EcoStatusCtrl_iStop_Error_Text_Line1",
+    "rect": [
+     254,
+     604,
+     296,
+     27
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "none",
+    "color": "rgb(154, 161, 170)",
+    "fs": "22px",
+    "txt": "Kan niet worden geactiveerd.",
+    "scrollH": 27,
+    "clientH": 27
+   }
+  ],
+  "l2": [
+   {
+    "cls": "EcoStatusCtrl_iStop_Error_Text_Line2",
+    "rect": [
+     254,
+     560,
+     296,
+     58
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "none",
+    "color": "rgb(242, 243, 245)",
+    "fs": "24px",
+    "txt": "Draai stuurwiel naar het midden.",
+    "scrollH": 58,
+    "clientH": 58
+   }
+  ],
+  "kpi": [
+   {
+    "cls": "EcoStatusCtrl_FuelEfficiency_Container",
+    "rect": [
+     612,
+     24,
+     176,
+     64
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "B2EcoKpiCard.png\")",
+    "color": "rgb(255, 255, 255)",
+    "fs": "12px",
+    "txt": "",
+    "scrollH": 64,
+    "clientH": 64
+   }
+  ]
+ },
+ "kpi_per_scherm": {
+  "ControlStatus": [
+   {
+    "cls": "EcoStatusCtrl_FuelEfficiency_Container",
+    "rect": [
+     612,
+     24,
+     176,
+     64
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "B2EcoKpiCard.png\")",
+    "color": "rgb(255, 255, 255)",
+    "fs": "12px",
+    "txt": "",
+    "scrollH": 64,
+    "clientH": 64
+   }
+  ],
+  "ControlStatus_ump": [
+   {
+    "cls": "EcoStatusCtrl_FuelEfficiency_Container",
+    "rect": [
+     612,
+     24,
+     176,
+     64
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "B2EcoKpiCard.png\")",
+    "color": "rgb(255, 255, 255)",
+    "fs": "12px",
+    "txt": "",
+    "scrollH": 64,
+    "clientH": 64
+   }
+  ],
+  "FuelConsumption": [
+   {
+    "cls": "FuelConsumptionCtrlFuelEfficiencyArea",
+    "rect": [
+     652,
+     64,
+     148,
+     420
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "none",
+    "color": "rgb(255, 255, 255)",
+    "fs": "12px",
+    "txt": "Gemiddeld(Deze reis)17.8km/LVolgend sche",
+    "scrollH": 420,
+    "clientH": 420
+   },
+   {
+    "cls": "FuelConsumptionCtrlFuelEfficiencyValue",
+    "rect": [
+     679,
+     261,
+     74,
+     45
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "none",
+    "color": "rgb(255, 255, 255)",
+    "fs": "40px",
+    "txt": "17.8",
+    "scrollH": 50,
+    "clientH": 45
+   }
+  ],
+  "FuelConsumption_ump": [
+   {
+    "cls": "FuelConsumptionCtrlFuelEfficiencyArea",
+    "rect": [
+     652,
+     64,
+     148,
+     420
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "none",
+    "color": "rgb(255, 255, 255)",
+    "fs": "12px",
+    "txt": "Gemiddeld(Deze reis)17.8km/LVolgend sche",
+    "scrollH": 420,
+    "clientH": 420
+   }
+  ],
+  "Effectiveness": [],
+  "Effectiveness_ump": [],
+  "EnergyFlow": [],
+  "EnergyFlow_ump": []
+ },
+ "fuel": {
+  "bars": [
+   {
+    "cls": "FuelConsumptionCtrlCDFEBarGraphCore",
+    "rect": [
+     316,
+     165,
+     21,
+     71
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "B2EcoBarNarrow.png\")",
+    "color": "rgb(255, 255, 255)",
+    "fs": "12px",
+    "txt": "",
+    "scrollH": 71,
+    "clientH": 71
+   },
+   {
+    "cls": "FuelConsumptionCtrlCDFEBarGraphCap",
+    "rect": [
+     316,
+     162,
+     21,
+     2
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "B2EcoBarCapNarrow.png\")",
+    "color": "rgb(255, 255, 255)",
+    "fs": "12px",
+    "txt": "",
+    "scrollH": 2,
+    "clientH": 2
+   },
+   {
+    "cls": "FuelConsumptionCtrlCDFEBarGraphCore",
+    "rect": [
+     339,
+     157,
+     21,
+     79
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "B2EcoBarNarrow.png\")",
+    "color": "rgb(255, 255, 255)",
+    "fs": "12px",
+    "txt": "",
+    "scrollH": 79,
+    "clientH": 79
+   },
+   {
+    "cls": "FuelConsumptionCtrlCDFEBarGraphCap",
+    "rect": [
+     339,
+     154,
+     21,
+     2
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "B2EcoBarCapNarrow.png\")",
+    "color": "rgb(255, 255, 255)",
+    "fs": "12px",
+    "txt": "",
+    "scrollH": 2,
+    "clientH": 2
+   },
+   {
+    "cls": "FuelConsumptionCtrlCDFEBarGraphCore",
+    "rect": [
+     362,
+     144,
+     21,
+     92
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "B2EcoBarNarrow.png\")",
+    "color": "rgb(255, 255, 255)",
+    "fs": "12px",
+    "txt": "",
+    "scrollH": 92,
+    "clientH": 92
+   },
+   {
+    "cls": "FuelConsumptionCtrlCDFEBarGraphCap",
+    "rect": [
+     362,
+     141,
+     21,
+     2
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "B2EcoBarCapNarrow.png\")",
+    "color": "rgb(255, 255, 255)",
+    "fs": "12px",
+    "txt": "",
+    "scrollH": 2,
+    "clientH": 2
+   },
+   {
+    "cls": "FuelConsumptionCtrlCDFEBarGraphCore",
+    "rect": [
+     385,
+     150,
+     21,
+     86
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "B2EcoBarNarrow.png\")",
+    "color": "rgb(255, 255, 255)",
+    "fs": "12px",
+    "txt": "",
+    "scrollH": 86,
+    "clientH": 86
+   },
+   {
+    "cls": "FuelConsumptionCtrlCDFEBarGraphCap",
+    "rect": [
+     385,
+     147,
+     21,
+     2
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "B2EcoBarCapNarrow.png\")",
+    "color": "rgb(255, 255, 255)",
+    "fs": "12px",
+    "txt": "",
+    "scrollH": 2,
+    "clientH": 2
+   },
+   {
+    "cls": "FuelConsumptionCtrlCDFEBarGraphCore",
+    "rect": [
+     408,
+     182,
+     21,
+     54
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "B2EcoBarNarrow.png\")",
+    "color": "rgb(255, 255, 255)",
+    "fs": "12px",
+    "txt": "",
+    "scrollH": 54,
+    "clientH": 54
+   },
+   {
+    "cls": "FuelConsumptionCtrlCDFEBarGraphCap",
+    "rect": [
+     408,
+     179,
+     21,
+     2
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "B2EcoBarCapNarrow.png\")",
+    "color": "rgb(255, 255, 255)",
+    "fs": "12px",
+    "txt": "",
+    "scrollH": 2,
+    "clientH": 2
+   },
+   {
+    "cls": "FuelConsumptionCtrlCDFEBarGraphCore",
+    "rect": [
+     431,
+     161,
+     21,
+     75
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "B2EcoBarNarrow.png\")",
+    "color": "rgb(255, 255, 255)",
+    "fs": "12px",
+    "txt": "",
+    "scrollH": 75,
+    "clientH": 75
+   },
+   {
+    "cls": "FuelConsumptionCtrlCDFEBarGraphCap",
+    "rect": [
+     431,
+     158,
+     21,
+     2
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "B2EcoBarCapNarrow.png\")",
+    "color": "rgb(255, 255, 255)",
+    "fs": "12px",
+    "txt": "",
+    "scrollH": 2,
+    "clientH": 2
+   },
+   {
+    "cls": "FuelConsumptionCtrlCDFEBarGraphCore",
+    "rect": [
+     454,
+     154,
+     21,
+     82
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "B2EcoBarNarrow.png\")",
+    "color": "rgb(255, 255, 255)",
+    "fs": "12px",
+    "txt": "",
+    "scrollH": 82,
+    "clientH": 82
+   },
+   {
+    "cls": "FuelConsumptionCtrlCDFEBarGraphCap",
+    "rect": [
+     454,
+     151,
+     21,
+     2
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "B2EcoBarCapNarrow.png\")",
+    "color": "rgb(255, 255, 255)",
+    "fs": "12px",
+    "txt": "",
+    "scrollH": 2,
+    "clientH": 2
+   },
+   {
+    "cls": "FuelConsumptionCtrlCDFEBarGraphCore",
+    "rect": [
+     477,
+     171,
+     21,
+     65
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "B2EcoBarNarrow.png\")",
+    "color": "rgb(255, 255, 255)",
+    "fs": "12px",
+    "txt": "",
+    "scrollH": 65,
+    "clientH": 65
+   },
+   {
+    "cls": "FuelConsumptionCtrlCDFEBarGraphCap",
+    "rect": [
+     477,
+     168,
+     21,
+     2
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "B2EcoBarCapNarrow.png\")",
+    "color": "rgb(255, 255, 255)",
+    "fs": "12px",
+    "txt": "",
+    "scrollH": 2,
+    "clientH": 2
+   },
+   {
+    "cls": "FuelConsumptionCtrlCDFEBarGraphCore",
+    "rect": [
+     500,
+     163,
+     21,
+     73
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "B2EcoBarNarrow.png\")",
+    "color": "rgb(255, 255, 255)",
+    "fs": "12px",
+    "txt": "",
+    "scrollH": 73,
+    "clientH": 73
+   },
+   {
+    "cls": "FuelConsumptionCtrlCDFEBarGraphCap",
+    "rect": [
+     500,
+     160,
+     21,
+     2
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "B2EcoBarCapNarrow.png\")",
+    "color": "rgb(255, 255, 255)",
+    "fs": "12px",
+    "txt": "",
+    "scrollH": 2,
+    "clientH": 2
+   },
+   {
+    "cls": "FuelConsumptionCtrlCDFEBarGraphCoreCurrent",
+    "rect": [
+     523,
+     175,
+     21,
+     61
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "B2EcoBarNarrow_Current.png\")",
+    "color": "rgb(255, 255, 255)",
+    "fs": "12px",
+    "txt": "",
+    "scrollH": 61,
+    "clientH": 61
+   },
+   {
+    "cls": "FuelConsumptionCtrlCDFEBarGraphCap",
+    "rect": [
+     523,
+     172,
+     21,
+     2
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "B2EcoBarCapNarrow.png\")",
+    "color": "rgb(255, 255, 255)",
+    "fs": "12px",
+    "txt": "",
+    "scrollH": 2,
+    "clientH": 2
+   },
+   {
+    "cls": "FuelConsumptionCtrlCDFEBarGraphCoreCurrent",
+    "rect": [
+     546,
+     236,
+     21,
+     0
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "B2EcoBarNarrow_Current.png\")",
+    "color": "rgb(255, 255, 255)",
+    "fs": "12px",
+    "txt": "",
+    "scrollH": 0,
+    "clientH": 0
+   },
+   {
+    "cls": "FuelConsumptionCtrlCDFEBarGraphCap",
+    "rect": [
+     546,
+     233,
+     21,
+     2
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "B2EcoBarCapNarrow.png\")",
+    "color": "rgb(255, 255, 255)",
+    "fs": "12px",
+    "txt": "",
+    "scrollH": 2,
+    "clientH": 2
+   },
+   {
+    "cls": "FuelConsumptionCtrlCDFEBarGraphCoreRight",
+    "rect": [
+     79,
+     236,
+     44,
+     0
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "B2EcoBarWide.png\")",
+    "color": "rgb(255, 255, 255)",
+    "fs": "12px",
+    "txt": "",
+    "scrollH": 0,
+    "clientH": 0
+   },
+   {
+    "cls": "FuelConsumptionCtrlCDFEBarGraphCapRight",
+    "rect": [
+     79,
+     233,
+     44,
+     2
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "B2EcoBarCapWide.png\")",
+    "color": "rgb(255, 255, 255)",
+    "fs": "12px",
+    "txt": "",
+    "scrollH": 2,
+    "clientH": 2
+   },
+   {
+    "cls": "FuelConsumptionCtrlCDFEBarGraphCoreRight",
+    "rect": [
+     126,
+     236,
+     44,
+     0
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "B2EcoBarWide.png\")",
+    "color": "rgb(255, 255, 255)",
+    "fs": "12px",
+    "txt": "",
+    "scrollH": 0,
+    "clientH": 0
+   },
+   {
+    "cls": "FuelConsumptionCtrlCDFEBarGraphCapRight",
+    "rect": [
+     126,
+     233,
+     44,
+     2
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "B2EcoBarCapWide.png\")",
+    "color": "rgb(255, 255, 255)",
+    "fs": "12px",
+    "txt": "",
+    "scrollH": 2,
+    "clientH": 2
+   },
+   {
+    "cls": "FuelConsumptionCtrlCDFEBarGraphCoreRight",
+    "rect": [
+     173,
+     236,
+     44,
+     0
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "B2EcoBarWide.png\")",
+    "color": "rgb(255, 255, 255)",
+    "fs": "12px",
+    "txt": "",
+    "scrollH": 0,
+    "clientH": 0
+   },
+   {
+    "cls": "FuelConsumptionCtrlCDFEBarGraphCapRight",
+    "rect": [
+     173,
+     233,
+     44,
+     2
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "B2EcoBarCapWide.png\")",
+    "color": "rgb(255, 255, 255)",
+    "fs": "12px",
+    "txt": "",
+    "scrollH": 2,
+    "clientH": 2
+   },
+   {
+    "cls": "FuelConsumptionCtrlCDFEBarGraphCoreRight",
+    "rect": [
+     220,
+     236,
+     44,
+     0
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "B2EcoBarWide.png\")",
+    "color": "rgb(255, 255, 255)",
+    "fs": "12px",
+    "txt": "",
+    "scrollH": 0,
+    "clientH": 0
+   },
+   {
+    "cls": "FuelConsumptionCtrlCDFEBarGraphCapRight",
+    "rect": [
+     220,
+     233,
+     44,
+     2
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "B2EcoBarCapWide.png\")",
+    "color": "rgb(255, 255, 255)",
+    "fs": "12px",
+    "txt": "",
+    "scrollH": 2,
+    "clientH": 2
+   },
+   {
+    "cls": "FuelConsumptionCtrlCDFEBarGraphCoreRight",
+    "rect": [
+     267,
+     149,
+     44,
+     87
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "B2EcoBarWide.png\")",
+    "color": "rgb(255, 255, 255)",
+    "fs": "12px",
+    "txt": "",
+    "scrollH": 87,
+    "clientH": 87
+   },
+   {
+    "cls": "FuelConsumptionCtrlCDFEBarGraphCapRight",
+    "rect": [
+     267,
+     146,
+     44,
+     2
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "B2EcoBarCapWide.png\")",
+    "color": "rgb(255, 255, 255)",
+    "fs": "12px",
+    "txt": "",
+    "scrollH": 2,
+    "clientH": 2
+   },
+   {
+    "cls": "FuelConsumptionCtrlCDFEBarGraphCoreRight",
+    "rect": [
+     314,
+     236,
+     44,
+     0
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "B2EcoBarWide.png\")",
+    "color": "rgb(255, 255, 255)",
+    "fs": "12px",
+    "txt": "",
+    "scrollH": 0,
+    "clientH": 0
+   },
+   {
+    "cls": "FuelConsumptionCtrlCDFEBarGraphCapRight",
+    "rect": [
+     314,
+     233,
+     44,
+     2
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "B2EcoBarCapWide.png\")",
+    "color": "rgb(255, 255, 255)",
+    "fs": "12px",
+    "txt": "",
+    "scrollH": 2,
+    "clientH": 2
+   },
+   {
+    "cls": "FuelConsumptionCtrlCFERBarGraphCore",
+    "rect": [
+     93,
+     361,
+     50,
+     72
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "B2EcoBarWide.png\")",
+    "color": "rgb(255, 255, 255)",
+    "fs": "12px",
+    "txt": "",
+    "scrollH": 72,
+    "clientH": 72
+   },
+   {
+    "cls": "FuelConsumptionCtrlCFERBarGraphCap",
+    "rect": [
+     93,
+     358,
+     50,
+     2
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "B2EcoBarCapWide.png\")",
+    "color": "rgb(255, 255, 255)",
+    "fs": "12px",
+    "txt": "",
+    "scrollH": 2,
+    "clientH": 2
+   },
+   {
+    "cls": "FuelConsumptionCtrlCFERBarGraphCore",
+    "rect": [
+     171,
+     359,
+     50,
+     74
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "B2EcoBarWide.png\")",
+    "color": "rgb(255, 255, 255)",
+    "fs": "12px",
+    "txt": "",
+    "scrollH": 74,
+    "clientH": 74
+   },
+   {
+    "cls": "FuelConsumptionCtrlCFERBarGraphCap",
+    "rect": [
+     171,
+     356,
+     50,
+     2
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "B2EcoBarCapWide.png\")",
+    "color": "rgb(255, 255, 255)",
+    "fs": "12px",
+    "txt": "",
+    "scrollH": 2,
+    "clientH": 2
+   },
+   {
+    "cls": "FuelConsumptionCtrlCFERBarGraphCore",
+    "rect": [
+     249,
+     365,
+     50,
+     68
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "B2EcoBarWide.png\")",
+    "color": "rgb(255, 255, 255)",
+    "fs": "12px",
+    "txt": "",
+    "scrollH": 68,
+    "clientH": 68
+   },
+   {
+    "cls": "FuelConsumptionCtrlCFERBarGraphCap",
+    "rect": [
+     249,
+     362,
+     50,
+     2
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "B2EcoBarCapWide.png\")",
+    "color": "rgb(255, 255, 255)",
+    "fs": "12px",
+    "txt": "",
+    "scrollH": 2,
+    "clientH": 2
+   },
+   {
+    "cls": "FuelConsumptionCtrlCFERBarGraphCore",
+    "rect": [
+     327,
+     362,
+     50,
+     71
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "B2EcoBarWide.png\")",
+    "color": "rgb(255, 255, 255)",
+    "fs": "12px",
+    "txt": "",
+    "scrollH": 71,
+    "clientH": 71
+   },
+   {
+    "cls": "FuelConsumptionCtrlCFERBarGraphCap",
+    "rect": [
+     327,
+     359,
+     50,
+     2
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "B2EcoBarCapWide.png\")",
+    "color": "rgb(255, 255, 255)",
+    "fs": "12px",
+    "txt": "",
+    "scrollH": 2,
+    "clientH": 2
+   },
+   {
+    "cls": "FuelConsumptionCtrlCFERBarGraphCore",
+    "rect": [
+     405,
+     368,
+     50,
+     65
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "B2EcoBarWide.png\")",
+    "color": "rgb(255, 255, 255)",
+    "fs": "12px",
+    "txt": "",
+    "scrollH": 65,
+    "clientH": 65
+   },
+   {
+    "cls": "FuelConsumptionCtrlCFERBarGraphCap",
+    "rect": [
+     405,
+     365,
+     50,
+     2
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "B2EcoBarCapWide.png\")",
+    "color": "rgb(255, 255, 255)",
+    "fs": "12px",
+    "txt": "",
+    "scrollH": 2,
+    "clientH": 2
+   },
+   {
+    "cls": "FuelConsumptionCtrlCFERBarGraphCore",
+    "rect": [
+     483,
+     433,
+     50,
+     0
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "B2EcoBarWide.png\")",
+    "color": "rgb(255, 255, 255)",
+    "fs": "12px",
+    "txt": "",
+    "scrollH": 0,
+    "clientH": 0
+   },
+   {
+    "cls": "FuelConsumptionCtrlCFERBarGraphCap",
+    "rect": [
+     483,
+     430,
+     50,
+     2
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "B2EcoBarCapWide.png\")",
+    "color": "rgb(255, 255, 255)",
+    "fs": "12px",
+    "txt": "",
+    "scrollH": 2,
+    "clientH": 2
+   },
+   {
+    "cls": "FuelConsumptionCtrlCFERBarGraphCoreCurrent",
+    "rect": [
+     483,
+     432,
+     50,
+     0
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "B2EcoBarWide_Current.png\")",
+    "color": "rgb(255, 255, 255)",
+    "fs": "12px",
+    "txt": "",
+    "scrollH": 0,
+    "clientH": 0
+   },
+   {
+    "cls": "FuelConsumptionCtrlCFERBarGraphCap",
+    "rect": [
+     483,
+     429,
+     50,
+     2
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "B2EcoBarCapWide.png\")",
+    "color": "rgb(255, 255, 255)",
+    "fs": "12px",
+    "txt": "",
+    "scrollH": 2,
+    "clientH": 2
+   }
+  ],
+  "effarea": [
+   {
+    "cls": "FuelConsumptionCtrlFuelEfficiencyArea",
+    "rect": [
+     652,
+     64,
+     148,
+     420
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "none",
+    "color": "rgb(255, 255, 255)",
+    "fs": "12px",
+    "txt": "Gemiddeld(Deze reis)17.8km/LVolgend sche",
+    "scrollH": 420,
+    "clientH": 420
+   },
+   {
+    "cls": "FuelConsumptionCtrlFuelEfficiencyTitle",
+    "rect": [
+     648,
+     194,
+     148,
+     35
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "none",
+    "color": "rgb(255, 255, 255)",
+    "fs": "27px",
+    "txt": "Gemiddeld",
+    "scrollH": 35,
+    "clientH": 35
+   },
+   {
+    "cls": "FuelConsumptionCtrlFuelEfficiencyThisDrive",
+    "rect": [
+     648,
+     229,
+     148,
+     30
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "none",
+    "color": "rgb(255, 255, 255)",
+    "fs": "27px",
+    "txt": "(Deze reis)",
+    "scrollH": 32,
+    "clientH": 30
+   },
+   {
+    "cls": "FuelConsumptionCtrlFuelEfficiencyValue",
+    "rect": [
+     679,
+     261,
+     74,
+     45
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "none",
+    "color": "rgb(255, 255, 255)",
+    "fs": "40px",
+    "txt": "17.8",
+    "scrollH": 50,
+    "clientH": 45
+   },
+   {
+    "cls": "FuelConsumptionCtrlFuelEfficiencyUnit",
+    "rect": [
+     666,
+     302,
+     120,
+     35
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "none",
+    "color": "rgb(255, 255, 255)",
+    "fs": "28px",
+    "txt": "km/L",
+    "scrollH": 35,
+    "clientH": 35
+   }
+  ],
+  "kpi": [],
+  "clock": [
+   {
+    "cls": "StatusBarCtrlClock",
+    "rect": [
+     674,
+     1,
+     114,
+     62
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "none",
+    "color": "rgb(232, 234, 238)",
+    "fs": "32px",
+    "txt": "10:09",
+    "scrollH": 62,
+    "clientH": 62
+   }
+  ]
+ },
+ "effect": {
+  "ctrl": [
+   {
+    "cls": "EcoEffectCtrl",
+    "rect": [
+     10,
+     64,
+     780,
+     421
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "Effectiveness_Bg.png\")",
+    "color": "rgb(255, 255, 255)",
+    "fs": "12px",
+    "txt": "% i\u2011stop ON (Deze reis)i\u2011stop ON03m 34sG",
+    "scrollH": 421,
+    "clientH": 421
+   }
+  ],
+  "trees": [
+   {
+    "cls": "treeBackground",
+    "rect": [
+     319,
+     347,
+     148,
+     85
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "SmallTree_Bg.png\")",
+    "color": "rgb(255, 255, 255)",
+    "fs": "12px",
+    "txt": "",
+    "scrollH": 85,
+    "clientH": 85
+   },
+   {
+    "cls": "tree",
+    "rect": [
+     327,
+     350,
+     48,
+     74
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "B2EcoTree_03_sm.png\")",
+    "color": "rgb(255, 255, 255)",
+    "fs": "12px",
+    "txt": "",
+    "scrollH": 74,
+    "clientH": 74
+   },
+   {
+    "cls": "treeValue",
+    "rect": [
+     380,
+     386,
+     100,
+     45
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "none",
+    "color": "rgb(255, 255, 255)",
+    "fs": "40px",
+    "txt": "x3",
+    "scrollH": 50,
+    "clientH": 45
+   },
+   {
+    "cls": "treeWithTwoLeaves",
+    "rect": [
+     186,
+     355,
+     91,
+     98
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "B2EcoTree_01.png\")",
+    "color": "rgb(255, 255, 255)",
+    "fs": "12px",
+    "txt": "",
+    "scrollH": 98,
+    "clientH": 98
+   }
+  ],
+  "percent": [
+   {
+    "cls": "",
+    "rect": [
+     174,
+     124,
+     123,
+     148
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "MeterWheel.png\")",
+    "color": "rgb(45, 45, 45)",
+    "fs": "38px",
+    "txt": "",
+    "scrollH": 148,
+    "clientH": 148
+   },
+   {
+    "cls": "percentDiv",
+    "rect": [
+     260,
+     189,
+     24,
+     26
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "MeterWheel_Percentage.png\")",
+    "color": "rgb(255, 255, 255)",
+    "fs": "20px",
+    "txt": "",
+    "scrollH": 26,
+    "clientH": 26
+   }
+  ],
+  "times": [
+   {
+    "cls": "iStopValues",
+    "rect": [
+     160,
+     64,
+     120,
+     210
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "none",
+    "color": "rgb(255, 255, 255)",
+    "fs": "12px",
+    "txt": "% i\u2011stop ON (Deze reis)",
+    "scrollH": 210,
+    "clientH": 210
+   },
+   {
+    "cls": "timeValues",
+    "rect": [
+     280,
+     64,
+     510,
+     210
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "none",
+    "color": "rgb(255, 255, 255)",
+    "fs": "12px",
+    "txt": "i\u2011stop ON03m 34sGestopt15m 31s",
+    "scrollH": 210,
+    "clientH": 210
+   },
+   {
+    "cls": "actualTimeValue",
+    "rect": [
+     519,
+     146,
+     210,
+     45
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "none",
+    "color": "rgb(255, 255, 255)",
+    "fs": "40px",
+    "txt": "03m 34s",
+    "scrollH": 65,
+    "clientH": 45
+   },
+   {
+    "cls": "stopTimeValue",
+    "rect": [
+     519,
+     201,
+     210,
+     45
+    ],
+    "disp": "block",
+    "vis": "visible",
+    "bg": "none",
+    "color": "rgb(255, 255, 255)",
+    "fs": "40px",
+    "txt": "15m 31s",
+    "scrollH": 65,
+    "clientH": 45
+   }
+  ]
+ },
+ "tpms": [
+  {
+   "cls": "B2EcoTpmsL B2EcoTpmsL_LowPulse",
+   "rect": [
+    0,
+    64,
+    800,
+    416
+   ],
+   "disp": "block",
+   "vis": "visible",
+   "bg": "B2EcoTpmsL_LowPulse.png\")",
+   "color": "rgb(255, 255, 255)",
+   "fs": "12px",
+   "txt": "",
+   "scrollH": 416,
+   "clientH": 416
+  },
+  {
+   "cls": "B2EcoTpmsR B2EcoTpmsR_LowPulse",
+   "rect": [
+    0,
+    64,
+    800,
+    416
+   ],
+   "disp": "block",
+   "vis": "visible",
+   "bg": "B2EcoTpmsR_LowPulse.png\")",
+   "color": "rgb(255, 255, 255)",
+   "fs": "12px",
+   "txt": "",
+   "scrollH": 416,
+   "clientH": 416
+  }
+ ],
+ "missing": [
+  "data/integration/developer_mode_GuiConfig.js"
+ ],
+ "pageerrors": []
+}

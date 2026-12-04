@@ -19,7 +19,7 @@ Gebruik:  sh harness/build_root.sh && python3 harness/run_inject.py   -> harness
 """
 import os, sys, json, re
 HERE = os.path.dirname(os.path.abspath(__file__))
-B2H = os.path.join(HERE, "lib")  # hlib.py blijft uit b2-v1
+B2H = os.path.join(os.path.dirname(os.path.abspath(__file__)), "lib")
 sys.path.insert(0, B2H)
 from hlib import Harness
 

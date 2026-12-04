@@ -3,7 +3,7 @@
 # Schrijft alleen een regel in /data_persist/oemplus-test/injectv15-sessie.log. Geen smctl, geen kill.
 # Na de reboot draait de GUI weer uit /jci/gui (fabriek). Daarna: wachten op AA-guard, stap0_v74.sh 5d, revert_inject.sh.
 # Gebruik: sh terug_inject.sh            (umount + reboot)
-#          sh terug_inject.sh geen-reboot (alleen umount + log; reboot doet de gebruiker: Mute+Navi 10 s)
+#          sh terug_inject.sh geen-reboot (alleen umount + log; reboot doet the owner: Mute+Navi 10 s)
 BASE=/data_persist/oemplus-test
 SLOG=$BASE/injectv15-sessie.log
 bootid() { cat /proc/sys/kernel/random/boot_id 2>/dev/null || grep '^btime' /proc/stat | cut -d' ' -f2; }
@@ -16,7 +16,7 @@ fi
 echo "$B terug uptime=$(cut -d' ' -f1 /proc/uptime)" >> "$SLOG"
 sync
 if [ "$1" = geen-reboot ]; then
-  echo "Geen reboot door het script: de gebruiker nu Mute+Navi 10 s (verplicht voor rijden; eco-template/B2 zit nog in Opera-RAM)."
+  echo "Geen reboot door het script: the owner nu Mute+Navi 10 s (verplicht voor rijden; eco-template/B2 zit nog in Opera-RAM)."
   exit 0
 fi
 echo "REBOOT nu. Daarna: contact aan laten, wachten tot aa_wacht.sh OK (>= 480 s), dan draaiboek stap 9."

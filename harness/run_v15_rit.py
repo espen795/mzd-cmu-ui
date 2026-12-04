@@ -9,7 +9,7 @@ Output:   harness/RESULTS-V15-RIT.json + shots/v15-rit-*.png ; exit 1 bij fail.
 """
 import os, sys, json, re, subprocess, time, socket
 HERE = os.path.dirname(os.path.abspath(__file__))
-B2H = os.path.join(HERE, "lib")
+B2H = os.path.join(os.path.dirname(os.path.abspath(__file__)), "lib")
 sys.path.insert(0, B2H)
 import hlib
 hlib.SHIM += ("\nObject.defineProperty(Element.prototype, 'currentStyle', { configurable: true,"
@@ -458,7 +458,7 @@ def main():
             p.wait_for_timeout(1500)
             pan = h.ev(PANEL_JS)
             body = pan.get("bodyText") or ""
-            # besluit de gebruiker (review v1.5): rijdend GEEN rustscherm-lock -> zelfde pagina's met cijfers, doorscrollen mag
+            # besluit by the owner (review v1.5): rijdend GEEN rustscherm-lock -> zelfde pagina's met cijfers, doorscrollen mag
             check("R4[rijdend]: B2DriveDriving (alleen gedempte titel), titel != 'Rit loopt', WEL cijfers in body",
                   "B2DriveDriving" in (pan.get("cls") or "") and pan.get("title") != "Rit loopt" and re.search(r"\d", body)
                   and "Details bij stilstand" not in body, {"cls": pan.get("cls"), "title": pan.get("title"), "body": body[:80]})

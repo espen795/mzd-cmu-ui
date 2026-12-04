@@ -14,7 +14,7 @@ Output:   harness/RESULTS-V15-TERMINAL.json + shots/v15-term-*.png ; exit 1 bij 
 """
 import os, sys, json, re
 HERE = os.path.dirname(os.path.abspath(__file__))
-B2H = os.path.join(HERE, "lib")
+B2H = os.path.join(os.path.dirname(os.path.abspath(__file__)), "lib")
 sys.path.insert(0, B2H)
 import hlib
 hlib.SHIM += ("\nObject.defineProperty(Element.prototype, 'currentStyle', { configurable: true,"

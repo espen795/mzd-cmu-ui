@@ -17,28 +17,48 @@ from PIL import Image, ImageDraw
 from _lib import OUT, SS, RED, WHITE, LIGHT, INK, canvas, done, red_bar
 
 
+# M1/m5 (v1.5.1, 2026-11-30, review REVIEW-V151-A1A2-opus.md): paneelkleur bewust gekozen.
+# Scrim = #030405 (donker, code SCRIM_RGB) 100 %; paneel = ONTWERPKLEUR #1c1d1e (scrim + ~10 % wit,
+# de bedoelde "glas"-kleur van het v1.4-ontwerp) 100 % dekkend -- NIET wit alpha 10: ImageDraw
+# VERVANGT pixels (geen alpha-blending), dus een fill=(255,255,255,10) op het scrim maakte het paneel
+# alpha 10 i.p.v. "scrim + 10 % wit" (root cause van de doorzichtige popups, zie M1). Paneel en rand
+# worden op een EIGEN laag getekend en met Image.alpha_composite over het scrim gecomposit, zodat de
+# afronding/anti-alias van de rand (1-3 px) ook dekkend is (m1).
+SCRIM_RGB = (3, 4, 5)          # #030405 (buiten paneel / Fs boven 64 px)
+PANEL_RGB = (0x1C, 0x1D, 0x1E)  # #1c1d1e ontwerpkleur paneel (scrim + ~10 % wit)
+PANEL_EDGE = (255, 255, 255, 26)  # glas-rand, alpha-composit over het paneel
+
+
+def _dialog_layer(w, h, box, radius, top_free=0):
+    """Eigen RGBA-laag voor scrim+paneel+rand, te compositen over de basis.
+    m1 (eindreview): de outline wordt op een EIGEN transparante laag getekend en DAARNA
+    alpha-composit over de paneellaag -- ImageDraw-outline VERVANGT pixels, dus anders
+    bleef een 1-3 px ring alpha ~26 (semi-transparant, onderliggend scherm scheen door)."""
+    layer = Image.new("RGBA", (w * SS, h * SS), (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    d.rectangle([0, top_free * SS, w * SS - 1, h * SS - 1], fill=SCRIM_RGB + (255,))
+    d.rounded_rectangle(box, radius=radius * SS, fill=PANEL_RGB + (255,))
+    edge = Image.new("RGBA", (w * SS, h * SS), (0, 0, 0, 0))
+    de = ImageDraw.Draw(edge)
+    de.rounded_rectangle(box, radius=radius * SS, outline=PANEL_EDGE, width=SS)
+    return Image.alpha_composite(layer, edge)
+
+
 def dialog_bg():
     """B2DialogBg.png 800x416: paneel x 70-730, y 10-406, radius 16.
-     * v1.4 (live 27-11 v13-sysinfo.png): de oude PNG had een paneel van wit alpha 10 -> de dialoog-achtergrond
-     * liet de ONDERLIGGENDE lijst doorschijnen (tekst "OS-versie..." liep over "Overeenkomsten en rechten").
-     * Fix: dekkend donker vlak (bg #030405, alpha 255) over het hele 800x416, met het lichtere paneel
-     * (wit 10% + rand 26%) erbovenop -- net als OEM DialogBG_Style01 (alpha 247 in het midden) maar dan
-     * echt dekkend. Buiten het paneel blijft de PNG transparant zodat de hoeken van het scherm de
-     * B2-achtergrond (B2SubBg) tonen. Fullscreen-variant idem binnen y 74..470."""
+     * v1.4 (live 27-11 v13-sysinfo.png): paneel was wit alpha 10 -> dialoog liet de onderliggende lijst
+     * doorschijnen. v1.5.1 M1: paneel DEKKEND in de ontwerpkleur #1c1d1e (alpha 255), rand glas 26 %
+     * alpha-composit erboven (ook de 1-3 px afronding dekkend). Scrim #030405 dekt het hele vlak.
+     * Buiten het paneel blijft de PNG transparant (hoeken tonen B2SubBg). Fullscreen-variant idem
+     * binnen y 74..470, bovenste 64 px vrij (statusbalk)."""
     w, h = 800, 416
-    im = canvas(w, h); d = ImageDraw.Draw(im)
-    d.rectangle([0, 0, w * SS - 1, h * SS - 1], fill=(3, 4, 5, 255))          # dekkend scrim
-    box = [70 * SS, 10 * SS, 730 * SS, 406 * SS]
-    d.rounded_rectangle(box, radius=16 * SS, fill=(255, 255, 255, 10))
-    d.rounded_rectangle(box, radius=16 * SS, outline=(255, 255, 255, 26), width=SS)
+    im = canvas(w, h)
+    im = Image.alpha_composite(im, _dialog_layer(w, h, [70 * SS, 10 * SS, 730 * SS, 406 * SS], 16))
     done(im, "B2DialogBg.png", w, h)
     # fullscreen-variant (Dialog3CtrlFs / .TemplateFull, 800x480): paneel binnen y 74..470 (64 px banner vrij)
     w, h = 800, 480
-    im = canvas(w, h); d = ImageDraw.Draw(im)
-    d.rectangle([0, 64 * SS, w * SS - 1, h * SS - 1], fill=(3, 4, 5, 255))      # dekkend onder de banner
-    box = [70 * SS, 74 * SS, 730 * SS, 470 * SS]
-    d.rounded_rectangle(box, radius=16 * SS, fill=(255, 255, 255, 10))
-    d.rounded_rectangle(box, radius=16 * SS, outline=(255, 255, 255, 26), width=SS)
+    im = canvas(w, h)
+    im = Image.alpha_composite(im, _dialog_layer(w, h, [70 * SS, 74 * SS, 730 * SS, 470 * SS], 16, top_free=64))
     done(im, "B2DialogBgFs.png", w, h)
     # titel-scheiding 664x1 (titel-breedte binnen het paneel; fade aan beide kanten, wit 14%)
     sep = Image.new("RGBA", (664, 1), (0, 0, 0, 0)); p = sep.load()

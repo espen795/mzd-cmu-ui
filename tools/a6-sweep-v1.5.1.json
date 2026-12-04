@@ -1,0 +1,3318 @@
+{
+ "grens_pct": 90.0,
+ "resultaten": [
+  {
+   "file": "B2ArtFrame.png",
+   "dir": "images",
+   "size": [
+    146,
+    146
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 0.0,
+   "category": "ACHTERGROND",
+   "flag": true
+  },
+  {
+   "file": "B2EcoMeterCard.png",
+   "dir": "images",
+   "size": [
+    123,
+    148
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 0.0,
+   "category": "ACHTERGROND",
+   "flag": true
+  },
+  {
+   "file": "B2Key75x59_En.png",
+   "dir": "images",
+   "size": [
+    75,
+    59
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 20.0,
+   "category": "ACHTERGROND",
+   "flag": true
+  },
+  {
+   "file": "B2ListSep.png",
+   "dir": "images",
+   "size": [
+    732,
+    2
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 7.9,
+   "category": "ACHTERGROND",
+   "flag": true
+  },
+  {
+   "file": "B2StatusBarBg.png",
+   "dir": "images",
+   "size": [
+    800,
+    64
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 0.0,
+   "category": "ACHTERGROND",
+   "flag": true
+  },
+  {
+   "file": "B2TabsBg.png",
+   "dir": "images",
+   "size": [
+    747,
+    70
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 0.0,
+   "category": "ACHTERGROND",
+   "flag": true
+  },
+  {
+   "file": "B2TitleBg.png",
+   "dir": "images",
+   "size": [
+    730,
+    69
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 0.0,
+   "category": "ACHTERGROND",
+   "flag": true
+  },
+  {
+   "file": "B2EcoTimeCard.png",
+   "dir": "images",
+   "size": [
+    328,
+    88
+   ],
+   "content_dekking_pct": 4.8,
+   "content_pct_ge200": 98.8,
+   "content_alpha_mean": 223.7,
+   "category": "ACHTERGROND",
+   "flag": true
+  },
+  {
+   "file": "B2EcoKpiCard.png",
+   "dir": "images",
+   "size": [
+    176,
+    64
+   ],
+   "content_dekking_pct": 5.6,
+   "content_pct_ge200": 99.8,
+   "content_alpha_mean": 206.6,
+   "category": "ACHTERGROND",
+   "flag": true
+  },
+  {
+   "file": "B2Btn150_Ds.png",
+   "dir": "images",
+   "size": [
+    150,
+    100
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 10.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2Btn150_En.png",
+   "dir": "images",
+   "size": [
+    150,
+    100
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 20.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2Btn150_Focus.png",
+   "dir": "images",
+   "size": [
+    150,
+    100
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 41.2,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2Btn150_Hit.png",
+   "dir": "images",
+   "size": [
+    150,
+    100
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 66.2,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2BtnBack_Ds.png",
+   "dir": "images",
+   "size": [
+    94,
+    416
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 1.7,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2BtnBack_Hit.png",
+   "dir": "images",
+   "size": [
+    94,
+    416
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 6.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2BtnFldrUp_Ds.png",
+   "dir": "images",
+   "size": [
+    94,
+    416
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 3.2,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2BtnFldrUp_Hit.png",
+   "dir": "images",
+   "size": [
+    94,
+    416
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 6.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2CallBtn2_Ds.png",
+   "dir": "images",
+   "size": [
+    330,
+    80
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 16.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2CallBtn3_Ds.png",
+   "dir": "images",
+   "size": [
+    220,
+    80
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 16.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2CallCard.png",
+   "dir": "images",
+   "size": [
+    774,
+    134
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 14.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2Check_Off_Ds.png",
+   "dir": "images",
+   "size": [
+    53,
+    53
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 5.1,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2Check_Off_En.png",
+   "dir": "images",
+   "size": [
+    53,
+    53
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 13.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2Check_On_Ds.png",
+   "dir": "images",
+   "size": [
+    53,
+    53
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 99.9,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2DialKey_En.png",
+   "dir": "images",
+   "size": [
+    126,
+    79
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 20.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2DialKey_Focus.png",
+   "dir": "images",
+   "size": [
+    126,
+    79
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 41.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2DialKey_Green.png",
+   "dir": "images",
+   "size": [
+    126,
+    79
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 0.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2DialKey_Hit.png",
+   "dir": "images",
+   "size": [
+    126,
+    79
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 68.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2DialogTitleSep.png",
+   "dir": "images",
+   "size": [
+    664,
+    1
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 29.7,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2DlgBtn1_En.png",
+   "dir": "images",
+   "size": [
+    662,
+    80
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 20.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2DlgBtn1_Focus.png",
+   "dir": "images",
+   "size": [
+    662,
+    80
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 41.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2DlgBtn1_Green.png",
+   "dir": "images",
+   "size": [
+    662,
+    80
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 0.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2DlgBtn1_Hit.png",
+   "dir": "images",
+   "size": [
+    662,
+    80
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 68.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2DlgBtn2_En.png",
+   "dir": "images",
+   "size": [
+    330,
+    80
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 20.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2DlgBtn2_Focus.png",
+   "dir": "images",
+   "size": [
+    330,
+    80
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 41.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2DlgBtn2_Green.png",
+   "dir": "images",
+   "size": [
+    330,
+    80
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 0.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2DlgBtn2_Hit.png",
+   "dir": "images",
+   "size": [
+    330,
+    80
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 68.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2DlgBtn3_En.png",
+   "dir": "images",
+   "size": [
+    220,
+    80
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 20.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2DlgBtn3_Focus.png",
+   "dir": "images",
+   "size": [
+    220,
+    80
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 41.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2DlgBtn3_Green.png",
+   "dir": "images",
+   "size": [
+    220,
+    80
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 0.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2DlgBtn3_Hit.png",
+   "dir": "images",
+   "size": [
+    220,
+    80
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 68.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2DlgBtn4_En.png",
+   "dir": "images",
+   "size": [
+    165,
+    80
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 20.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2DlgBtn4_Focus.png",
+   "dir": "images",
+   "size": [
+    165,
+    80
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 41.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2DlgBtn4_Green.png",
+   "dir": "images",
+   "size": [
+    165,
+    80
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 0.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2DlgBtn4_Hit.png",
+   "dir": "images",
+   "size": [
+    165,
+    80
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 68.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2DlgFocusRing1.png",
+   "dir": "images",
+   "size": [
+    662,
+    80
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 0.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2DlgFocusRing2.png",
+   "dir": "images",
+   "size": [
+    330,
+    80
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 0.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2DlgFocusRing3.png",
+   "dir": "images",
+   "size": [
+    220,
+    80
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 0.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2DlgFocusRing4.png",
+   "dir": "images",
+   "size": [
+    165,
+    80
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 0.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2DriveRule.png",
+   "dir": "images",
+   "size": [
+    676,
+    1
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 23.7,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2EcoGereedPill.png",
+   "dir": "images",
+   "size": [
+    260,
+    52
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 100.0,
+   "content_alpha_mean": 204.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2EcoGlowOk.png",
+   "dir": "images",
+   "size": [
+    280,
+    280
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 50.7,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2EcoGlowWarn.png",
+   "dir": "images",
+   "size": [
+    150,
+    150
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 60.9,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2EcoIstopAC.png",
+   "dir": "images",
+   "size": [
+    800,
+    416
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 0.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2EcoIstopAC_Glow.png",
+   "dir": "images",
+   "size": [
+    800,
+    416
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 0.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2Key108x70_En.png",
+   "dir": "images",
+   "size": [
+    108,
+    70
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 20.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2Key108x70_Focus.png",
+   "dir": "images",
+   "size": [
+    108,
+    70
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 41.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2Key108x70_Hit.png",
+   "dir": "images",
+   "size": [
+    108,
+    70
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 68.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2Key112x91_En.png",
+   "dir": "images",
+   "size": [
+    112,
+    91
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 20.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2Key112x91_Focus.png",
+   "dir": "images",
+   "size": [
+    112,
+    91
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 41.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2Key112x91_Hit.png",
+   "dir": "images",
+   "size": [
+    112,
+    91
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 68.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2Key113x68_En.png",
+   "dir": "images",
+   "size": [
+    113,
+    68
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 20.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2Key113x68_Focus.png",
+   "dir": "images",
+   "size": [
+    113,
+    68
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 41.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2Key113x68_Hit.png",
+   "dir": "images",
+   "size": [
+    113,
+    68
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 68.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2Key460x46_En.png",
+   "dir": "images",
+   "size": [
+    460,
+    46
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 20.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2Key460x46_Focus.png",
+   "dir": "images",
+   "size": [
+    460,
+    46
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 41.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2Key460x46_Hit.png",
+   "dir": "images",
+   "size": [
+    460,
+    46
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 68.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2Key511x64_En.png",
+   "dir": "images",
+   "size": [
+    511,
+    64
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 20.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2Key511x64_Focus.png",
+   "dir": "images",
+   "size": [
+    511,
+    64
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 41.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2Key511x64_Hit.png",
+   "dir": "images",
+   "size": [
+    511,
+    64
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 68.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2Key62x64_En.png",
+   "dir": "images",
+   "size": [
+    62,
+    64
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 20.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2Key62x64_Focus.png",
+   "dir": "images",
+   "size": [
+    62,
+    64
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 41.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2Key62x64_Hit.png",
+   "dir": "images",
+   "size": [
+    62,
+    64
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 68.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2Key62x68_En.png",
+   "dir": "images",
+   "size": [
+    62,
+    68
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 20.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2Key62x68_Focus.png",
+   "dir": "images",
+   "size": [
+    62,
+    68
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 41.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2Key62x68_Hit.png",
+   "dir": "images",
+   "size": [
+    62,
+    68
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 68.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2Key68x46_En.png",
+   "dir": "images",
+   "size": [
+    68,
+    46
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 20.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2Key68x46_Focus.png",
+   "dir": "images",
+   "size": [
+    68,
+    46
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 41.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2Key68x46_Hit.png",
+   "dir": "images",
+   "size": [
+    68,
+    46
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 68.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2Key74x91_En.png",
+   "dir": "images",
+   "size": [
+    74,
+    91
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 20.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2Key74x91_Focus.png",
+   "dir": "images",
+   "size": [
+    74,
+    91
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 41.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2Key74x91_Hit.png",
+   "dir": "images",
+   "size": [
+    74,
+    91
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 68.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2Key75x46_En.png",
+   "dir": "images",
+   "size": [
+    75,
+    46
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 20.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2Key75x46_Focus.png",
+   "dir": "images",
+   "size": [
+    75,
+    46
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 41.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2Key75x46_Hit.png",
+   "dir": "images",
+   "size": [
+    75,
+    46
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 68.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2Key75x59_Focus.png",
+   "dir": "images",
+   "size": [
+    75,
+    59
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 41.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2Key75x59_Hit.png",
+   "dir": "images",
+   "size": [
+    75,
+    59
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 68.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2Key75x68_En.png",
+   "dir": "images",
+   "size": [
+    75,
+    68
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 20.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2Key75x68_Focus.png",
+   "dir": "images",
+   "size": [
+    75,
+    68
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 41.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2Key75x68_Hit.png",
+   "dir": "images",
+   "size": [
+    75,
+    68
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 68.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2Key75x71_En.png",
+   "dir": "images",
+   "size": [
+    75,
+    71
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 20.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2Key75x71_Focus.png",
+   "dir": "images",
+   "size": [
+    75,
+    71
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 41.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2Key75x71_Hit.png",
+   "dir": "images",
+   "size": [
+    75,
+    71
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 68.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2Key93x65_En.png",
+   "dir": "images",
+   "size": [
+    93,
+    65
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 20.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2Key93x65_Focus.png",
+   "dir": "images",
+   "size": [
+    93,
+    65
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 41.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2Key93x65_Green.png",
+   "dir": "images",
+   "size": [
+    93,
+    65
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 0.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2Key93x65_Hit.png",
+   "dir": "images",
+   "size": [
+    93,
+    65
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 68.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2Key94x68_En.png",
+   "dir": "images",
+   "size": [
+    94,
+    68
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 20.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2Key94x68_Focus.png",
+   "dir": "images",
+   "size": [
+    94,
+    68
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 41.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2Key94x68_Hit.png",
+   "dir": "images",
+   "size": [
+    94,
+    68
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 68.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2ListFocus.png",
+   "dir": "images",
+   "size": [
+    732,
+    64
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 20.5,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2ListFocus_Gray.png",
+   "dir": "images",
+   "size": [
+    732,
+    64
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 10.5,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2ListFocus_Gray_Thick.png",
+   "dir": "images",
+   "size": [
+    732,
+    82
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 10.5,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2ListFocus_Press.png",
+   "dir": "images",
+   "size": [
+    732,
+    64
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 40.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2ListFocus_Press_Thick.png",
+   "dir": "images",
+   "size": [
+    732,
+    82
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 40.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2ListFocus_Thick.png",
+   "dir": "images",
+   "size": [
+    732,
+    82
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 20.5,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2PinField.png",
+   "dir": "images",
+   "size": [
+    495,
+    91
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 7.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2ProgressTrack.png",
+   "dir": "images",
+   "size": [
+    642,
+    12
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 31.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2Radio_Off_Ds.png",
+   "dir": "images",
+   "size": [
+    53,
+    53
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 9.3,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2Radio_Off_En.png",
+   "dir": "images",
+   "size": [
+    53,
+    53
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 23.7,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2Radio_On_Ds.png",
+   "dir": "images",
+   "size": [
+    53,
+    53
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 42.5,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2ScrollThumb.png",
+   "dir": "images",
+   "size": [
+    30,
+    416
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 0.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2ScrollTrack.png",
+   "dir": "images",
+   "size": [
+    36,
+    416
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 2.8,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2SliderTrack.png",
+   "dir": "images",
+   "size": [
+    346,
+    13
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 23.3,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2TabCurrent.png",
+   "dir": "images",
+   "size": [
+    354,
+    60
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 2.5,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2TabPress.png",
+   "dir": "images",
+   "size": [
+    354,
+    60
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 46.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2TabPressCurrent.png",
+   "dir": "images",
+   "size": [
+    354,
+    60
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 48.1,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2Toggle_Off_Ds.png",
+   "dir": "images",
+   "size": [
+    53,
+    53
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 42.2,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2Toggle_On_Ds.png",
+   "dir": "images",
+   "size": [
+    53,
+    53
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 99.6,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2UmpBtn_Focus.png",
+   "dir": "images",
+   "size": [
+    114,
+    84
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 42.1,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2UmpPhHangup_Ds.png",
+   "dir": "images",
+   "size": [
+    58,
+    58
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.1,
+   "content_alpha_mean": 104.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2UmpScrubTrack.png",
+   "dir": "images",
+   "size": [
+    582,
+    12
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 21.7,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "Divider.png",
+   "dir": "b2",
+   "size": [
+    1,
+    400
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 21.8,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "RowHighlight.png",
+   "dir": "b2",
+   "size": [
+    372,
+    66
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 16.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "Rule.png",
+   "dir": "b2",
+   "size": [
+    352,
+    1
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 13.9,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "RuleTop.png",
+   "dir": "b2",
+   "size": [
+    352,
+    1
+   ],
+   "content_dekking_pct": 0.0,
+   "content_pct_ge200": 0.0,
+   "content_alpha_mean": 21.4,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2EcoIstopBatt.png",
+   "dir": "images",
+   "size": [
+    800,
+    416
+   ],
+   "content_dekking_pct": 0.2,
+   "content_pct_ge200": 1.7,
+   "content_alpha_mean": 4.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2EcoIstopBatt_Glow.png",
+   "dir": "images",
+   "size": [
+    800,
+    416
+   ],
+   "content_dekking_pct": 0.2,
+   "content_pct_ge200": 1.7,
+   "content_alpha_mean": 3.9,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2EcoTpmsL_Fault.png",
+   "dir": "images",
+   "size": [
+    800,
+    416
+   ],
+   "content_dekking_pct": 0.2,
+   "content_pct_ge200": 1.0,
+   "content_alpha_mean": 2.3,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2EcoTpmsL_Low.png",
+   "dir": "images",
+   "size": [
+    800,
+    416
+   ],
+   "content_dekking_pct": 0.2,
+   "content_pct_ge200": 1.0,
+   "content_alpha_mean": 2.4,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2EcoTpmsL_Ok.png",
+   "dir": "images",
+   "size": [
+    800,
+    416
+   ],
+   "content_dekking_pct": 0.2,
+   "content_pct_ge200": 1.0,
+   "content_alpha_mean": 2.3,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2EcoTpmsR_Fault.png",
+   "dir": "images",
+   "size": [
+    800,
+    416
+   ],
+   "content_dekking_pct": 0.2,
+   "content_pct_ge200": 1.0,
+   "content_alpha_mean": 2.3,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2EcoTpmsR_Low.png",
+   "dir": "images",
+   "size": [
+    800,
+    416
+   ],
+   "content_dekking_pct": 0.2,
+   "content_pct_ge200": 1.0,
+   "content_alpha_mean": 2.3,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2EcoTpmsR_Ok.png",
+   "dir": "images",
+   "size": [
+    800,
+    416
+   ],
+   "content_dekking_pct": 0.2,
+   "content_pct_ge200": 1.0,
+   "content_alpha_mean": 2.3,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2EcoIstopEngine.png",
+   "dir": "images",
+   "size": [
+    800,
+    416
+   ],
+   "content_dekking_pct": 0.3,
+   "content_pct_ge200": 1.6,
+   "content_alpha_mean": 4.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2EcoIstopEngine_Glow.png",
+   "dir": "images",
+   "size": [
+    800,
+    416
+   ],
+   "content_dekking_pct": 0.3,
+   "content_pct_ge200": 1.6,
+   "content_alpha_mean": 3.9,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2EcoTpmsL_LowPulse.png",
+   "dir": "images",
+   "size": [
+    800,
+    416
+   ],
+   "content_dekking_pct": 1.0,
+   "content_pct_ge200": 1.0,
+   "content_alpha_mean": 2.7,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2EcoTpmsR_LowPulse.png",
+   "dir": "images",
+   "size": [
+    800,
+    416
+   ],
+   "content_dekking_pct": 1.0,
+   "content_pct_ge200": 1.0,
+   "content_alpha_mean": 2.7,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2BtnBack_En.png",
+   "dir": "images",
+   "size": [
+    94,
+    416
+   ],
+   "content_dekking_pct": 1.1,
+   "content_pct_ge200": 1.2,
+   "content_alpha_mean": 3.7,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2BtnBack_Focus.png",
+   "dir": "images",
+   "size": [
+    94,
+    416
+   ],
+   "content_dekking_pct": 1.1,
+   "content_pct_ge200": 1.2,
+   "content_alpha_mean": 3.7,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "HdAudio.png",
+   "dir": "b2",
+   "size": [
+    18,
+    18
+   ],
+   "content_dekking_pct": 1.2,
+   "content_pct_ge200": 12.3,
+   "content_alpha_mean": 84.1,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2BtnFldrUp_En.png",
+   "dir": "images",
+   "size": [
+    94,
+    416
+   ],
+   "content_dekking_pct": 1.9,
+   "content_pct_ge200": 2.0,
+   "content_alpha_mean": 7.1,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2BtnFldrUp_Focus.png",
+   "dir": "images",
+   "size": [
+    94,
+    416
+   ],
+   "content_dekking_pct": 1.9,
+   "content_pct_ge200": 2.0,
+   "content_alpha_mean": 7.1,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2Indeterminate_03.png",
+   "dir": "images",
+   "size": [
+    112,
+    112
+   ],
+   "content_dekking_pct": 2.9,
+   "content_pct_ge200": 3.1,
+   "content_alpha_mean": 13.4,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2Indeterminate_01.png",
+   "dir": "images",
+   "size": [
+    112,
+    112
+   ],
+   "content_dekking_pct": 3.1,
+   "content_pct_ge200": 3.1,
+   "content_alpha_mean": 13.5,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2Indeterminate_02.png",
+   "dir": "images",
+   "size": [
+    112,
+    112
+   ],
+   "content_dekking_pct": 3.3,
+   "content_pct_ge200": 3.4,
+   "content_alpha_mean": 14.2,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2EcoUp.png",
+   "dir": "images",
+   "size": [
+    117,
+    70
+   ],
+   "content_dekking_pct": 4.2,
+   "content_pct_ge200": 4.7,
+   "content_alpha_mean": 15.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2EcoUp_Ds.png",
+   "dir": "images",
+   "size": [
+    117,
+    70
+   ],
+   "content_dekking_pct": 4.2,
+   "content_pct_ge200": 4.7,
+   "content_alpha_mean": 15.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2EcoUp_Hit.png",
+   "dir": "images",
+   "size": [
+    117,
+    70
+   ],
+   "content_dekking_pct": 4.2,
+   "content_pct_ge200": 4.9,
+   "content_alpha_mean": 32.7,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2EcoUp_Focus.png",
+   "dir": "images",
+   "size": [
+    117,
+    70
+   ],
+   "content_dekking_pct": 4.3,
+   "content_pct_ge200": 5.1,
+   "content_alpha_mean": 48.4,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "HdApp.png",
+   "dir": "b2",
+   "size": [
+    18,
+    18
+   ],
+   "content_dekking_pct": 4.9,
+   "content_pct_ge200": 14.8,
+   "content_alpha_mean": 96.2,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2TabArrow_L_En.png",
+   "dir": "images",
+   "size": [
+    86,
+    62
+   ],
+   "content_dekking_pct": 6.8,
+   "content_pct_ge200": 7.4,
+   "content_alpha_mean": 22.8,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2TabArrow_L_Hit.png",
+   "dir": "images",
+   "size": [
+    86,
+    62
+   ],
+   "content_dekking_pct": 6.8,
+   "content_pct_ge200": 7.8,
+   "content_alpha_mean": 67.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2TabArrow_R_En.png",
+   "dir": "images",
+   "size": [
+    86,
+    62
+   ],
+   "content_dekking_pct": 6.8,
+   "content_pct_ge200": 7.4,
+   "content_alpha_mean": 22.7,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2TabArrow_R_Hit.png",
+   "dir": "images",
+   "size": [
+    86,
+    62
+   ],
+   "content_dekking_pct": 6.8,
+   "content_pct_ge200": 7.6,
+   "content_alpha_mean": 66.9,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "HdSet.png",
+   "dir": "b2",
+   "size": [
+    18,
+    18
+   ],
+   "content_dekking_pct": 7.4,
+   "content_pct_ge200": 7.4,
+   "content_alpha_mean": 98.6,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "HdWrench.png",
+   "dir": "b2",
+   "size": [
+    18,
+    18
+   ],
+   "content_dekking_pct": 7.4,
+   "content_pct_ge200": 16.0,
+   "content_alpha_mean": 77.4,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2CallIcon_Active.png",
+   "dir": "images",
+   "size": [
+    51,
+    51
+   ],
+   "content_dekking_pct": 7.7,
+   "content_pct_ge200": 9.3,
+   "content_alpha_mean": 33.8,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2CallIcon_Inactive.png",
+   "dir": "images",
+   "size": [
+    51,
+    51
+   ],
+   "content_dekking_pct": 7.7,
+   "content_pct_ge200": 9.3,
+   "content_alpha_mean": 33.8,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2Minus.png",
+   "dir": "images",
+   "size": [
+    36,
+    36
+   ],
+   "content_dekking_pct": 8.3,
+   "content_pct_ge200": 8.6,
+   "content_alpha_mean": 28.1,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2UmpPhDialpad_Ds.png",
+   "dir": "images",
+   "size": [
+    38,
+    38
+   ],
+   "content_dekking_pct": 9.7,
+   "content_pct_ge200": 10.8,
+   "content_alpha_mean": 39.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2UmpPhDialpad_En.png",
+   "dir": "images",
+   "size": [
+    38,
+    38
+   ],
+   "content_dekking_pct": 9.7,
+   "content_pct_ge200": 10.8,
+   "content_alpha_mean": 39.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "HdEnt.png",
+   "dir": "b2",
+   "size": [
+    18,
+    18
+   ],
+   "content_dekking_pct": 9.9,
+   "content_pct_ge200": 19.8,
+   "content_alpha_mean": 95.6,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2EcoErrorHead.png",
+   "dir": "images",
+   "size": [
+    324,
+    36
+   ],
+   "content_dekking_pct": 10.0,
+   "content_pct_ge200": 12.9,
+   "content_alpha_mean": 48.5,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2Tick.png",
+   "dir": "images",
+   "size": [
+    53,
+    53
+   ],
+   "content_dekking_pct": 10.8,
+   "content_pct_ge200": 12.0,
+   "content_alpha_mean": 38.5,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "BigNav.png",
+   "dir": "b2",
+   "size": [
+    150,
+    150
+   ],
+   "content_dekking_pct": 11.7,
+   "content_pct_ge200": 12.8,
+   "content_alpha_mean": 64.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2EcoTree_03_sm.png",
+   "dir": "images",
+   "size": [
+    50,
+    75
+   ],
+   "content_dekking_pct": 11.8,
+   "content_pct_ge200": 13.2,
+   "content_alpha_mean": 45.7,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2EcoPercent.png",
+   "dir": "images",
+   "size": [
+    24,
+    26
+   ],
+   "content_dekking_pct": 12.8,
+   "content_pct_ge200": 19.9,
+   "content_alpha_mean": 77.8,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "HdCom.png",
+   "dir": "b2",
+   "size": [
+    18,
+    18
+   ],
+   "content_dekking_pct": 13.6,
+   "content_pct_ge200": 24.7,
+   "content_alpha_mean": 90.7,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "BigEnt.png",
+   "dir": "b2",
+   "size": [
+    150,
+    150
+   ],
+   "content_dekking_pct": 13.7,
+   "content_pct_ge200": 15.9,
+   "content_alpha_mean": 69.2,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2UmpPhMerge_Ds.png",
+   "dir": "images",
+   "size": [
+    38,
+    38
+   ],
+   "content_dekking_pct": 14.4,
+   "content_pct_ge200": 15.8,
+   "content_alpha_mean": 52.1,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2UmpPhMerge_En.png",
+   "dir": "images",
+   "size": [
+    38,
+    38
+   ],
+   "content_dekking_pct": 14.4,
+   "content_pct_ge200": 15.8,
+   "content_alpha_mean": 52.1,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "Due.png",
+   "dir": "b2",
+   "size": [
+    22,
+    22
+   ],
+   "content_dekking_pct": 14.9,
+   "content_pct_ge200": 14.9,
+   "content_alpha_mean": 44.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2UmpPhComm_Ds.png",
+   "dir": "images",
+   "size": [
+    38,
+    38
+   ],
+   "content_dekking_pct": 15.2,
+   "content_pct_ge200": 15.8,
+   "content_alpha_mean": 83.2,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2UmpPhComm_En.png",
+   "dir": "images",
+   "size": [
+    38,
+    38
+   ],
+   "content_dekking_pct": 15.2,
+   "content_pct_ge200": 15.8,
+   "content_alpha_mean": 83.2,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2Plus.png",
+   "dir": "images",
+   "size": [
+    36,
+    36
+   ],
+   "content_dekking_pct": 15.4,
+   "content_pct_ge200": 16.0,
+   "content_alpha_mean": 51.1,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "BigCom.png",
+   "dir": "b2",
+   "size": [
+    150,
+    150
+   ],
+   "content_dekking_pct": 15.4,
+   "content_pct_ge200": 19.0,
+   "content_alpha_mean": 76.4,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2IcnSbHome.png",
+   "dir": "images",
+   "size": [
+    58,
+    62
+   ],
+   "content_dekking_pct": 15.6,
+   "content_pct_ge200": 17.1,
+   "content_alpha_mean": 54.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "Ok.png",
+   "dir": "b2",
+   "size": [
+    22,
+    22
+   ],
+   "content_dekking_pct": 15.7,
+   "content_pct_ge200": 15.7,
+   "content_alpha_mean": 55.1,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "BigSet.png",
+   "dir": "b2",
+   "size": [
+    150,
+    150
+   ],
+   "content_dekking_pct": 16.3,
+   "content_pct_ge200": 18.4,
+   "content_alpha_mean": 75.7,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "IcCom.png",
+   "dir": "b2",
+   "size": [
+    34,
+    34
+   ],
+   "content_dekking_pct": 16.6,
+   "content_pct_ge200": 21.8,
+   "content_alpha_mean": 85.7,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "IcCom_Focus.png",
+   "dir": "b2",
+   "size": [
+    34,
+    34
+   ],
+   "content_dekking_pct": 16.6,
+   "content_pct_ge200": 21.8,
+   "content_alpha_mean": 85.7,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2UmpPhRouteVehicle_Ds.png",
+   "dir": "images",
+   "size": [
+    38,
+    38
+   ],
+   "content_dekking_pct": 16.9,
+   "content_pct_ge200": 18.6,
+   "content_alpha_mean": 75.7,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2UmpPhRouteVehicle_En.png",
+   "dir": "images",
+   "size": [
+    38,
+    38
+   ],
+   "content_dekking_pct": 16.9,
+   "content_pct_ge200": 18.6,
+   "content_alpha_mean": 75.7,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "IcSet.png",
+   "dir": "b2",
+   "size": [
+    34,
+    34
+   ],
+   "content_dekking_pct": 18.3,
+   "content_pct_ge200": 20.8,
+   "content_alpha_mean": 77.6,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "IcSet_Focus.png",
+   "dir": "b2",
+   "size": [
+    34,
+    34
+   ],
+   "content_dekking_pct": 18.3,
+   "content_pct_ge200": 20.8,
+   "content_alpha_mean": 77.6,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "HdNav.png",
+   "dir": "b2",
+   "size": [
+    18,
+    18
+   ],
+   "content_dekking_pct": 18.5,
+   "content_pct_ge200": 25.9,
+   "content_alpha_mean": 103.5,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2UmpPhAddCall_Ds.png",
+   "dir": "images",
+   "size": [
+    38,
+    38
+   ],
+   "content_dekking_pct": 18.6,
+   "content_pct_ge200": 21.6,
+   "content_alpha_mean": 66.9,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2UmpPhAddCall_En.png",
+   "dir": "images",
+   "size": [
+    38,
+    38
+   ],
+   "content_dekking_pct": 18.6,
+   "content_pct_ge200": 21.6,
+   "content_alpha_mean": 66.9,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "BigApp.png",
+   "dir": "b2",
+   "size": [
+    150,
+    150
+   ],
+   "content_dekking_pct": 18.7,
+   "content_pct_ge200": 22.8,
+   "content_alpha_mean": 86.2,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "IcEnt.png",
+   "dir": "b2",
+   "size": [
+    34,
+    34
+   ],
+   "content_dekking_pct": 19.7,
+   "content_pct_ge200": 26.0,
+   "content_alpha_mean": 83.8,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "IcEnt_Focus.png",
+   "dir": "b2",
+   "size": [
+    34,
+    34
+   ],
+   "content_dekking_pct": 19.7,
+   "content_pct_ge200": 26.0,
+   "content_alpha_mean": 83.8,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2UmpPhRouteHandset_Ds.png",
+   "dir": "images",
+   "size": [
+    38,
+    38
+   ],
+   "content_dekking_pct": 21.1,
+   "content_pct_ge200": 21.1,
+   "content_alpha_mean": 60.4,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2UmpPhRouteHandset_En.png",
+   "dir": "images",
+   "size": [
+    38,
+    38
+   ],
+   "content_dekking_pct": 21.1,
+   "content_pct_ge200": 21.1,
+   "content_alpha_mean": 60.4,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2UmpPhUnmute_Ds.png",
+   "dir": "images",
+   "size": [
+    38,
+    38
+   ],
+   "content_dekking_pct": 23.3,
+   "content_pct_ge200": 26.0,
+   "content_alpha_mean": 91.7,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2UmpPhUnmute_En.png",
+   "dir": "images",
+   "size": [
+    38,
+    38
+   ],
+   "content_dekking_pct": 23.3,
+   "content_pct_ge200": 26.0,
+   "content_alpha_mean": 91.7,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2DriveDot.png",
+   "dir": "images",
+   "size": [
+    26,
+    28
+   ],
+   "content_dekking_pct": 23.6,
+   "content_pct_ge200": 26.4,
+   "content_alpha_mean": 74.2,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "IcNav.png",
+   "dir": "b2",
+   "size": [
+    34,
+    34
+   ],
+   "content_dekking_pct": 25.3,
+   "content_pct_ge200": 28.7,
+   "content_alpha_mean": 96.4,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "IcNav_Focus.png",
+   "dir": "b2",
+   "size": [
+    34,
+    34
+   ],
+   "content_dekking_pct": 25.3,
+   "content_pct_ge200": 28.7,
+   "content_alpha_mean": 96.4,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "IcApp.png",
+   "dir": "b2",
+   "size": [
+    34,
+    34
+   ],
+   "content_dekking_pct": 27.7,
+   "content_pct_ge200": 30.1,
+   "content_alpha_mean": 90.6,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "IcApp_Focus.png",
+   "dir": "b2",
+   "size": [
+    34,
+    34
+   ],
+   "content_dekking_pct": 27.7,
+   "content_pct_ge200": 30.1,
+   "content_alpha_mean": 90.6,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2Caret.png",
+   "dir": "images",
+   "size": [
+    10,
+    20
+   ],
+   "content_dekking_pct": 28.0,
+   "content_pct_ge200": 30.0,
+   "content_alpha_mean": 112.7,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2Caret_Focus.png",
+   "dir": "images",
+   "size": [
+    10,
+    20
+   ],
+   "content_dekking_pct": 28.0,
+   "content_pct_ge200": 30.0,
+   "content_alpha_mean": 112.7,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2UmpPhSwap_Ds.png",
+   "dir": "images",
+   "size": [
+    38,
+    38
+   ],
+   "content_dekking_pct": 29.1,
+   "content_pct_ge200": 30.7,
+   "content_alpha_mean": 89.9,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2UmpPhSwap_En.png",
+   "dir": "images",
+   "size": [
+    38,
+    38
+   ],
+   "content_dekking_pct": 29.1,
+   "content_pct_ge200": 30.7,
+   "content_alpha_mean": 89.9,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2Radio_On_En.png",
+   "dir": "images",
+   "size": [
+    53,
+    53
+   ],
+   "content_dekking_pct": 31.8,
+   "content_pct_ge200": 35.7,
+   "content_alpha_mean": 107.4,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2Toggle_Off_En.png",
+   "dir": "images",
+   "size": [
+    53,
+    53
+   ],
+   "content_dekking_pct": 32.1,
+   "content_pct_ge200": 33.0,
+   "content_alpha_mean": 106.8,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2UmpPhMute_Ds.png",
+   "dir": "images",
+   "size": [
+    38,
+    38
+   ],
+   "content_dekking_pct": 32.4,
+   "content_pct_ge200": 37.7,
+   "content_alpha_mean": 119.7,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2UmpPhMute_En.png",
+   "dir": "images",
+   "size": [
+    38,
+    38
+   ],
+   "content_dekking_pct": 32.4,
+   "content_pct_ge200": 37.7,
+   "content_alpha_mean": 119.7,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2SliderFill.png",
+   "dir": "images",
+   "size": [
+    8,
+    11
+   ],
+   "content_dekking_pct": 50.0,
+   "content_pct_ge200": 50.0,
+   "content_alpha_mean": 127.5,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "Play.png",
+   "dir": "b2",
+   "size": [
+    20,
+    20
+   ],
+   "content_dekking_pct": 50.0,
+   "content_pct_ge200": 54.0,
+   "content_alpha_mean": 147.3,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2DriveDotDim.png",
+   "dir": "images",
+   "size": [
+    26,
+    28
+   ],
+   "content_dekking_pct": 57.1,
+   "content_pct_ge200": 59.3,
+   "content_alpha_mean": 163.2,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "Pause.png",
+   "dir": "b2",
+   "size": [
+    20,
+    20
+   ],
+   "content_dekking_pct": 60.0,
+   "content_pct_ge200": 60.0,
+   "content_alpha_mean": 173.5,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2ProgressFill.png",
+   "dir": "images",
+   "size": [
+    8,
+    12
+   ],
+   "content_dekking_pct": 66.7,
+   "content_pct_ge200": 66.7,
+   "content_alpha_mean": 170.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2SliderKnob_En.png",
+   "dir": "images",
+   "size": [
+    43,
+    43
+   ],
+   "content_dekking_pct": 74.4,
+   "content_pct_ge200": 75.8,
+   "content_alpha_mean": 200.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2DriveDotFocus.png",
+   "dir": "images",
+   "size": [
+    26,
+    28
+   ],
+   "content_dekking_pct": 77.5,
+   "content_pct_ge200": 80.8,
+   "content_alpha_mean": 225.3,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2SliderKnob_Focus.png",
+   "dir": "images",
+   "size": [
+    43,
+    43
+   ],
+   "content_dekking_pct": 86.4,
+   "content_pct_ge200": 88.4,
+   "content_alpha_mean": 235.6,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2EcoEffectBg.png",
+   "dir": "images",
+   "size": [
+    780,
+    421
+   ],
+   "content_dekking_pct": 95.5,
+   "content_pct_ge200": 96.7,
+   "content_alpha_mean": 231.0,
+   "category": "ACHTERGROND",
+   "flag": false
+  },
+  {
+   "file": "B2Check_On_En.png",
+   "dir": "images",
+   "size": [
+    53,
+    53
+   ],
+   "content_dekking_pct": 99.3,
+   "content_pct_ge200": 99.6,
+   "content_alpha_mean": 254.2,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2Toggle_On_En.png",
+   "dir": "images",
+   "size": [
+    53,
+    53
+   ],
+   "content_dekking_pct": 99.3,
+   "content_pct_ge200": 99.6,
+   "content_alpha_mean": 253.7,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2CallAvatar146.png",
+   "dir": "images",
+   "size": [
+    146,
+    146
+   ],
+   "content_dekking_pct": 100.0,
+   "content_pct_ge200": 100.0,
+   "content_alpha_mean": 255.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2CallAvatar90.png",
+   "dir": "images",
+   "size": [
+    90,
+    90
+   ],
+   "content_dekking_pct": 100.0,
+   "content_pct_ge200": 100.0,
+   "content_alpha_mean": 255.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2CallBtn2_Answer_En.png",
+   "dir": "images",
+   "size": [
+    330,
+    80
+   ],
+   "content_dekking_pct": 100.0,
+   "content_pct_ge200": 100.0,
+   "content_alpha_mean": 255.0,
+   "category": "ACHTERGROND",
+   "flag": false
+  },
+  {
+   "file": "B2CallBtn2_Answer_Focus.png",
+   "dir": "images",
+   "size": [
+    330,
+    80
+   ],
+   "content_dekking_pct": 100.0,
+   "content_pct_ge200": 100.0,
+   "content_alpha_mean": 255.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2CallBtn2_Answer_Hit.png",
+   "dir": "images",
+   "size": [
+    330,
+    80
+   ],
+   "content_dekking_pct": 100.0,
+   "content_pct_ge200": 100.0,
+   "content_alpha_mean": 255.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2CallBtn2_Reject_En.png",
+   "dir": "images",
+   "size": [
+    330,
+    80
+   ],
+   "content_dekking_pct": 100.0,
+   "content_pct_ge200": 100.0,
+   "content_alpha_mean": 255.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2CallBtn2_Reject_Focus.png",
+   "dir": "images",
+   "size": [
+    330,
+    80
+   ],
+   "content_dekking_pct": 100.0,
+   "content_pct_ge200": 100.0,
+   "content_alpha_mean": 255.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2CallBtn2_Reject_Hit.png",
+   "dir": "images",
+   "size": [
+    330,
+    80
+   ],
+   "content_dekking_pct": 100.0,
+   "content_pct_ge200": 100.0,
+   "content_alpha_mean": 255.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2CallBtn3_Answer_En.png",
+   "dir": "images",
+   "size": [
+    220,
+    80
+   ],
+   "content_dekking_pct": 100.0,
+   "content_pct_ge200": 100.0,
+   "content_alpha_mean": 255.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2CallBtn3_Answer_Focus.png",
+   "dir": "images",
+   "size": [
+    220,
+    80
+   ],
+   "content_dekking_pct": 100.0,
+   "content_pct_ge200": 100.0,
+   "content_alpha_mean": 255.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2CallBtn3_Answer_Hit.png",
+   "dir": "images",
+   "size": [
+    220,
+    80
+   ],
+   "content_dekking_pct": 100.0,
+   "content_pct_ge200": 100.0,
+   "content_alpha_mean": 255.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2CallBtn3_Reject_En.png",
+   "dir": "images",
+   "size": [
+    220,
+    80
+   ],
+   "content_dekking_pct": 100.0,
+   "content_pct_ge200": 100.0,
+   "content_alpha_mean": 255.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2CallBtn3_Reject_Focus.png",
+   "dir": "images",
+   "size": [
+    220,
+    80
+   ],
+   "content_dekking_pct": 100.0,
+   "content_pct_ge200": 100.0,
+   "content_alpha_mean": 255.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2CallBtn3_Reject_Hit.png",
+   "dir": "images",
+   "size": [
+    220,
+    80
+   ],
+   "content_dekking_pct": 100.0,
+   "content_pct_ge200": 100.0,
+   "content_alpha_mean": 255.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2DialogBg.png",
+   "dir": "images",
+   "size": [
+    800,
+    416
+   ],
+   "content_dekking_pct": 100.0,
+   "content_pct_ge200": 100.0,
+   "content_alpha_mean": 255.0,
+   "category": "ACHTERGROND",
+   "flag": false
+  },
+  {
+   "file": "B2DialogBgFs.png",
+   "dir": "images",
+   "size": [
+    800,
+    480
+   ],
+   "content_dekking_pct": 100.0,
+   "content_pct_ge200": 100.0,
+   "content_alpha_mean": 255.0,
+   "category": "ACHTERGROND",
+   "flag": false
+  },
+  {
+   "file": "B2DlgBtn1_Red.png",
+   "dir": "images",
+   "size": [
+    662,
+    80
+   ],
+   "content_dekking_pct": 100.0,
+   "content_pct_ge200": 100.0,
+   "content_alpha_mean": 255.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2DlgBtn2_Red.png",
+   "dir": "images",
+   "size": [
+    330,
+    80
+   ],
+   "content_dekking_pct": 100.0,
+   "content_pct_ge200": 100.0,
+   "content_alpha_mean": 255.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2DlgBtn3_Red.png",
+   "dir": "images",
+   "size": [
+    220,
+    80
+   ],
+   "content_dekking_pct": 100.0,
+   "content_pct_ge200": 100.0,
+   "content_alpha_mean": 255.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2DlgBtn4_Red.png",
+   "dir": "images",
+   "size": [
+    165,
+    80
+   ],
+   "content_dekking_pct": 100.0,
+   "content_pct_ge200": 100.0,
+   "content_alpha_mean": 255.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2EcoBarCapNarrow.png",
+   "dir": "images",
+   "size": [
+    21,
+    2
+   ],
+   "content_dekking_pct": 100.0,
+   "content_pct_ge200": 100.0,
+   "content_alpha_mean": 255.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2EcoBarCapWide.png",
+   "dir": "images",
+   "size": [
+    44,
+    2
+   ],
+   "content_dekking_pct": 100.0,
+   "content_pct_ge200": 100.0,
+   "content_alpha_mean": 255.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2EcoBarNarrow.png",
+   "dir": "images",
+   "size": [
+    21,
+    106
+   ],
+   "content_dekking_pct": 100.0,
+   "content_pct_ge200": 100.0,
+   "content_alpha_mean": 255.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2EcoBarNarrow_Current.png",
+   "dir": "images",
+   "size": [
+    21,
+    106
+   ],
+   "content_dekking_pct": 100.0,
+   "content_pct_ge200": 100.0,
+   "content_alpha_mean": 255.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2EcoBarNarrow_Green.png",
+   "dir": "images",
+   "size": [
+    21,
+    106
+   ],
+   "content_dekking_pct": 100.0,
+   "content_pct_ge200": 100.0,
+   "content_alpha_mean": 255.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2EcoBarNarrow_GreenCurrent.png",
+   "dir": "images",
+   "size": [
+    21,
+    106
+   ],
+   "content_dekking_pct": 100.0,
+   "content_pct_ge200": 100.0,
+   "content_alpha_mean": 255.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2EcoBarWide.png",
+   "dir": "images",
+   "size": [
+    44,
+    106
+   ],
+   "content_dekking_pct": 100.0,
+   "content_pct_ge200": 100.0,
+   "content_alpha_mean": 255.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2EcoBarWide_Current.png",
+   "dir": "images",
+   "size": [
+    44,
+    106
+   ],
+   "content_dekking_pct": 100.0,
+   "content_pct_ge200": 100.0,
+   "content_alpha_mean": 255.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2EcoBarWide_Green.png",
+   "dir": "images",
+   "size": [
+    44,
+    106
+   ],
+   "content_dekking_pct": 100.0,
+   "content_pct_ge200": 100.0,
+   "content_alpha_mean": 255.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2EcoBarWide_GreenCurrent.png",
+   "dir": "images",
+   "size": [
+    44,
+    106
+   ],
+   "content_dekking_pct": 100.0,
+   "content_pct_ge200": 100.0,
+   "content_alpha_mean": 255.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2EcoTreeBg.png",
+   "dir": "images",
+   "size": [
+    280,
+    88
+   ],
+   "content_dekking_pct": 100.0,
+   "content_pct_ge200": 100.0,
+   "content_alpha_mean": 235.0,
+   "category": "ACHTERGROND",
+   "flag": false
+  },
+  {
+   "file": "B2SubBg.png",
+   "dir": "images",
+   "size": [
+    800,
+    480
+   ],
+   "content_dekking_pct": 100.0,
+   "content_pct_ge200": 100.0,
+   "content_alpha_mean": 255.0,
+   "category": "ACHTERGROND",
+   "flag": false
+  },
+  {
+   "file": "B2UmpPhHangup_En.png",
+   "dir": "images",
+   "size": [
+    58,
+    58
+   ],
+   "content_dekking_pct": 100.0,
+   "content_pct_ge200": 100.0,
+   "content_alpha_mean": 255.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "B2UmpScrubFill.png",
+   "dir": "images",
+   "size": [
+    582,
+    8
+   ],
+   "content_dekking_pct": 100.0,
+   "content_pct_ge200": 100.0,
+   "content_alpha_mean": 255.0,
+   "category": "icoon/knop",
+   "flag": false
+  },
+  {
+   "file": "HomeBg.png",
+   "dir": "b2",
+   "size": [
+    800,
+    480
+   ],
+   "content_dekking_pct": 100.0,
+   "content_pct_ge200": 100.0,
+   "content_alpha_mean": 255.0,
+   "category": "ACHTERGROND",
+   "flag": false
+  }
+ ],
+ "flags": [
+  "B2ArtFrame.png",
+  "B2EcoKpiCard.png",
+  "B2EcoMeterCard.png",
+  "B2EcoTimeCard.png",
+  "B2Key75x59_En.png",
+  "B2ListSep.png",
+  "B2StatusBarBg.png",
+  "B2TabsBg.png",
+  "B2TitleBg.png"
+ ]
+}

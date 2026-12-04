@@ -22,7 +22,7 @@ Gebruik:  sh harness/build_root.sh && python3 harness/checks_p1.py
 import os, sys, json, re, glob
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, ".."))
-B2H = os.path.join(ROOT, "harness", "lib")
+B2H = os.path.join(os.path.dirname(os.path.abspath(__file__)), "lib")
 sys.path.insert(0, B2H)
 from hlib import Harness
 

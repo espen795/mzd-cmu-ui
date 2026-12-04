@@ -4,7 +4,7 @@
 BRON: ui-mockup-v1.0/eco-bel/optieB/ (commit 601d9626): ONTWERP-B.md + BORD-B.png + optieB/assets/
 (bake_optieB.py -> B2EcoCarPhoto_B.jpg 800x416) en tools/build_optieB.py (raster, hotspots, leader-lines).
 
-Wijzigingen t.o.v. BORD-B (keuzes de gebruiker, zie taak):
+Wijzigingen t.o.v. BORD-B (keuzes the owner, zie taak):
   * Klaar/OK = donkerrood Mazda-stijl (Soul Red donker): lijn #8E1A22, accent #B0202C -- NIET groen, en
     duidelijk anders dan focus (fel rood #C8102E met gloed, zie DESIGN-SYSTEEM par.2).
   * Waarschuwing/blokkeert blijft amber #E7A23A. Motor-uit gloed = donkerrood ipv groen.
@@ -42,16 +42,16 @@ SS = _lib.SS
 WHITE = _lib.WHITE
 INK = _lib.INK
 RED = _lib.RED                       # #C8102E focus (fel rood met gloed) -- NIET voor OK
-# --- P5-eco tokens (de gebruiker-wijzigingen t.o.v. BORD-B) ---
+# --- P5-eco tokens (owner changes t.o.v. BORD-B) ---
 OK_LINE = (142, 26, 34)             # #8E1A22  Klaar/OK lijnen (donkerrood, Mazda Soul Red donker)
 OK_ACC = (176, 32, 44)               # #B0202C  Klaar/OK accent (schijfjes, randen 100%, tekst)
 OK_SOFT = (142, 26, 34, 171)         # rand 67% dekking
 WARN = (231, 162, 58)                # #E7A23A  amber: blokkeert / lage druk / storing (ongewijzigd)
 WARN_RGBA = (231, 162, 58, 255)
-ECO = (63, 182, 139)                 # #3FB68B  eco-groen: ALLEEN Effectiviteit-bomen (de gebruiker)
+ECO = (63, 182, 139)                 # #3FB68B  eco-groen: ALLEEN Effectiviteit-bomen (the owner)
 BAR_CUR = (232, 50, 60)              # #E8323C  Brandstofverbruik: huidige/beste staaf (helder rood)
 BAR_OK = (176, 32, 44)               # #B0202C  zuinige staven donkerrood
-BAR_GREY = (120, 128, 140)           # #78808C  (niet meer voor staven; v1.4-r2: de gebruiker wil GEEN grijze staven)
+BAR_GREY = (120, 128, 140)           # #78808C  (niet meer voor staven; v1.4-r2: the owner wil GEEN grijze staven)
 BAR_DIM = (112, 30, 38)              # #701E26  overige staven gedempt donkerrood (v1.4-r2, i.p.v. grijs)
 BAR_CAP = (214, 92, 100)             # #D65C64  staaf-kapje lichtrood (was lichtgrijs)
 TXT_OKRED = (214, 62, 72)            # #D63E48  leesbare rood-accent tekst op donker (kickers Time-kaart)
@@ -127,13 +127,13 @@ def ImageChopsMultiply(a, b):
     return ImageChops.multiply(a, b)
 
 
-def radial_glow(d_size, rgb, peak=0.6):
-    """Zuivere radiale gloed-PNG (d x d), alpha = (1-r)^2 * peak."""
-    yy, xx = __import__("numpy").mgrid[0:d_size, 0:d_size]
-    r = __import__("numpy").hypot(xx - d_size / 2, yy - d_size / 2) / (d_size / 2)
-    a = __import__("numpy").clip(1 - r, 0, 1) ** 2 * peak
+def radial_glow(d_w, d_h, rgb, peak=0.6):
+    """Zuivere radiale gloed-PNG (d_w x d_h), alpha = (1-r)^2 * peak."""
     import numpy as np
-    im = np.zeros((d_size, d_size, 4), np.uint8)
+    yy, xx = np.mgrid[0:d_h, 0:d_w]
+    r = np.hypot(xx - d_w / 2, yy - d_h / 2) / (min(d_w, d_h) / 2)
+    a = np.clip(1 - r, 0, 1) ** 2 * peak
+    im = np.zeros((d_h, d_w, 4), np.uint8)
     im[..., :3] = rgb
     im[..., 3] = (a * 255).astype(np.uint8)
     return Image.fromarray(im, "RGBA")
@@ -221,7 +221,7 @@ def draw_leader(d, pts, color, alpha=0.85, width=2):
 def draw_disc(d, hx, hy, diam, color, icon=None, icon_color=None, g=None, glow_rgb=None):
     """Hotspot-schijf: donkere vulling + 2px rand in toestandskleur + optionele gloed + icoon."""
     if g:
-        gi = radial_glow(g, glow_rgb or color, 0.5).resize((S(g), S(g)), Image.LANCZOS)
+        gi = radial_glow(g, g, glow_rgb or color, 0.5).resize((S(g), S(g)), Image.LANCZOS)
         d._image.paste(gi, (S(hx - g // 2), S(hy - g // 2)), gi)
     r = S(diam / 2)
     cx, cy = S(hx), S(hy)
@@ -295,7 +295,7 @@ def status_vak(key, good):
     # schijf (+ amber gloed bij blokkeert)
     g = 110 if not ok else None
     if g:
-        gi = radial_glow(g, WARN, 0.5).resize((S(g), S(g)), Image.LANCZOS)
+        gi = radial_glow(g, g, WARN, 0.5).resize((S(g), S(g)), Image.LANCZOS)
         lay.im.paste(gi, (S(hx - g // 2), S(hy - g // 2)), gi)
     r = S(DISC / 2)
     cx, cy = S(hx), S(hy)
@@ -378,11 +378,11 @@ def error_head():
 
 # ------------------------------------------------------------------ 6. motorgloed (iEloopEngineGlow, Time-modus): donkerrood
 def engine_glow():
-    return done(radial_glow(280, OK_ACC, 0.5).resize((280, 280), Image.LANCZOS), "B2EcoGlowOk.png", 280, 280)
+    return done(radial_glow(280, 280, OK_ACC, 0.5).resize((280, 280), Image.LANCZOS), "B2EcoGlowOk.png", 280, 280)
 
 
 def warn_glow():
-    return done(radial_glow(150, WARN, 0.6).resize((150, 150), Image.LANCZOS), "B2EcoGlowWarn.png", 150, 150)
+    return done(radial_glow(150, 150, WARN, 0.6).resize((150, 150), Image.LANCZOS), "B2EcoGlowWarn.png", 150, 150)
 
 
 # ------------------------------------------------------------------ 7. TPMS-bandenbubbels (JS-divs B2EcoTpmsL/R; indirect TPMS, geen bar)
@@ -436,7 +436,7 @@ def tpms_bubble(side, mode):
     pts = leader_pts(side, row, hx, hy, DISC_TIRE // 2)
     draw_leader(lay.d, pts, line_c)
     if g and mode == 'low':
-        gi = radial_glow(g, WARN, 0.5).resize((S(g), S(g)), Image.LANCZOS)
+        gi = radial_glow(g, g, WARN, 0.5).resize((S(g), S(g)), Image.LANCZOS)
         lay.im.paste(gi, (S(hx - g // 2), S(hy - g // 2)), gi)
     r = S(DISC_TIRE / 2)
     cx, cy = S(hx), S(hy)
@@ -466,7 +466,7 @@ def tpms_pulse(side):
     pts = leader_pts(side, row, hx, hy, DISC_TIRE // 2)
     draw_leader(lay.d, pts, WARN)
     g = 110
-    gi = radial_glow(g, WARN, 0.75).resize((S(g), S(g)), Image.LANCZOS)
+    gi = radial_glow(g, g, WARN, 0.75).resize((S(g), S(g)), Image.LANCZOS)
     lay.im.paste(gi, (S(hx - g // 2), S(hy - g // 2)), gi)
     r = S(DISC_TIRE / 2)
     cx, cy = S(hx), S(hy)
@@ -477,7 +477,7 @@ def tpms_pulse(side):
     return lay.finish("B2EcoTpms%s_LowPulse.png" % side)
 
 
-# ------------------------------------------------------------------ 8. Brandstofverbruik: rode staven (de gebruiker-wijziging)
+# ------------------------------------------------------------------ 8. Brandstofverbruik: rode staven (the owner-wijziging)
 def fuel_bars():
     """Vervangt de OEM-staaf-PNG's (maten uit ASSETS.txt: narrow 21x106, wide 44x106, cap 21x2/44x2).
     Huidige/beste staaf = helder rood #E8323C, zuinige staven = donkerrood #B0202C, rest = grijs.
@@ -519,23 +519,35 @@ def effect_bg():
     d.line([(0, 0), (S(w) - 1, 0)], fill=col(WHITE, 26), width=S(1))
     for name, (x0, y0, x1, y1) in EFFECT_CARDS.items():
         bx0, by0, bx1, by1 = x0 - 10, y0 - 64, x1 - 10, y1 - 64
-        d.rounded_rectangle([S(bx0), S(by0), S(bx1) - 1, S(by1) - 1], radius=S(R), fill=col((20, 23, 28), 235),
-                            outline=col(WHITE, 52), width=S(2))
+        # v1.5.1: rand breder + feller (alpha 52 -> 110, width 2 -> 3) zodat de haarlijn ook op de
+        # 800x480-screenshot (downscale) betrouwbaar zichtbaar is; de kaart zelf schuift 1px naar binnen
+        # (bx0+1 .. bx1-2) zodat de rand exact op de kaart-boundary x0..x1 landt.
+        d.rounded_rectangle([S(bx0 + 1), S(by0 + 1), S(bx1) - 2, S(by1) - 2], radius=S(R), fill=col((20, 23, 28), 235),
+                            outline=col(WHITE, 110), width=S(3))
         if name == 'times':   # scheidingslijn tussen "i-stop ON" en "Gestopt"
             ym = (EFFECT_DIVIDER_Y - 64)
             d.line([(S(bx0 + 14), S(ym)), (S(bx1 - 14), S(ym))], fill=col(WHITE, 36), width=S(1))
+    # v1.5.1 A3: de xN-boom-kaart (TREE_CARD, pagina-coord) gebakken als kaart met ECO-GROENE rand
+    # (gelijk aan de 'Gestimuleerd'-kaart in maat; de rand zit nu in de aparte B2EcoTreeBg.png op
+    # .treeBackground -- hier NIET nogmaals tekenen, anders dubbelt de rand).
     return done(im, "B2EcoEffectBg.png", w, h)
 
 
 # Effectiviteit-kaarten in PAGINA-coord (x0, y0, x1, y1), om de OEM-vakken heen gemeten in de v74-GUI:
 #   canvas 174..297 x 124..272, %-badge 260..284 x 189..215 ; labels x 334, waarden 519..729 y 146..191 / 201..246 ;
-#   'Gestimuleerd door i-stop' 516..746 x 314..384, waarde 515..745 x 386..431.
+#   v1.5.1 A3 (2026-11-30): onderin (rij 3, pagina y 304..392) twee GELIJKE kaarten van 280x88:
+#   de xN-boom-kaart en 'Gestimuleerd door i-stop' (504..784). De boost-kaart krimpt van (504,304,784,440)
+#   naar (504,304,784,392).
+#   M2 (eindreview): de xN-kaart mag NIET overlappen met boost (was 236..516 vs boost 504..784 = 12 px
+#   overlap) -> xN-cluster 24 px naar links: TREE_CARD = (212,304)-(492,392), gap 12 tot boost.
 EFFECT_CARDS = {
     'meter': (150, 118, 314, 282),
     'times': (322, 136, 784, 266),
-    'boost': (504, 304, 784, 440),
+    'boost': (504, 304, 784, 392),
 }
 EFFECT_DIVIDER_Y = 197
+# v1.5.1 A3 + M2: xN-boom-kaart in PAGINA-coord: (212,304)-(492,392), 12 px gap tot boost (504) -> B2EcoTreeBg.png 280x88
+TREE_CARD = (212, 304, 492, 392)
 
 
 def meter_card():
@@ -559,17 +571,48 @@ def percent_badge():
 
 
 def tree_bg():
-    """B2-stijl achtergrond voor de kleine boom (treeBackground 148x85): donker vlak + haarlijn."""
-    w, h = 148, 85
+    """B2-kaart voor de xN-boom (treeBackground). v1.4-r2: 148x85 donker vlak + eco-groene rand.
+    v1.5.1 A3 (2026-11-30): 280x88 -- even breed/hoog als de 'Gestimuleerd door i-stop'-kaart
+    (TREE_CARD), zodat onderin twee gelijke kaarten staan (rij 3). De GROTE losse boom is weg
+    (alleen het icoon .tree + 'xN' treeValue in deze kaart; zie B2Sub-50-eco.css par.10)."""
+    w, h = TREE_CARD[2] - TREE_CARD[0], TREE_CARD[3] - TREE_CARD[1]   # 280 x 88
     im = canvas(w, h)
     d = ImageDraw.Draw(im)
     d.rounded_rectangle([0, 0, S(w) - 1, S(h) - 1], radius=S(R), fill=col((20, 23, 28), 235),
-                        outline=col(ECO, 190), width=S(2))     # v1.4-r2: eco-groene rand (boom-kaart, optie B)
+                        outline=col(ECO, 190), width=S(2))     # eco-groene rand (boom-kaart, optie B)
     return done(im, "B2EcoTreeBg.png", w, h)
 
 
+# ------------------------------------------------------------------ 9b. "Menu omhoog"-ghost-knop (A5, v1.5.1)
+def _chevron(d, cx, cy, w, h, lw, c):
+    """Dunne chevron omhoog (twee lijnstukken), gecentreerd op (cx,cy)."""
+    d.line([(S(cx - w / 2), S(cy + h * 0.30)), (S(cx), S(cy - h * 0.30)), (S(cx + w / 2), S(cy + h * 0.30))],
+           fill=col(c, 255), width=S(lw), joint="curve")
+
+def up_button(name, chev, glow_rgb=None, glow_peak=0.5):
+    """A5 ghost-knop 117x70 (grootste OEM-maat; bij de 60x70-knoppen valt via center-center
+    precies de chevron in beeld): transparant vlak + dunne chevron; focus = wit chevron + felrode
+    gloed (#C8102E, DESIGN-SYSTEEM par.2), hit = wit chevron + lichte gloed, ds = gedimd.
+    Hitbox blijft OEM (CSS raakt alleen background-image, nooit left/top/width/height)."""
+    w, h = 117, 70
+    im = canvas(w, h)
+    if glow_rgb:
+        im = Image.alpha_composite(im, radial_glow(S(w), S(h), glow_rgb, glow_peak))
+    d = ImageDraw.Draw(im)
+    _chevron(d, w / 2, h / 2 + 2, 34, 20, 3.0, chev)
+    return done(im, name, w, h)
+
+def up_buttons():
+    RED_FOCUS = (200, 16, 46)      # #C8102E fel rood (focus)
+    DIM = (74, 80, 88)             # #4A5058 gedimd (ds)
+    return [up_button("B2EcoUp.png", TXT_2),
+            up_button("B2EcoUp_Focus.png", WHITE, RED_FOCUS, 0.55),
+            up_button("B2EcoUp_Hit.png", WHITE, (255, 255, 255), 0.30),
+            up_button("B2EcoUp_Ds.png", DIM)]
+
+
 def trees():
-    """OEM Tree_01 91x98 / Tree_02 125x135 / Tree_03 92x144 / Tree_03_sm 50x75; eco-groen (de gebruiker: 'snap ik bij eco')."""
+    """OEM Tree_01 91x98 / Tree_02 125x135 / Tree_03 92x144 / Tree_03_sm 50x75; eco-groen (the owner: 'snap ik bij eco')."""
     def tree(w, h, leaves):
         im = canvas(w, h)
         d = ImageDraw.Draw(im)
@@ -587,15 +630,12 @@ def trees():
                       outline=c, width=lw)
         return done(im, name, w, h)
 
-    name = "B2EcoTree_01.png"
-    tree(91, 98, 2)
-    name = "B2EcoTree_02.png"
-    tree(125, 135, 3)
-    name = "B2EcoTree_03.png"
-    tree(92, 144, 3)
+    # v1.5.1 A3: alleen de KLEINE boom (B2EcoTree_03_sm, in de xN-kaart) wordt nog gebruikt;
+    # de grote B2EcoTree_01/02/03.png zijn na A3 ongebruikt (plantControl display:none) en worden
+    # niet meer gegenereerd -- opruimen uit overlay-src/overlay volgt apart (grep-check).
     name = "B2EcoTree_03_sm.png"
     tree(50, 75, 2)
-    return ["B2EcoTree_01.png", "B2EcoTree_02.png", "B2EcoTree_03.png", "B2EcoTree_03_sm.png"]
+    return ["B2EcoTree_03_sm.png"]
 
 
 # ------------------------------------------------------------------ 10. foto-achtergrond (JPEG 800x416)
@@ -634,12 +674,14 @@ def main():
     made.append(tpms_pulse('R'))
     # 8. brandstof-staven (rood)
     made += fuel_bars()
-    # 9. Effectiviteit: B2-kaartstijl + bomen (eco-groen)
+    # 9. Effectiviteit: B2-kaartstijl + bomen (eco-groen); v1.5.1 A3: boom-kaart 280x88 (tree_bg)
     made.append(effect_bg())
     made.append(meter_card())
     made.append(percent_badge())
     made.append(tree_bg())
     made += trees()
+    # 9b. v1.5.1 A5: "menu omhoog" ghost-knoppen (en/focus/hit/ds)
+    made += up_buttons()
     # 10. foto
     name, nbytes = car_photo()
     made.append(name)

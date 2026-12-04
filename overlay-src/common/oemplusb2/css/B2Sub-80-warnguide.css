@@ -1,0 +1,70 @@
+/* OEMPLUS-B2 submenus -- pakket P8 "warnguide" (B2Sub-80-warnguide.css, v2.1 2026-12-04)
+ * Wens the owner (docs/TODO-v1.5.1-SESSIE-2026-11-30.md): het Waarschuwingen-menu (app warnguide) stond in
+ * oude stijl doordat warnguide in de protected-lijst stond (body.OemplusB2 kwam er nooit).
+ * v2.1: "warnguide" is UIT PROTECTED_APPS gehaald in OemplusInject.js; de VEILIGHEIDS-contexten blijven
+ * protected via PROTECTED_CTXT: "warnguide/HighPriorityAlert" (wettelijke popup, Dialog3 met
+ * fullScreen:false, contentStyle style20 -- NOOIT restylen). "warnguide/WarningDetail" is NIET protected
+ * (krijgt WEL body.OemplusB2 en deze B2Sub-80-stijl).
+ *
+ * warnguide gebruikt ALLEEN gedeelde common-templates (warnguideApp.js _contextTable):
+ *   - WarningList      : List2Tmplt + List2Ctrl (titleConfiguration 'listTitle', titleStyle 'style03')
+ *   - HighPriorityAlert: Dialog3Tmplt (fullScreen:false, contentStyle 'style20') -- PROTECTED, zie boven
+ *   - WarningDetail    : ScrollDetailTmplt + ScrollDetailCtrl (controlStyle 'style2')
+ * List2 en Dialog3 worden al gedekt door B2Sub-10/20; dit pakket dekt de ScrollDetail-specifieke regels
+ * (titel + body-tokens) zodat WarningDetail in B2-stijl leest, ZONDER maten/posities (leesbaarheid).
+ *
+ * LET OP (o@m W5): de selectors hieronder zijn generiek (.ScrollDetailCtrl...), niet warnguide-specifiek:
+ * ScrollDetailTmplt komt in de v74-dump ook voor bij syssettings (AgreementsDisclaimers, legalDisclosure.js),
+ * dus die juridische teksten krijgen eveneens B2-stijl (cosmetisch; tekst blijft leesbaar). xmdata gebruikt
+ * eigen klassen en valt erbuiten.
+ *
+ * Spelregels (README-P1-P4.md): alleen body.OemplusB2-prefix; alleen color/font/background-image; GEEN
+ * left/top/width/height/position (ScrollDetail is een lees-scherm; hitbox/positie blijft OEM).
+ * Presto 2.12 / ASCII-only; valideer: python3 tools/check_presto.py. */
+
+/* ================= achtergrond: ScrollDetail paneel -> B2-vlak (zelfde PNG als Dialog3, 740x416) =================
+ * v2.1 fixronde B2 (o@m W6): de .focus-variant krijgt een EIGEN focus-afbeelding (rode rand), zodat de
+ * draaiknop-focus (tekst scrollt) zichtbaar blijft zoals in OEM (ScrollDetailBackground_Focus.png). */
+body.OemplusB2 .ScrollDetailCtrlBackground {
+  background-image: url(../images/B2DialogBg.png) !important;
+  background-repeat: no-repeat !important;
+  background-size: 100% !important;
+}
+body.OemplusB2 .ScrollDetailCtrlBackground.focus {
+  background-image: url(../images/B2DialogBg_Focus.png) !important;
+  background-repeat: no-repeat !important;
+  background-size: 100% !important;
+}
+/* header-balk van de detailpagina: B2-titelbalk (zelfde PNG als List2-titel) */
+body.OemplusB2 .ScrollDetailCtrlHeadBack {
+  background-image: url(../images/B2TitleBg.png) !important;
+  background-repeat: no-repeat !important;
+  background-size: 100% 100% !important;
+}
+
+/* ================= titel ================= */
+body.OemplusB2 .ScrollDetailCtrlTitleContainer {
+  color: #f2f3f5 !important;
+  font-family: "Tipperary Semibold", "Tipperary", Arial, sans-serif !important;
+  font-size: 28px !important;
+}
+/* titel-icoon: geen OEM-PNG wisselen (hitbox/decoratie), alleen de tekst-stijl via container */
+
+/* ================= body: ALLEEN tekst-tokens (nooit maten/posities) ================= */
+body.OemplusB2 .ScrollDetailCtrlBody_style1,
+body.OemplusB2 .ScrollDetailCtrlBody_style2,
+body.OemplusB2 .ScrollDetailCtrlBody_style3,
+body.OemplusB2 .ScrollDetailCtrlBody_style1_disabled,
+body.OemplusB2 .ScrollDetailCtrlBody_style2_disabled,
+body.OemplusB2 .ScrollDetailCtrlBody_style3_disabled {
+  color: #d9dde2 !important;
+  font-family: "Tipperary", Arial, Helvetica, sans-serif !important;
+  font-size: 28px !important;
+}
+/* scroll-indicator: B2-hairline kleur (decoratief, geen hitbox) */
+body.OemplusB2 .ScrollDetailCtrlScrollIndicator {
+  background-color: rgba(255, 255, 255, 0.25) !important;
+}
+body.OemplusB2 .ScrollDetailCtrlBodyShadow {
+  background-image: none !important;
+}

@@ -22,10 +22,12 @@
  * InCall2 "Mobile911"-stijl blijft OEM.
  *
  * v1.4-aanpassingen t.o.v. het prototype (BOUWPLAN P6 stap 1 + task):
- *  - par.A2 dekking-fix (B2DialogBgSolid/FsSolid) NIET overgenomen: v1.4-P2 (commit ca192db6, p2_dialog3.py)
- *    genereert B2DialogBg(Fs).png al met een DEKKENDE scrim (alpha 255 over het hele dialog-vlak, paneel wit
- *    10% + rand 26% erboven, zelfde geometrie 70..730 x 10..406 / Fs 74..470). Dubbel werk zou de PNG's
- *    B2DialogBg*Solid overschrijven zonder zichtbaar verschil; dekking is in v1.4 dus al gedekt (H15).
+ *  - par.A2 dekking-fix (B2DialogBgSolid/FsSolid) NIET overgenomen: dekking zit in de P2-generator zelf.
+ *    LET OP (gecorrigeerd v1.5.1, review M1): de v1.4-p2_dialog3.py tekende het paneel als fill=(255,255,255,10)
+ *    OP het scrim -- ImageDraw vervvangt pixels (geen alpha-blending), dus het paneel werd alpha 10
+ *    (NIET "scrim + 10% wit") en de popups waren doorzichtig. Sinds v1.5.1 genereert p2_dialog3.py het
+ *    paneel DEKKEND in de ontwerpkleur #1c1d1e (alpha 255, alpha_composite over scrim #030405, incl. de
+ *    1-3 px rand); A1 is geen nabewerking meer (make_dialogbg_dekkend.py is nu alleen een --check).
  *  - par.A generieke focus-ring-fix (._Green_En._focused / ._Red_En._focused op ALLE Dialog3-knoppen) is een
  *    B2Sub-20-voorstel (zie rapport/NOTITIE); hier ALLEEN het phone-specifieke deel: Dialog3Ctrl_Style04 ~
  *    .Dialog3Ctrl_Buttons knoppen (B2CallBtn*_Focus = witte ring in de PNG zelf).
@@ -65,7 +67,11 @@ body.OemplusB2 .Dialog3Ctrl_Style04 ~ .Dialog3Ctrl_Buttons [class*="_Red_En"] {
   color: #ffffff !important;
 }
 /* beller: ronde avatar -- placeholder op de inhoud-container (0 0 = linksboven van Style04, 146x146),
- * foto = inline background van Image1 erboven (rond). Boxen Text1 479x43 / Text2 479x40 / Image1 146x146 = OEM */
+ * foto = inline background van Image1 erboven (rond). Boxen Text1 479x43 / Text2 479x40 / Image1 146x146 = OEM.
+ * v1.5.1 m4 (review): A2 (::before + pointer-events) teruggedraaid naar de v1.5-staat -- de enige echte
+ * oorzaak van bel-opnemen.png was het alpha-10 paneel (A1, nu dekkend #1c1d1e); de ::before was de eerste
+ * in de hele B2-overlay en pointer-events:none wordt door Presto 2.12 op HTML genegeerd. Avatar als
+ * background-image met no-repeat 0 0 tekent al alleen 146x146 linksboven (pixel-identiek met v1.5). */
 body.OemplusB2 .Dialog3Ctrl_Style04 {
   background-image: url(../images/B2CallAvatar146.png) !important;
   background-position: 0 0 !important;

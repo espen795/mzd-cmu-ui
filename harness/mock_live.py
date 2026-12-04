@@ -10,14 +10,14 @@ Stdlib only. Modi (env MOCK_MODE of --mode):
   rijdend    nu.rijdend=true, kmh=62
   geenws     alleen /live.js + /live.json (geen WS-upgrade -> 400)
   segment    seg wisselt na 10 s
-Fixtures: harness/fixtures/live-sample.json (synthetic) (aangevuld met rit/vorige_rit voor de paneel-pagina's).
+Fixtures: toolkit-v4.9.0/pi/samples/live.json (aangevuld met rit/vorige_rit voor de paneel-pagina's).
 Gebruik: python3 mock_live.py --mode live --port 8765  (draait tot stop)
 """
 import json, os, sys, time, hashlib, base64, struct, threading, socketserver, re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 MZD = os.path.normpath(os.path.join(HERE, "../.."))
-FIX = os.path.join(HERE, "fixtures", "live-sample.json")  # synthetic sample
+FIX = os.path.join(MZD, "toolkit-v4.9.0/pi/samples/live.json")
 
 def fixture():
     d = json.load(open(FIX, encoding="utf-8"))
@@ -32,7 +32,7 @@ def fixture():
                      "opschakelen_rpm": 1850, "hard_optrekken": 1, "hard_remmen": 0,
                      "ruwste": {"van": "2", "naar": "3", "min": 12}})
     d.setdefault("vorige_rit", {})
-    d["vorige_rit"].update({"start": "2026-01-09 17:30:00", "km": 115.1, "rijdend_min": 82,
+    d["vorige_rit"].update({"start": "2026-11-24 15:50:58", "km": 115.1, "rijdend_min": 82,
                             "cijfer": 8.6, "trend": [8.1, 8.6],
                             "deelcijfers": {"Inkoppelen (koppeling op)": 8.2, "Gas los / koppeling in": 5.4,
                                             "Schakelmoment": 9.5, "Rustig optrekken": 8.2,

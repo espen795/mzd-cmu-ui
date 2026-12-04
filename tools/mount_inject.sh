@@ -1,9 +1,12 @@
 #!/bin/sh
+# v2.0-A7 (2026-11-30): md5sum -c via 'grep -v '^#' ... | md5sum -c -' (commentaar-robust; busybox 1.19
+# telt '#'-regels anders als FAILED -- zie bundel l0-live-transport-2026-11-30). v2.0-OVERLAY-MD5.txt
+# bevat actueel geen '#'-regels, dit is defensief.
 # mount_inject.sh v1.0 -- draait OP DE CMU (busybox 1.19 ash). Enige script dat mount: bind-mount van de proefkopie
 # over /jci/gui (RAM-only; reboot = weg). Schrijft niets onder /jci; alleen het sessielog onder /data_persist/oemplus-test.
 # Geen smctl, geen kill, geen Opera-reload.
 # Gebruik:  sh mount_inject.sh camera-ok [--nieuwe-sessie]
-#   camera-ok        bevestigt dat de gebruiker in DEZE boot voor de mount de achteruitrijcamera heeft gecontroleerd (R -> beeld -> P)
+#   camera-ok        bevestigt dat the owner in DEZE boot voor de mount de achteruitrijcamera heeft gecontroleerd (R -> beeld -> P)
 #   --nieuwe-sessie  eerste mount van een nieuwe sessie: oud sessielog wordt bewaard als .vorige
 # Harde prechecks (alle STOP = niets gemount):
 #   0. scripts == TOOLS-MD5.txt (M6)
@@ -23,7 +26,7 @@ fail() { echo "STOP: $*"; exit 1; }
 md5of() { md5sum "$1" 2>/dev/null | cut -d' ' -f1; }
 bootid() { cat /proc/sys/kernel/random/boot_id 2>/dev/null || grep '^btime' /proc/stat | cut -d' ' -f2; }
 
-[ "$1" = camera-ok ] || fail "eerst camera-check (de gebruiker: R -> camerabeeld OK -> P), dan: sh mount_inject.sh camera-ok"
+[ "$1" = camera-ok ] || fail "eerst camera-check (the owner: R -> camerabeeld OK -> P), dan: sh mount_inject.sh camera-ok"
 NEW=0; [ "$2" = --nieuwe-sessie ] && NEW=1
 [ -n "$2" ] && [ "$NEW" = 0 ] && fail "onbekende optie '$2'"
 B=$(bootid); [ -n "$B" ] || fail "boot-id onleesbaar"
@@ -39,7 +42,8 @@ fi
 
 # 0. eigen scripts intact (M6)
 [ -f "$PKG/TOOLS-MD5.txt" ] || fail "$PKG/TOOLS-MD5.txt ontbreekt"
-( cd "$PKG" && md5sum -c TOOLS-MD5.txt >/dev/null 2>&1 ) || { ( cd "$PKG" && md5sum -c TOOLS-MD5.txt 2>&1 | grep -v ': OK$' ); fail "scripts in $PKG kloppen niet met TOOLS-MD5.txt"; }
+[ "$(grep -vc '^#' "$PKG/TOOLS-MD5.txt")" -gt 0 ] || fail "TOOLS-MD5.txt leeg (alleen #)";
+( cd "$PKG" && grep -v '^#' TOOLS-MD5.txt | md5sum -c - >/dev/null 2>&1 ) || { ( cd "$PKG" && grep -v '^#' TOOLS-MD5.txt | md5sum -c - 2>&1 | grep -v ': OK$' ); fail "scripts in $PKG kloppen niet met TOOLS-MD5.txt"; }
 echo "scripts OK (TOOLS-MD5.txt)"
 
 # 1. AA-guard
@@ -69,7 +73,7 @@ echo "$B mount uptime=$(cut -d' ' -f1 /proc/uptime)" >> "$SLOG"; sync
 mount --bind "$COPY" /jci/gui || { echo "$B terug mount-faalde" >> "$SLOG"; sync; echo "FOUT: mount --bind faalt"; exit 2; }
 if grep -q " /jci/gui " /proc/mounts && [ "$(md5of "/jci/gui/$PROOF")" = "$WANT" ]; then
   echo "GEMOUNT en bewezen: $(grep ' /jci/gui ' /proc/mounts | tail -1)"
-  echo "Nu: de gebruiker opent Applicaties > Brandstofverbruik (paneel 'OEM+ - B2 (proef, v1.5)'). Terug: sh $PKG/terug_inject.sh"
+  echo "Nu: the owner opent Applicaties > Brandstofverbruik (paneel 'OEM+ - B2 (proef, v1.5)'). Terug: sh $PKG/terug_inject.sh"
   exit 0
 fi
 umount /jci/gui 2>/dev/null

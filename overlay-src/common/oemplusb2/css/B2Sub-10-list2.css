@@ -26,6 +26,10 @@ body.OemplusB2 .List2Ctrl.listTitle.listTitleThick .List2CtrlTitle {
 body.OemplusB2 .List2Ctrl.tabsTitle .List2CtrlTitle {
   background-image: none;
 }
+/* v2.1 (2026-12-04, wens by the owner): warnguide (Waarschuwingshandleiding) krijgt WEL body.OemplusB2 voor de
+ * submenu-stijl (List2 WarningList + ScrollDetail WarningDetail; zie B2Sub-80-warnguide.css), maar de
+ * VEILIGHEIDS-popup blijft protected: warnguide/HighPriorityAlert staat in PROTECTED_CTXT in OemplusInject.js
+ * ("warnguide" is v2.1 uit PROTECTED_APPS gehaald, de per-context uitsluiting dekt de popup af). */
 /* v1.4 (live 27-11: "Systeeminformatie-tab toont niet goed"): bij tabsTitle is de titel-balk (69 px) verborgen
  * achter de tabbalk; de generieke B2-regel `background-image: none` op .List2Ctrl.tabsTitle .List2CtrlTitle
  * zet de OEM-header-bg af, maar de titel-TEKST (.line1 30px !important) blijft op de OEM-positie staan en

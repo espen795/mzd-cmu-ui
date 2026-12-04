@@ -28,7 +28,7 @@ Output:   harness/RESULTS-V14-BEWAKER.json + shots/v14-bewaker-*.png ; exit 1 bi
 """
 import os, sys, json, re
 HERE = os.path.dirname(os.path.abspath(__file__))
-B2H = os.path.join(HERE, "lib")
+B2H = os.path.join(os.path.dirname(os.path.abspath(__file__)), "lib")
 sys.path.insert(0, B2H)
 import hlib
 hlib.SHIM += ("\nObject.defineProperty(Element.prototype, 'currentStyle', { configurable: true,"

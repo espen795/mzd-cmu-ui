@@ -4,6 +4,7 @@
 cd "$(dirname "$0")"
 L=/tmp/v15all; mkdir -p "$L"; : > run_all_v15.log
 run() { n=$1; shift; timeout 1500 python3 -u "$@" > "$L/$n.log" 2>&1; echo "$n EXIT $? $(grep -E '[0-9]+ checks, [0-9]+ gefaald|RESULTAAT|PASS.*FAIL' "$L/$n.log" | tail -1)" >> run_all_v15.log; }
+run review      run_v15_review.py
 for m in live rijdend motoruit nostream oud kapot geenws; do run rit-$m run_v15_rit.py --mode $m; done
 for m in live geen kapot geenws; do run liveunit-$m run_v15_live_unit.py --mode $m; done
 run inject      run_v15_inject.py

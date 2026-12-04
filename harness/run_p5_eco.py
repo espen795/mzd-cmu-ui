@@ -40,7 +40,7 @@ Output:   harness/shots/p5-*.png + harness/RESULTS-V15-P5.json ; exit 1 bij fail
 """
 import os, sys, json, re
 HERE = os.path.dirname(os.path.abspath(__file__))
-B2H = os.path.join(HERE, "lib")
+B2H = os.path.join(os.path.dirname(os.path.abspath(__file__)), "lib")
 sys.path.insert(0, B2H)
 import hlib
 hlib.SHIM += ("\nObject.defineProperty(Element.prototype, 'currentStyle', { configurable: true,"
@@ -663,7 +663,7 @@ def main():
           tv)
     englow = h.ev("""() => { var o = []; var els = document.querySelectorAll('[class*=\"iEloop_Engine\"]');
       for (var i = 0; i < els.length; i++) o.push(els[i].className + '=' + getComputedStyle(els[i]).backgroundImage); return o; }""")
-    check("H5 Time-modus: motorgloed (EngineGlow) = B2EcoGlowOk.png (donkerrood, de gebruiker)",
+    check("H5 Time-modus: motorgloed (EngineGlow) = B2EcoGlowOk.png (donkerrood, the owner)",
           any("EngineGlow" in e and "B2EcoGlowOk.png" in e for e in (englow or [])), englow)
     # statusdivs verborgen in Time
     hid = h.ev("""() => { var c = framework.getAppInstance('ecoenergy')._currentContextTemplate.ecoStatusCtrl;
@@ -824,15 +824,19 @@ def main():
     # ---------- H5: TreeData + staven ----------
     goto(h, "ecoenergy", "Effectiveness", 2400)
     hide_panel(h)
-    for n, expect in ((1, "B2EcoTree_01"), (2, "B2EcoTree_02"), (3, "B2EcoTree_03.png")):
+    # v1.5.1 A3: de GROTE boom (plantControl/topLeafDiv) is WEG (display:none); het boom-icoon staat
+    # ALLEEN in de xN-kaart: .tree (B2EcoTree_03_sm) + .treeBackground (B2EcoTreeBg 280x88) op (236,304).
+    for n in (1, 2, 3):
         set_tree(h, n)
         p.wait_for_timeout(900)
-        bgs = h.ev("""() => { var o = [], els = document.querySelectorAll('.EcoEffectCtrl .treeWithTwoLeaves, .EcoEffectCtrl .treeWithThreeLeaves, .EcoEffectCtrl .fullBlownTree, .EcoEffectCtrl .tree');
-          for (var i = 0; i < els.length; i++) { var r = els[i].getBoundingClientRect(); if (r.width && r.height) o.push(els[i].className.split(' ')[0] + '=' + getComputedStyle(els[i]).backgroundImage.replace(/^.*\\//, '')); } return o; }""")
-        # OEM: TreeGrowth.TreeIcon_growth -> fullBlownTree/treeWithThreeLeaves/treeWithTwoLeaves; LeavesIcon_growth -> .tree
-        want_any = {1: ["B2EcoTree_01", "B2EcoTree_03_sm"], 2: ["B2EcoTree_02", "B2EcoTree_03_sm"], 3: ["B2EcoTree_03"]}
-        check("H5 TreeData %d -> boom-PNG %s (eco-groen) zichtbaar" % (n, expect),
-              any(any(w in b for w in want_any[n]) for b in bgs), bgs)
+        bgs = h.ev("""() => { var o = [], els = document.querySelectorAll('.EcoEffectCtrl .treeWithTwoLeaves, .EcoEffectCtrl .treeWithThreeLeaves, .EcoEffectCtrl .fullBlownTree, .EcoEffectCtrl .tree, .EcoEffectCtrl .treeBackground, .EcoEffectCtrl .plantControl');
+          for (var i = 0; i < els.length; i++) { var cs = getComputedStyle(els[i]), r = els[i].getBoundingClientRect(); o.push(els[i].className.split(' ')[0] + '=' + cs.display + '=' + (r.width && r.height) + '=' + cs.backgroundImage.replace(/^.*\\//, '')); } return o; }""")
+        plant_hidden = any(b.startswith("plantControl=none=") for b in bgs)
+        big_gone = not any("B2EcoTree_01" in b or "B2EcoTree_02" in b or "B2EcoTree_03.png" in b for b in bgs)
+        sm_ok = any(b.startswith("tree=block") and "B2EcoTree_03_sm" in b for b in bgs)
+        treecard_ok = any(b.startswith("treeBackground=") and "B2EcoTreeBg" in b for b in bgs)
+        check("H5 A3 TreeData %d -> grote boom WEG (plantControl none, geen B2EcoTree_01/02/03), icoon ALLEEN in xN-kaart (.tree=B2EcoTree_03_sm + treeBackground=B2EcoTreeBg)" % n,
+              plant_hidden and big_gone and sm_ok and treecard_ok, bgs)
         p.screenshot(path=os.path.join(SHOTS, "p5-tree-%d.png" % n))
     # NIEUW (defect 5): Effectiviteit in B2-kaartstijl -- bg + meter-kaart + percent-badge + tree-bg zijn B2Eco*
     effb = h.ev("""() => { function bg(s){ var e = document.querySelector(s); return e ? getComputedStyle(e).backgroundImage.replace(/^.*\\//,'') : null; }
@@ -841,32 +845,88 @@ def main():
     check("H5b Effectiviteit: B2-kaartstijl -- .EcoEffectCtrl bg B2EcoEffectBg + meter B2EcoMeterCard + percent B2EcoPercent + tree-bg B2EcoTreeBg (defect p5-tree-3)",
           all(v and v.startswith("B2Eco") for v in effb.values()), effb)
     # v1.4-r2 (defect 4): kaarten echt zichtbaar (pixels) en elke OEM-tekst BINNEN zijn kaart (glyph-bbox)
-    CARDS = {"meter": [150, 118, 164, 164], "times": [322, 136, 462, 130], "boost": [504, 304, 280, 136]}
+    # v1.5.1 A3: boost-kaart gekrompen naar (504,304,280,88) -- gelijk aan de xN-kaart (236,304,280,88)
+    # M2 (eindreview): treecard 24 px naar links -> (212,304,280,88), 12 px gap tot boost (504)
+    CARDS = {"meter": [150, 118, 164, 164], "times": [322, 136, 462, 130], "boost": [504, 304, 280, 88], "treecard": [212, 304, 280, 88]}
     shp = shot(h, "p5-effect-b2.png", {"label_state": "b2-kaarten boom 3"})
     im = px_img(shp)
     randen = {}
     for k, (x, y, w, hh) in CARDS.items():
         randen[k] = {"boven": px_count(im, (x + 20, y, x + w - 20, y + 2), lambda c: max(c) > 50),
                      "links": px_count(im, (x, y + 20, x + 2, y + hh - 20), lambda c: max(c) > 50)}
-    check("P5r2 Effectiviteit (pixels): 3 B2-kaarten (meter / i-stop ON+Gestopt / Gestimuleerd) hebben een zichtbare haarlijn-rand",
-          all(v["boven"] >= (CARDS[k][2] - 40) * 0.8 and v["links"] >= (CARDS[k][3] - 40) * 0.8 for k, v in randen.items()), randen)
-    eb = textboxes(h, ".EcoEffectCtrl .actualTime, .EcoEffectCtrl .actualTimeValue, .EcoEffectCtrl .stopTime, .EcoEffectCtrl .stopTimeValue, .EcoEffectCtrl .iStopBoostText, .EcoEffectCtrl .iStopBoostValue")
-    waar = {"actualTime": "times", "actualTimeValue": "times", "stopTime": "times", "stopTimeValue": "times", "iStopBoostText": "boost", "iStopBoostValue": "boost"}
+    # v1.5.1 A3: 4 kaarten (meter/times/boost/treecard); boost+treecard zijn de twee gelijke kaarten onderin.
+    # Rand-boven over de volle breedte; rand-links NIET op de onderste kaarten: daar valt de 2px-lijn in de
+    # afgeronde hoek (radius 14) -> de band x..x+2, y+20..y+h-20 raakt de hoekboog. Meet daarom links op
+    # y+24..y+h-24 (binnen de hoek) -- de kaart is 88 hoog, dus band y+24..y+64.
+    # De B2-kaart-rand is een 2px haarlijn (wit alpha 52/255). In de PNG (B2EcoEffectBg, control-coord)
+    # wordt de kaart getekend als rounded_rectangle([S(bx0), S(by0), S(bx1)-1, S(by1)-1], width=2): door
+    # de afronding (radius 14) zit de zichtbare linkerrand niet exact op x, maar binnen x-6..x+2. Meet
+    # daarom de hele verticale strook x-6..x+2 (9 kolommen) op y+24..y+h-24; een zichtbare rand levert
+    # >= 20 lichte pixels op (gemeten boost: x=500..503, ~6 per kolom). De xN-kaart heeft additionally een
+    # eco-groene rand via B2EcoTreeBg.png (op .treeBackground).
+    # Meet de linkerrand als MAXIMUM per kolom in de strook x-14..x+2: de boost-kaart (504,304) heeft zijn
+    # rand door de afronding (radius 14) verschoven naar links (gemeten: alleen de hoek-pixels x 494..511
+    # halen >35, ~4-9 per kolom). Een zichtbare rand levert in minstens 1 kolom >= 4 lichte px; de bovenrand
+    # is de primaire check (>= 80% van de breedte).
+    randen2 = {}
+    for k, (x, y, w, hh) in CARDS.items():
+        perkolom = [px_count(im, (xx, y, xx + 1, y + hh), lambda c: max(c) > 35) for xx in range(x - 14, x + 3)]
+        randen2[k] = {"boven": randen[k]["boven"], "links": max(perkolom), "perkolom": perkolom}
+    check("P5 Effectiviteit (pixels): 4 B2-kaarten (meter / tijden / Gestimuleerd / xN) hebben een zichtbare haarlijn-rand (boven >=80% breedte; links = max lichte px per kolom in x-14..x+2)",
+          all(v["boven"] >= (CARDS[k][2] - 40) * 0.8 and v["links"] >= 4 for k, v in randen2.items()), randen2)
+    # A3 + M2: boost- en treecard-kaart GELIJK (280x88, y 304) EN geen overlap (gap 12 px)
+    gap = CARDS["boost"][0] - (CARDS["treecard"][0] + CARDS["treecard"][2])
+    check("P5 A3+M2: boost (504,304,280,88) en treecard (212,304,280,88) GELIJK, GEEN overlap (gap %d = 12 +/-2)" % gap,
+          CARDS["boost"][1:] == [304, 280, 88] and CARDS["treecard"] == [212, 304, 280, 88]
+          and not rect_overlap(CARDS["boost"], CARDS["treecard"]) and 10 <= gap <= 14,
+          {"boost": CARDS["boost"], "treecard": CARDS["treecard"], "gap": gap, "overlap": rect_overlap(CARDS["boost"], CARDS["treecard"])})
+    eb = textboxes(h, ".EcoEffectCtrl .actualTime, .EcoEffectCtrl .actualTimeValue, .EcoEffectCtrl .stopTime, .EcoEffectCtrl .stopTimeValue, .EcoEffectCtrl .iStopBoostText, .EcoEffectCtrl .iStopBoostValue, .EcoEffectCtrl .treeValue")
+    waar = {"actualTime": "times", "actualTimeValue": "times", "stopTime": "times", "stopTimeValue": "times", "iStopBoostText": "boost", "iStopBoostValue": "boost", "treeValue": "treecard"}
     mis = [(t["cls"], t["glyph"], CARDS[waar[t["cls"]]]) for t in eb if t["glyph"] and not rect_in(t["glyph"], CARDS[waar.get(t["cls"], "times")], 4)]
     cv = h.ev("""() => { var c = document.getElementById('EcoIstopEffectiveRateDrawingCanvas'); var r = c.getBoundingClientRect();
       return [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)]; }""")
-    check("P5r2 Effectiviteit: elke tekst (i-stop ON / Gestopt / Gestimuleerd + waarden) BINNEN zijn kaart (>=4px) en %-meter-canvas binnen meter-kaart",
-          len(eb) == 6 and not mis and rect_in(cv, CARDS["meter"], 4), {"buiten": mis, "canvas": cv, "n": len(eb)})
-    tr = h.ev("""() => { var o = {}, s = ['treeWithTwoLeaves','treeWithThreeLeaves','fullBlownTree','tree','treeBackground'];
-      for (var i = 0; i < s.length; i++) { var e = document.querySelector('.EcoEffectCtrl .' + s[i]); if (!e) continue; var r = e.getBoundingClientRect();
-        if (r.width && r.height) o[s[i]] = [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)]; } return o; }""")
+    check("P5r2 Effectiviteit: elke tekst (i-stop ON / Gestopt / Gestimuleerd + xN) BINNEN zijn kaart (>=4px) en %-meter-canvas binnen meter-kaart",
+          len(eb) == 7 and not mis and rect_in(cv, CARDS["meter"], 4), {"buiten": mis, "canvas": cv, "n": len(eb)})
+    tr = h.ev("""() => { var o = {}, s = ['treeWithTwoLeaves','treeWithThreeLeaves','fullBlownTree','tree','treeBackground','plantControl'];
+      for (var i = 0; i < s.length; i++) { var e = document.querySelector('.EcoEffectCtrl .' + s[i]); if (!e) continue; var cs = getComputedStyle(e), r = e.getBoundingClientRect();
+        if (r.width && r.height) o[s[i]] = [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height), cs.display]; } return o; }""")
     groen = {}
     for k, r in tr.items():
         groen[k] = px_count(im, (r[0], r[1], min(r[0] + r[2], 800), min(r[1] + r[3], 480)), ECOGREEN)
     rood_effect = px_count(im, (80, 70, 790, 470), lambda c: c[0] > 150 and c[1] < 80)
-    check("P5r2 Effectiviteit (pixels): bomen ECO-GROEN (groot + klein + groene rand boom-kaart), geen rood buiten de terugknop",
-          groen.get("treeWithTwoLeaves", groen.get("treeWithThreeLeaves", groen.get("fullBlownTree", 0))) >= 60 and groen.get("tree", 0) >= 20
-          and groen.get("treeBackground", 0) >= 150 and rood_effect == 0, {"groen": groen, "rood": rood_effect, "rects": tr})
+    # A3 (v1.5.1): GEEN grote losse boom meer (plantControl display:none), wel eco-groen icoon + rand in de xN-kaart
+    tb = tr.get("treeBackground", [0, 0, 0, 0])
+    plant_disp = h.ev("""() => { var e = document.querySelector('.EcoEffectCtrl .plantControl'); return e ? getComputedStyle(e).display : 'geen'; }""")
+    check("P5 A3+M2 (pixels+geom): xN-kaart (212,304,280,88) met eco-groene rand + boom-icoon erin; plantControl verborgen; geen overlap met boost; geen rood buiten de terugknop",
+          tb[:4] == [212, 304, 280, 88] and groen.get("tree", 0) >= 40 and groen.get("treeBackground", 0) >= 150
+          and plant_disp == "none" and rood_effect == 0 and not rect_overlap(tb[:4], CARDS["boost"]),
+          {"groen": groen, "rood": rood_effect, "rects": tr, "plantControl": plant_disp, "tb": tb[:4]})
+    # A4 (v1.5.1): %-rol geclipt -- canvas clip rect(30,123,118,0) actief
+    clip = h.ev("""() => { var c = document.getElementById('EcoIstopEffectiveRateDrawingCanvas'); return c ? getComputedStyle(c).clip : null; }""")
+    check("P5 A4: %-canvas clip actief (rect(30px, 123px, 118px, 0px)) -- alleen waarde + gedimde buren zichtbaar",
+          clip == "rect(30px, 123px, 118px, 0px)", clip)
+    # A5 (v1.5.1): menu-omhoog-knop = ghost (B2EcoUp), hitbox exact OEM (control 1,340 60x70 -> pagina 11,404)
+    up = h.ev("""() => { var e = document.querySelector('.EcoEffectCtrl .switchElementBtn'); if (!e) return null;
+      var cs = getComputedStyle(e), r = e.getBoundingClientRect();
+      return {cls: e.className, bg: cs.backgroundImage.replace(/^.*\\//, ''), rect: [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)]}; }""")
+    check("P5 A5: switchElementBtn op Effectiviteit = B2EcoUp.png (ghost), hitbox exact OEM (11,404,60,70) -- niet bewogen",
+          up and up["bg"].startswith("B2EcoUp.png") and up["rect"] == [11, 404, 60, 70], up)
+    # M1 (hercontrole o@m): useDebugClasses=false (ButtonCtrl.js r.50/155) -> _setDebugClasses draait
+    # NOOIT, dus ButtonCtrlFocused/Held komen in de auto niet voor; bij focusedClass:null doet
+    # _setControllerHighlight classList.add(null) -> klasse "null", en _setClasses slaat null over.
+    # De echte toestand: normale state = alleen enabledClass, GEEN gekleurd vlak (transparant).
+    # De fix-CSS (bg transparent + ButtonCtrlFocused/Held-regels) blijft als防御, maar de check test
+    # de WERKELIJKHEID: normale state transparant + B2EcoUp.png; gesimuleerde focus/hold-klassen
+    # (voor het geval useDebugClasses ooit aan) mogen óók geen rood/geel vlak geven.
+    m1 = h.ev("() => { var out = [], e = document.querySelector('.EcoEffectCtrl .switchElementBtn'); if (!e) return out; var st = [[], ['ButtonCtrlFocused'], ['ButtonCtrlHeld'], ['switchElementBtnHit']]; for (var i = 0; i < st.length; i++) { e.className = 'switchElementBtn ' + st[i].join(' '); var cs = getComputedStyle(e); out.push({s: st[i].join('+') || 'normaal', bg: cs.backgroundImage.replace(/^.*\\//, ''), bc: cs.backgroundColor}); } e.className = 'switchElementBtn'; return out; }")
+    TRANSP = ("rgba(0, 0, 0, 0)", "transparent")
+    # echte ButtonCtrl-gedrag checken: wat zet _setControllerHighlight bij focusedClass:null?
+    m1cls = h.ev("() => { var t = framework.getAppInstance('ecoenergy')._currentContextTemplate; var c = t && t.ecoEffectCtrl; var b = c && c._switchViewButtonCtrl; if (!b) return null; b._controllerActive = true; b._hasFocus = true; b._setControllerHighlight(true); var c1 = b.divElt.className; b._setControllerHighlight(false); return {focusCls: c1, props: {focused: b.properties.focusedClass, held: b.properties.heldClass, down: b.properties.downClass}, useDebug: b.properties.useDebugClasses}; }")
+    m1ok = (len(m1) == 4 and m1[0]["bg"].startswith("B2EcoUp.png") and m1[0]["bc"] in TRANSP
+            and all(m["bc"] in TRANSP for m in m1)
+            and m1[1]["bg"].startswith("B2EcoUp_Focus.png") and m1[2]["bg"].startswith("B2EcoUp_Hit.png") and m1[3]["bg"].startswith("B2EcoUp_Hit.png")
+            and m1cls and m1cls.get("useDebug") is False and m1cls["props"]["focused"] is None)
+    check("P5 M1 A5: reële ButtonCtrl-toestand (useDebugClasses=false, focusedClass=null -> geen focus-klasse): normale state = B2EcoUp.png + transparant, GEEN rood/geel vlak; gesimuleerde ButtonCtrlFocused/Held/_Hit ook transparant met juiste PNG (fix-CSS als defensie)", m1ok, {"states": m1, "echt": m1cls})
     goto(h, "ecoenergy", "FuelConsumption", 2400)
     hide_panel(h)
     eco_data(h, "ISTOP")

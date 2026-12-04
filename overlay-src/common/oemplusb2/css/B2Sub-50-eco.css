@@ -1,5 +1,5 @@
 /* OEMPLUS-B2 / P5-eco -- pakket P5 (eco-bel, optie B, 2026-11-27) in inject-v1.4.
- * Bron: ui-mockup-v1.0/eco-bel/optieB/ONTWERP-B.md (commit 601d9626) + BORD-B.png + de gebruiker-wijzigingen:
+ * Bron: ui-mockup-v1.0/eco-bel/optieB/ONTWERP-B.md (commit 601d9626) + BORD-B.png + owner changes:
  *   Klaar/OK = donkerrood (#8E1A22 lijn / #B0202C accent, Mazda Soul Red donker) i.p.v. groen; focus
  *   blijft fel rood #C8102E met gloed (DESIGN-SYSTEEM par.2). Waarschuwing = amber #E7A23A.
  *   Motor-uit gloed = donkerrood. Effectiviteit-bomen blijven eco-groen #3FB68B. Brandstofverbruik-
@@ -92,21 +92,29 @@ body.OemplusB2 .EcoStatusCtrl_iStop_Status_Battery { background-image: url(../im
 
 /* ------------------------------------------------------------------ 3. GEREED-pil (iStopStatusText) -- CSS-only wit
  * ONTWERP-B par.6: neutraal wit (de span staat voor de statusdivs in de DOM, geen sibling-selector
- * naar rood/amber mogelijk). Positie = centrale pil (control x 270..530, y 256..308). */
+ * naar rood/amber mogelijk).
+ * v2.1 (2026-12-04, wens by the owner, shot logs/shots-2026-11-30/brandstof-klaar.png): de pil stond OVER de bumper
+ * van de auto-afbeelding (B2EcoCarPhoto_B.jpg 800x416 vult de hele control). Nu ONDER de auto. De pil is een
+ * span BINNEN .EcoStatusCtrl_iStop_Container (container-top 328, control 0..416): top is container-relative.
+ * De auto-bumper in de JPEG zit rond control-y ~300..360, dus pil op control-y 372..416 (container-top 328
+ * -> top 44..88). Presto content-box: height 44 + border 2x2 = 48 px totaal, dus top 44 -> onderrand
+ * 328+44+48 = 420 = 4 px VOORBIJ de control (416) en de schermrand (pagina 480) -- afgekapt (o@m W9).
+ * Gekozen: top 36 -> 328+36+48 = 412 < 416: 4 px lucht onder de pil, binnen de control en het scherm. */
 body.OemplusB2 .EcoStatusCtrl_iStop_Status_Text {
   left: 270px !important;
-  top: -72px !important;
+  top: 36px !important;         /* v2.1 fixronde B2 (o@m W9): container-top 328 + 36 = control-y 364; 36+48=84 < 88, binnen 416 */
   width: 260px !important;
-  height: 52px !important;
-  line-height: 48px !important;
-  font-size: 30px !important;
+  height: 44px !important;
+  line-height: 40px !important;
+  font-size: 28px !important;
   font-family: "Tipperary Semibold", Arial, sans-serif !important;
   color: #f6f7f9 !important;
   background-color: rgba(11, 13, 16, 0.80) !important;
   background-image: url(../images/B2EcoGereedPill.png) !important;
   background-repeat: no-repeat !important;
+  background-size: 100% 100% !important;
   border: 2px solid rgba(255, 255, 255, 0.22) !important;
-  border-radius: 14px !important;
+  border-radius: 12px !important;
   text-align: center !important;
 }
 
@@ -167,7 +175,7 @@ body.OemplusB2 .B2EcoPanelOpen .B2EcoTpmsL,
 body.OemplusB2 .B2EcoPanelOpen .B2EcoTpmsR {
   display: none !important;
 }
-/* v1.5 (v1.4-open punt, de gebruiker 2026-11-27): rij 3 eco (TPMS-bandenbubbels + pil/accu-bubbels) verbergen zolang het
+/* v1.5 (v1.4-open punt, the owner 2026-11-27): rij 3 eco (TPMS-bandenbubbels + pil/accu-bubbels) verbergen zolang het
  * UMP open is (klasse B2UmpOpen op de template-div, gezet door OemplusInject.js zodang de OEM-UMP eroverheen staat).
  * Review v1.5: B2EcoAccuL/R bestonden niet; de accu/motor/AC-bubbels + pil zijn de iStop_Status-lagen.
  * De TPMS-bubbels waren al weg bij het proefmenu (B2EcoPanelOpen); nu ook bij de UMP. Puur display:none op decoratieve,
@@ -269,7 +277,7 @@ body.OemplusB2 .EcoStatusCtrl_iStop_Time_Frame .EcoStatusCtrl_timeUnit {
   font-family: Tipperary, Arial, sans-serif !important;
   color: #9aa1aa !important;
 }
-/* motorgloed in Time-modus: donkerrood (de gebruiker) i.p.v. groen */
+/* motorgloed in Time-modus: donkerrood (the owner) i.p.v. groen */
 body.OemplusB2 .EcoStatusCtrl_iEloop_Engine { background-image: none !important; }
 body.OemplusB2 .EcoStatusCtrl_iEloop_EngineGlow,
 body.OemplusB2 .EcoStatusCtrl_iEloop_EngineGlow_J78A {
@@ -373,7 +381,7 @@ body.OemplusB2 .EcoStatusCtrl_iStop_Container {
 body.OemplusB2 .EcoStatusCtrl_iStop_Title { background-image: none !important; }
 
 /* =================================================================== 9. Brandstofverbruik (FuelConsumption)
- * Staven rood (de gebruiker, v1.5-r2): huidige reis = HELDER rood #E8323C, zuinig = #B0202C, overig = GEDEMPT
+ * Staven rood (the owner, v1.5-r2): huidige reis = HELDER rood #E8323C, zuinig = #B0202C, overig = GEDEMPT
  * donkerrood #701E26 (B2EcoBarNarrow/Wide.png; NIET meer grijs), kapjes lichtrood #D65C64. JS zet alleen
  * height (repeat-y) -> de PNG-kolom wordt uitgerekt. De "huidige reis"-staaf (CDFEBarGraphCoreCurrent
  * / CFERBarGraphCoreCurrent / ...CurrentGreen) is HELDER ROOD; de zuinige "Green"-staven donkerrood;
@@ -407,7 +415,16 @@ body.OemplusB2 .FuelConsumptionCtrlFuelEfficiencyUnit {
  * - de percent-meter (canvas #EcoIstopEffectiveRateDrawingCanvas) krijgt een B2-kaart-rand PNG
  * - percentDiv ("%"-teken) in B2-stijl
  * - tijd/boost-labels als B2-kickers (grijs, kleiner), waarden wit Semibold
- * - bomen blijven eco-groen #3FB68B (de gebruiker: "snap ik bij eco"). */
+ * - bomen blijven eco-groen #3FB68B (the owner: "snap ik bij eco").
+ * v1.5.1 A3/A4/A5 (2026-11-30, uit shots istop-boom.png / brandstof-klaar.png):
+ *   - A3: de GROTE losse lijnboom (treeWithTwoLeaves/treeWithThreeLeaves/fullBlownTree in
+ *     .plantControl) is weg; het boom-icoon staat ALLEEN in de xN-kaart (treeBackground + .tree
+ *     + treeValue). Die kaart is even breed/hoog als de "Gestimuleerd door i-stop"-kaart; beide
+ *     kaarten staan als twee gelijke kaarten onderin (rij 3).
+ *   - A4: de %-rol (canvas) wordt verticaal geclipt: alleen de waarde + hooguit gedimde direct-
+ *     buren zichtbaar (zoals OEM), via overflow:hidden op .iStopValues met exacte hoogte.
+ *   - A5: de "menu omhoog"-tegel (rood/chroom-pijl) is een vlakke donkere ghost-knop met dunne
+ *     chevron in B2-kaartstijl; alle states (en/focus/hit/ds); hitbox blijft exact OEM (H1). */
 body.OemplusB2 .EcoEffectCtrl {
   background-image: url(../images/B2EcoEffectBg.png) !important;
   background-position: 0 0 !important;   /* v1.5-r2: 0 0 (kaarten liggen op pixel-coord = pagina - (10,64)) */
@@ -419,6 +436,12 @@ body.OemplusB2 .EcoEffectCtrl #EcoIstopEffectiveRateDrawingCanvas {
   background-image: url(../images/B2EcoMeterCard.png) !important;
   background-position: center center !important;
   background-repeat: no-repeat !important;
+  /* A4 (v1.5.1): %-rol clippen zoals OEM. De canvas (123x148, position:absolute) tekent 5 waarden
+   * op drawing-y 29/51/90/111/132 (FIXED_POSITION_Y). Met CSS clip (werkt op absolute elements,
+   * Presto 2.12 OK; verandert NIET de hitbox/getBoundingClientRect) tonen we alleen y 30..118:
+   * de waarde (y 90, 42px bold wit) + hooguit de gedimde direct-buren (y 51/111, alpha 0.8).
+   * De 2/1/0/100/99 rollen niet meer door elkaar (shot istop-boom.png). */
+  clip: rect(30px, 123px, 118px, 0px) !important;
 }
 body.OemplusB2 .EcoEffectCtrl .percentDiv {
   background-image: url(../images/B2EcoPercent.png) !important;
@@ -441,9 +464,105 @@ body.OemplusB2 .EcoEffectCtrl .treeValue {
   color: #f6f7f9 !important;
   font-family: "Tipperary Semibold", Arial, sans-serif !important;
 }
-body.OemplusB2 .EcoEffectCtrl .treeWithTwoLeaves { background-image: url(../images/B2EcoTree_01.png) !important; }
-body.OemplusB2 .EcoEffectCtrl .treeWithThreeLeaves { background-image: url(../images/B2EcoTree_02.png) !important; }
-body.OemplusB2 .EcoEffectCtrl .fullBlownTree { background-image: url(../images/B2EcoTree_03.png) !important; }
+/* A3 (v1.5.1): de GROTE losse lijnboom zweefde over het scherm (istop-boom.png) -> weg. Het boom-icoon
+ * staat alleen in de xN-kaart: .treeBackground = kaart (B2EcoTreeBg.png, nu 280x88 incl. eco-groene rand),
+ * .tree = boom-icoon erin, .treeValue = "xN". De OEM plantControl/topLeafDiv-klassen krijgen geen
+ * achtergrond meer (display:none op .plantControl; de PNG's B2EcoTree_01/02/03 blijven in de bundel
+ * voor backwards-compat maar worden niet meer gezet). */
+body.OemplusB2 .EcoEffectCtrl .plantControl { display: none !important; }
+body.OemplusB2 .EcoEffectCtrl .treeWithTwoLeaves,
+body.OemplusB2 .EcoEffectCtrl .treeWithThreeLeaves,
+body.OemplusB2 .EcoEffectCtrl .fullBlownTree { background-image: none !important; }
 body.OemplusB2 .EcoEffectCtrl .tree { background-image: url(../images/B2EcoTree_03_sm.png) !important; }
-/* de kleine boom-achtergrond (SmallTree_Bg) in B2-stijl */
-body.OemplusB2 .EcoEffectCtrl .treeBackground { background-image: url(../images/B2EcoTreeBg.png) !important; }
+/* A3 + M2 (eindreview): xN-kaart (treeBackground + .tree + treeValue) op pagina (212,304) 280x88 --
+ * even breed/hoog als de "Gestimuleerd"-kaart (504,304,280,88), met 12 px GAP (geen overlap; was
+ * 236..516 vs 504 = 12 px overlap). Control = pagina - (10,64). */
+body.OemplusB2 .EcoEffectCtrl .treeBackground {
+  background-image: url(../images/B2EcoTreeBg.png) !important;
+  left: 202px !important;
+  top: 240px !important;
+  width: 280px !important;
+  height: 88px !important;
+  background-repeat: no-repeat !important;
+  background-position: 0 0 !important;
+}
+body.OemplusB2 .EcoEffectCtrl .tree {
+  left: 212px !important;
+  top: 244px !important;
+  width: 48px !important;
+  height: 74px !important;
+  background-repeat: no-repeat !important;
+  background-position: 0 0 !important;
+}
+body.OemplusB2 .EcoEffectCtrl .treeValue {
+  left: 272px !important;
+  top: 258px !important;
+  width: 190px !important;
+  height: 52px !important;
+  line-height: 52px !important;
+  font-size: 40px !important;
+  text-align: left !important;
+}
+body.OemplusB2 .EcoEffectCtrl .treeValue span { font-size: 40px !important; }
+/* A3: "Gestimuleerd door i-stop" als kaart rechtsonder, gelijk aan de xN-kaart (504,304) 280x88.
+ * Alle vier de eco-elementen zijn position:absolute in CONTROL-coord (control = pagina - (10,64)). */
+body.OemplusB2 .EcoEffectCtrl .iStopBoostText {
+  left: 506px !important;
+  top: 252px !important;
+  width: 256px !important;
+  height: 26px !important;
+  font-size: 22px !important;
+  line-height: 26px !important;
+}
+body.OemplusB2 .EcoEffectCtrl .iStopBoostValue {
+  left: 506px !important;
+  top: 280px !important;
+  width: 256px !important;
+  height: 44px !important;
+  line-height: 44px !important;
+  font-size: 34px !important;
+  text-align: left !important;
+}
+/* A4: zie de clip-regel op #EcoIstopEffectiveRateDrawingCanvas hierboven (canvas = hitbox, blijft OEM). */
+
+/* =================================================================== 11. "Menu omhoog"-knop op de eco-pagina's (A5, v1.5.1)
+ * OEM: rode tegel met chroom-pijl (AdjustBtn3_Focus.png) linksonder -- ouderwets (brandstof-klaar.png).
+ * A5: vlakke donkere ghost-knop met dunne chevron in B2-kaartstijl, PNG's B2EcoUp{,_Focus,_Hit}.png.
+ * HITBOX BLIJFT EXACT OEM (H1): left/top/width/height worden NIET overschreven -- alleen background.
+ * M1 (eindreview): ButtonCtrl zet bij focusedClass/heldClass:null de DEFAULTS ButtonCtrlFocused/
+ * ButtonCtrlHeld (ButtonCtrl.js r.278-288); OEM ButtonCtrl.css geeft die background-color red/yellow.
+ * In OEM dekt de opake AdjustBtn3-PNG dat af; onze transparante PNG niet -> fel rood/geel blok.
+ * Fix: background-color transparent op de knop EN eigen focus/hit/held-regels op de ECHTE klassen
+ * (ButtonCtrlFocused / ButtonCtrlHeld / _Hit / _Down). Hit/hold NA focus en even specifiek, zodat
+ * indrukken wint. De dode *_Focus/_Ds-selectors zijn geschrapt (worden nooit gezet). */
+body.OemplusB2 .EcoStatusCtrl_SwitchView,
+body.OemplusB2 .FuelConsumptionCtrlSwitchView,
+body.OemplusB2 .switchElementBtn {
+  background-color: transparent !important;
+  background-image: url(../images/B2EcoUp.png) !important;
+  background-repeat: no-repeat !important;
+  background-position: center center !important;
+}
+/* focus-state (multicontroller): fel-rode gloed #C8102E met wit chevron (DESIGN-SYSTEEM par.2) */
+body.OemplusB2 .EcoStatusCtrl_SwitchView.ButtonCtrlFocused,
+body.OemplusB2 .FuelConsumptionCtrlSwitchView.ButtonCtrlFocused,
+body.OemplusB2 .switchElementBtn.ButtonCtrlFocused {
+  background-color: transparent !important;
+  background-image: url(../images/B2EcoUp_Focus.png) !important;
+  background-repeat: no-repeat !important;
+  background-position: center center !important;
+}
+/* hit/down/hold-state (touch ingedrukt / lang ingedrukt) -- NA focus en even specifiek, wint */
+body.OemplusB2 .EcoStatusCtrl_SwitchView.EcoStatusCtrl_SwitchView_Hit,
+body.OemplusB2 .EcoStatusCtrl_SwitchView.ButtonCtrlHeld,
+body.OemplusB2 .FuelConsumptionCtrlSwitchView.FuelConsumptionCtrlSwitchViewDown,
+body.OemplusB2 .FuelConsumptionCtrlSwitchView.ButtonCtrlHeld,
+body.OemplusB2 .switchElementBtn.switchElementBtnHit,
+body.OemplusB2 .switchElementBtn.ButtonCtrlHeld {
+  background-color: transparent !important;
+  background-image: url(../images/B2EcoUp_Hit.png) !important;
+  background-repeat: no-repeat !important;
+  background-position: center center !important;
+}
+/* EcoFlow gebruikt ShowUmp (BOVENaan links, y 11..81) -- die laten we OEM: A5 betreft de
+ * "menu omhoog"-tegel linksonder op de eco-pagina's; EcoFlow heeft geen onder-knop. */

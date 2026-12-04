@@ -38,7 +38,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from run_inject import MountHarness, sysmsg, check, results, SHOTS
 
-MZD = os.path.normpath(os.path.join(HERE, ".."))
+MZD = os.path.normpath(os.path.join(HERE, "..", ".."))
 INV = os.path.join(MZD, "docs", "designs", "SUBMENU-INVENTARIS-v74.json")
 
 DLG_JS = """() => {

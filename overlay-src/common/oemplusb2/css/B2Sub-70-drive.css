@@ -44,7 +44,7 @@ body.OemplusB2 .B2DriveFillWarn { background-color: #E7A23A; }
 body.OemplusB2 .B2DriveFillWarnSoft { background-color: rgba(231,162,58,0.5); }
 body.OemplusB2 .B2DriveFillNone { background-color: #3A3F46; }
 
-/* rijdend: zelfde pagina's (besluit de gebruiker: geen rustscherm-lock); alleen de titel iets gedempt, geen animaties */
+/* rijdend: zelfde pagina's (besluit by the owner: geen rustscherm-lock); alleen de titel iets gedempt, geen animaties */
 body.OemplusB2 .B2DriveDriving .B2DriveTitle { color: #C4C9D0; }
 
 /* schakelen */

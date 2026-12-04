@@ -21,11 +21,51 @@ Gebruik (vanaf ui-oemplus-inject-v1.4/):  python3 tools/assets/p6_phone.py
 Output: overlay-src/common/oemplusb2/images/  (op de CMU: jci/gui/common/oemplusb2/images/)
 Eigenaarschap (BOUWPLAN): alleen P6 schrijft deze PNG's (prefix B2Call*/B2UmpPh*/B2DlgFocusRing*);
 P0..P5-PNG's worden niet overschreven.
+
+v2.0 / A11 (2026-12-01): g_handset tekent nu een KLASSIEKE GEVULDE telefoonhoorn (oorstuk +
+mondstuk als gevulde cirkels, daartussen een dikke gebogen steel) in plaats van de v1.5.1
+"schuine streep" (een alleen-lijn polygoon die op 51 px als een streepje las -- zie
+logs/shots-2026-12-01/v151-bel.png). Ophangen (down=True) = DEZELFDE hoorn geroteerd over
+135 graden (PIL rotate op de 4x supersample-laag), niet een aparte vorm. De PNG-maten en
+hitboxes zijn ongewijzigd (H1), alleen de vulling binnen hetzelfde 64-raster.
+
+v2.1 / A11-MDI (2026-12-01, review 1e3241c4 M2): de hoorn wordt nu GEREND ERD uit de officiele
+Material Design Icons (MDI) paden -- (c) Pictogrammers / Austin Andrews, Apache License 2.0,
+https://github.com/Pictogrammers/MaterialDesign (via @mdi/svg, MIT-compatible Apache-2.0 licentie;
+vermeld in NOTITIE-V20.md):
+  - mdi:phone         -> opnemen / actief gesprek (g_handset down=False)
+  - mdi:phone-hangup  -> ophangen / weigeren, HORIZONTAAL (g_handset down=True; geen rotatie meer)
+  - mdi:phone-plus    -> gesprek toevoegen (g_handset plus=True, in add())
+Rendering: cairosvg (svg2png, 1024 px bron) -> fit binnen het 64-raster met marge >= 10 %
+(inhoud span max 51.2/64 eenheden, gecentreerd), dus niets wordt aan de rand afgekapt.
+De PNG-maten en hitboxes blijven ongewijzigd (H1).
 """
-import os, sys, math
+import os, sys, math, io
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from PIL import Image, ImageDraw, ImageFilter
+import cairosvg
 from _lib import OUT, SS, RED, WHITE, LIGHT, canvas, done
+
+# ---- MDI paden (Apache-2.0, (c) Pictogrammers -- zie docstring/NOTITIE) ----
+MDI_PATHS = {
+    "phone":  "M6.62,10.79C8.06,13.62 10.38,15.94 13.21,17.38L15.41,15.18C15.69,14.9 16.08,14.82 16.43,14.93C17.55,15.3 18.75,15.5 20,15.5A1,1 0 0,1 21,16.5V20A1,1 0 0,1 20,21A17,17 0 0,1 3,4A1,1 0 0,1 4,3H7.5A1,1 0 0,1 8.5,4C8.5,5.25 8.7,6.45 9.07,7.57C9.18,7.92 9.1,8.31 8.82,8.59L6.62,10.79Z",
+    "hangup": "M12,9C10.4,9 8.85,9.25 7.4,9.72V12.82C7.4,13.22 7.17,13.56 6.84,13.72C5.86,14.21 4.97,14.84 4.17,15.57C4,15.75 3.75,15.86 3.5,15.86C3.2,15.86 2.95,15.74 2.77,15.56L0.29,13.08C0.11,12.9 0,12.65 0,12.38C0,12.1 0.11,11.85 0.29,11.67C3.34,8.77 7.46,7 12,7C16.54,7 20.66,8.77 23.71,11.67C23.89,11.85 24,12.1 24,12.38C24,12.65 23.89,12.9 23.71,13.08L21.23,15.56C21.05,15.74 20.8,15.86 20.5,15.86C20.25,15.86 20,15.75 19.82,15.57C19.03,14.84 18.14,14.21 17.16,13.72C16.83,13.56 16.6,13.22 16.6,12.82V9.72C15.15,9.25 13.6,9 12,9Z",
+    "plus":   "M4,3A1,1 0 0,0 3,4A17,17 0 0,0 20,21A1,1 0 0,0 21,20V16.5A1,1 0 0,0 20,15.5C18.76,15.5 17.55,15.3 16.43,14.93C16.08,14.82 15.69,14.9 15.41,15.18L13.21,17.38C10.38,15.94 8.07,13.62 6.62,10.79L8.82,8.58C9.1,8.31 9.18,7.92 9.07,7.57C8.7,6.45 8.5,5.24 8.5,4A1,1 0 0,0 7.5,3M16,3V6H13V8H16V11H18V8H21V6H18V3",
+}
+_MDI_CACHE = {}
+
+
+def mdi_png(kind, rgb, px=1024):
+    """Render een MDI-pad (viewBox 0 0 24 24) via cairosvg naar een RGBA PNG van px x px."""
+    key = (kind, rgb, px)
+    if key in _MDI_CACHE:
+        return _MDI_CACHE[key]
+    svg = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">'
+           '<path fill="#%02x%02x%02x" d="%s"/></svg>' % (rgb[0], rgb[1], rgb[2], MDI_PATHS[kind]))
+    raw = cairosvg.svg2png(bytestring=svg.encode("utf-8"), output_width=px, output_height=px)
+    im = Image.open(io.BytesIO(raw)).convert("RGBA")
+    _MDI_CACHE[key] = im
+    return im
 
 # ---- tokens (DESIGN-SYSTEEM par.2 + ONTWERP.md par.2 eco-bel) ----
 TEXT3 = (138, 145, 155)     # text-3
@@ -106,14 +146,30 @@ class Ico:
         self.line(pts, c, lw)
 
 
-def g_handset(ic, c, lw=3.4, down=False, fillc=None):
-    """Telefoonhoorn (64-raster); down=True = hoorn-omlaag (weigeren/ophangen)."""
-    if not down:
-        ic.line([(14, 44), (22, 36), (30, 44), (44, 58), (50, 52), (36, 38), (28, 46), (20, 50), (14, 44)], c, lw, closed=True)
-    else:
-        ic.line([(14, 20), (20, 14), (28, 18), (36, 30), (50, 44), (44, 50), (30, 36), (22, 28), (14, 20)], c, lw, closed=True)
-    if fillc:
-        ic.fill([(14, 44), (22, 36), (30, 44), (44, 58), (50, 52), (36, 38), (28, 46), (20, 50)], fillc)
+def g_handset(ic, c, lw=3.4, down=False, fillc=None, plus=False):
+    """v2.1/A11-MDI: hoorn als MDI-pad (Apache-2.0) op een aparte 4x-supersample-laag:
+    down=False -> mdi:phone, down=True -> mdi:phone-hangup (horizontaal), plus=True ->
+    mdi:phone-plus. Fit binnen het 64-raster met marge >= 10 % (span max 51.2/64), gecentreerd.
+    lw/fillc blijven in de signatuur voor compatibiliteit; de vorm is gevuld, dus lw wordt
+    niet als lijnbreedte gebruikt."""
+    k = ic.k
+    px = int(round(64 * k * SS))
+    layer = Image.new("RGBA", (px, px), (0, 0, 0, 0))
+    rgb = (c[:3] if fillc is None else fillc[:3])
+    kind = "plus" if plus else ("hangup" if down else "phone")
+    base = mdi_png(kind, rgb, 1024)
+    # inhoud fitten: langste zijde max 80 % van het 64-raster -> marge >= 10 % aan alle kanten.
+    # bbox van de ALPHA > 128 (anti-aliasing-rand niet meetellen; bij downscale tot 1/4e
+    # krimpt die rand ~1 finale px, dus tel alleen de kern mee).
+    a = base.split()[3].point(lambda v: 255 if v > 128 else 0)
+    bb = a.getbbox()
+    bw, bh = bb[2] - bb[0], bb[3] - bb[1]
+    target = int(round(51.2 * k * SS))          # 0.8 * 64 eenheden, in supersample-pixels
+    sc = target / float(max(bw, bh))
+    nw, nh = max(1, int(round(bw * sc))), max(1, int(round(bh * sc)))
+    base = base.crop(bb).resize((nw, nh), Image.LANCZOS)
+    layer.alpha_composite(base, ((px - nw) // 2, (px - nh) // 2))
+    ic.im.alpha_composite(layer, (int(round(S(ic.ox))), int(round(S(ic.oy)))))
 
 
 def g_person(ic, c, lw=3.4):
@@ -205,9 +261,8 @@ def call_assets():
         ic.line([(32, 44), (32, 54)], c, 3.6)
 
     def add(ic, c):
-        g_handset(ic, c, 3.6)
-        ic.line([(44, 6), (44, 26)], c, 3.6)
-        ic.line([(34, 16), (54, 16)], c, 3.6)
+        # v2.1/A11-MDI: mdi:phone-plus (hoorn + plus in eén MDI-glyph)
+        g_handset(ic, c, 3.6, plus=True)
 
     def swap(ic, c):
         ic.line([(10, 22), (50, 22)], c, 3.6)

@@ -175,7 +175,9 @@ MainMenuCtrl.prototype.init = function()
     // Set initial focus flag on the navigation coin
     this._setFocus(2);
 
-    /* OEMPLUS-B2: klok starten, eerder ontvangen data ophalen, statusbalk verbergen op home (v1.1) */
+    /* OEMPLUS-B2: klok starten, eerder ontvangen data ophalen, statusbalk verbergen op home (v1.1).
+     * B5 (o@m): _b2Start() MOET de laatste regel van de constructor blijven: _b2Start zit zelf in
+     * try/catch, dus een constructor-fout na het starten van de intervallen is anders niet mogelijk. */
     this._b2Start();
 }
 
@@ -910,7 +912,7 @@ MainMenuCtrl.prototype._b2BuildRow = function(i, focusDiv, normalDiv, highlightD
             }
             else if (key === "App")
             {
-                /* v1.5 punt 7 (de gebruiker 2026-11-27): contextvak bij Applicaties toont de rijstijl-regel:
+                /* v1.5 punt 7 (the owner 2026-11-27): contextvak bij Applicaties toont de rijstijl-regel:
                  * "Rijstijl 8,6 \u25b2" (vorige rit) of "Rit 12 km \u00b7 9/11 soepel" (lopend); verborgen zonder data.
                  * Leeg bij eerste start (nog geen live frame) -> B2HasData pas bij echte data (zie _b2UpdateRit). */
                 this._b2Text(this._b2El(dy, "B2NumLbl B2C1"), "RIJSTIJL");
@@ -1169,29 +1171,39 @@ MainMenuCtrl.prototype._b2SeedFromSystem = function(sys, cache)
     try
     {
         var ent = this._b2.els.Ent;
-        if (ent && !has("StatusUpdateAudioSource") &&
-            sys._masterEntertainmentDataList && sys._masterEntertainmentDataList.items)
+        if (ent && !has("StatusUpdateAudioSource"))
         {
-            var ents = sys._masterEntertainmentDataList.items;
-            for (var k = 0; k < ents.length; k++)
+            /* v2.1 (2026-12-04) analyse info-panelen, TERUGGEDRAAID in fixronde B2 (o@m W10): de Ent-seed keek
+             * ALLEEN naar _masterEntertainmentDataList.image1 (now-playing icoon), dat leeg is bij Pause/Off.
+             * De geplande fallback op sys._lastAudioSource is dode code: _lastAudioSource wordt gezet in
+             * _StatusUpdateAudioSourceMsgHandler, direct NA _oemplusB2Note -- op dat moment staat het bericht al
+             * in sys._oemplusB2Data en draait de seed (has("StatusUpdateAudioSource")) sowieso niet. Daarom
+             * terug naar de v2.0-valvolgorde: alleen het now-playing icoon. Lege Ent-panelen op de auto worden
+             * live onderzocht (sys._oemplusB2Data + _masterEntertainmentDataList met de panelen leeg). */
+            var src = null, playing = false;
+            if (sys._masterEntertainmentDataList && sys._masterEntertainmentDataList.items)
             {
-                if (ents[k].image1 && String(ents[k].image1).indexOf("IcnListEntNowPlaying") !== -1)
+                var ents = sys._masterEntertainmentDataList.items;
+                for (var k = 0; k < ents.length; k++)
                 {
-                    var src = ents[k].appData ? ents[k].appData.audioSourceId : null;
-                    if (src && src !== "None")
+                    if (ents[k].image1 && String(ents[k].image1).indexOf("IcnListEntNowPlaying") !== -1)
                     {
-                        var map = this._B2_SOURCES[src];
-                        var label = map ? this._b2Loc(map[0], map[1]) : String(src);
-                        this._b2Text(ent.hdText, "AUDIO");
-                        ent.hdIcon.style.backgroundImage = "url(apps/system/controls/MainMenu/images/b2/HdAudio.png)";
-                        this._b2Text(ent.hero, label);
-                        this._b2Text(ent.subText, "Actieve bron");
-                        /* neutraal icoon bij "Actieve bron" (fix B3: geen Pause.png suggereren) */
-                        ent.subIcon.style.backgroundImage = "url(apps/system/controls/MainMenu/images/b2/HdAudio.png)";
-                        ent.box.classList.add("B2HasData");
+                        src = ents[k].appData ? ents[k].appData.audioSourceId : null;
+                        playing = true;
+                        break;
                     }
-                    break;
                 }
+            }
+            if (src && src !== "None" && src !== "Off")
+            {
+                var map = this._B2_SOURCES[src];
+                var label = map ? this._b2Loc(map[0], map[1]) : String(src);
+                this._b2Text(ent.hdText, playing ? "NU SPEELT" : "AUDIO");
+                ent.hdIcon.style.backgroundImage = "url(apps/system/controls/MainMenu/images/b2/HdAudio.png)";
+                this._b2Text(ent.hero, label);
+                this._b2Text(ent.subText, playing ? "Speelt nu" : "Actieve bron");
+                ent.subIcon.style.backgroundImage = "url(apps/system/controls/MainMenu/images/b2/HdAudio.png)";
+                ent.box.classList.add("B2HasData");
             }
         }
     }

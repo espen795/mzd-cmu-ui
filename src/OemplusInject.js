@@ -40,23 +40,29 @@
  framework pas laadt bij de eerste opening van Applicaties > Brandstofverbruik (lazy, _addTmpltFiles). Met de bind-mount
  van de proefkopie over /jci/gui komt die eerste lezing dus uit de proefkopie.
 
+ v2.1 (2026-12-04, wensen na B2-uitrol, docs/TODO-v1.5.1-SESSIE-2026-11-30.md):
+   - punt 9: item "Wissel UI" in Applicaties (zelfde termHook-patroon als Terminal). Tikken toggelt B2 <-> OEM:
+     als B2 aan -> b2Off() (vlag OemplusB2Off=true), als uit -> b2On() (vlag gewist); daarna direct naar Home via
+     framework.sendEventToMmui("common", "Global.IntentHome") (zelfde event als de OEM home-knop, Common.js:2354).
+     Het item EN de swap-wrapper blijven bij revert/b2Off staan (v2.1 fixronde B2 F1, o@m W1): de wrapper reageert
+     alleen op appName === SWAP_APP, alle andere selecties gaan ongewijzigd naar het origineel -- "Wissel UI" blijft
+     dus ook NADAT B2 uit is gezet tikbaar. swapHook() hangt als BINNENSTE laag (voor termHook), zodat revert()
+     term+rit LIFO weghaalt terwijl swap blijft (lost ook W3 op). swapDeinit (volledige deinit, nooit via b2Off)
+     haalt item+appNames weg. RAM-only + idempotent, net als termHook.
+
  Bij elke opening van het eco-scherm legt OemplusInject.attach(tmpl) een keuzepaneel over het template:
-   - "B2 aan (home + submenu's)"  laadt MainMenuCtrl-oemplusb2.js (= B2 v1.1 MainMenuCtrl.js, ongewijzigd) en zet
-                                    window.MainMenuCtrl op een BEWAAKTE constructor (guardedCtor, H2): gooit de
-                                    B2-constructor, dan wordt de halve B2-DOM verwijderd, alles teruggedraaid en op
-                                    dezelfde plek de originele MainMenuCtrl gebouwd. Elke B2-methode die template/
-                                    framework/systemApp aanroept zit in try/catch; bij een fout: B2 uit (volgende Home
-                                    origineel) zonder dat de framework-transitie blijft hangen.
-                                    CSS (M2/M3): originele MainMenuCtrl.css-link wordt uit de DOM gehaald (niet
-                                    'disabled') en later op exact dezelfde plek teruggezet; nooit terwijl het OEM-home
-                                    in beeld is (dan uitgesteld tot de eerste B2-constructie).
-   - "B2 uit (tot herstart)"      alles terug: originele constructor, originele CSS, handlers, body-klasse weg.
+  - "B2 aan (home + submenu's)"  wist de vlag window.OemplusB2Off (Fable-B, 2026-12-03): het Home-scherm is
+                                   in de uib2-kopie STATISCH (samengevoegd MainMenuCtrl.js = origineel v74 + B2 +
+                                   keuzefunctie met vangnet, zie MainMenuCtrl-selector.js); de keuzefunctie bouwt bij
+                                   elke Home B2 en valt bij elke B2-fout terug op het origineel (halve DOM weg, vlag
+                                   gezet, CSS-link naar MainMenuCtrl-orig.css gewisseld). Hier gaan alleen de
+                                   runtime-delen aan: submenu's, SBN-filter, Terminal, Rit, TPMS.
+  - "B2 uit (tot herstart)"      zet window.OemplusB2Off: de keuzefunctie bouwt dan het originele Home
+                                   (en wisselt de CSS-link terug); submenu's/SBN/Terminal/Rit/TPMS gaan uit.
    - "Info"                        status + versie + fouten.
    - "Verder naar Eco-scherm"      paneel weg; het originele eco-scherm werkt ongewijzigd (Terug = MMUI).
- Bewaker (M1/M4), elke 500 ms zodra B2 ooit aangevraagd is: window.MainMenuCtrl staat altijd op wat het hoort te zijn
- (bewaakte B2-constructor als aan, anders het origineel) en body.OemplusB2Home bestaat alleen in de home-context.
- Laden (M1/M3): succes = de registerCtrlLoaded("MainMenuCtrl")-aanroep aan het eind van het B2-bestand (geslikt);
- onload/onerror zijn alleen versnellers, de terugval is de timeout; een te laat binnenkomend bestand verandert niets.
+Bewaker (M1/M4), elke 500 ms zodra B2 ooit aangevraagd is: body.OemplusB2Home bestaat alleen in de home-context
+(Fable-B: de constructor-wissel is statisch; de bewaker bewaakt nu alleen body-klassen, submenu's en TPMS).
  Niets wordt opgeslagen: alles leeft in RAM van de draaiende pagina. Herstart CMU = fabriek.
  ES5 only (Presto 2.12 / Opera 12.10); elke functie in try/catch; fout = geen wijziging + melding in Info/log.
 */
@@ -71,13 +77,11 @@ try { log.addSrcFile("OemplusInject.js", "system"); } catch (eOemplusSrc) { }
         return;
     }
 
-    var VERSION = "inject-v1.5 (2026-11-27)";
+    var VERSION = "inject-v2.3 (2026-12-04), Fable-B (2026-12-03)";   /* v2.0: A11 hoorn-icoon + Terminal in kopie; Fable-B: home statisch; v2.1 (2026-12-04): punt 9 "Wissel UI"-item in Applicaties (b2Off/b2On + vlag, item blijft na revert) */
     var PATHS = {
-        mmJs     : "apps/system/controls/MainMenu/js/MainMenuCtrl-oemplusb2.js",
-        mmCss    : "apps/system/controls/MainMenu/css/MainMenuCtrl-oemplusb2.css",
-        mmCssOrg : "apps/system/controls/MainMenu/css/MainMenuCtrl.css",
-        sbCss    : "common/controls/StatusBar/css/StatusBarCtrl-oemplusb2.css",
-        sbnCss   : "common/controls/Sbn/css/SbnCtrl-oemplusb2.css",
+        /* Fable-B: mmJs/mmCss/mmCssOrg/sbCss/sbnCss zijn WEG uit PATHS: de home-CSS staat statisch in de
+         * uib2-kopie (MainMenuCtrl.css = B2 + statusbalk/SBN, MainMenuCtrl-orig.css = origineel) en het
+         * Home-bestand is het samengevoegde MainMenuCtrl.js. Hier blijven alleen de submenu-CSS. */
         /* OEMPLUS-INJECT v1.4 / P0: B2-submenu-CSS in VASTE volgorde (00 -> 10 -> 20 -> 30 -> 40). Een ontbrekend
          * bestand wordt overgeslagen zonder fout (de <link> 404t; de lader logt het), zodat P1-P4 later los
          * kunnen landen. Volgorde = tie-breaker bij gelijke specificiteit binnen B2 (BOUWPLAN). */
@@ -92,7 +96,10 @@ try { log.addSrcFile("OemplusInject.js", "system"); } catch (eOemplusSrc) { }
                     "common/oemplusb2/css/B2Sub-60-phone.css",
                     /* v1.5: paneel "Rit & rijstijl" (BOUWPLAN-RIT); geladen met de andere B2Sub's,
                      * de JS (B2DriveView/OemplusLive) wordt lazy geladen bij eerste keer openen. */
-                    "common/oemplusb2/css/B2Sub-70-drive.css"]
+                    "common/oemplusb2/css/B2Sub-70-drive.css",
+                    /* v2.1 (2026-12-04): P8 warnguide (Waarschuwingshandleiding) in B2-submenustijl;
+                     * geladen met de andere B2Sub's (zelfde lader, vaste volgorde achteraan). */
+                    "common/oemplusb2/css/B2Sub-80-warnguide.css"]
     };
     /* OEMPLUS-INJECT v1.4 / P0: body-klasse voor ALLE B2-submenu's (body.OemplusB2-prefix in B2Sub-*.css).
      * De klasse staat ALLEEN als S.subOn && niet protected (bewaker setSubClass, zie hieronder). */
@@ -103,7 +110,9 @@ try { log.addSrcFile("OemplusInject.js", "system"); } catch (eOemplusSrc) { }
      * contextObj + wrapper op _transitionChange; vangnet = guardTick). */
     var PROTECTED_APPS = {
         "backupparking" : true,   // achteruitrijcamera / parking sensors (veiligheid)
-        "warnguide"     : true,   // wettelijke waarschuwingen
+        /* v2.1 (2026-12-04): "warnguide" HIER WEG: het Waarschuwingen-menu (List2/ScrollDetail) krijgt WEL
+         * body.OemplusB2 (B2Sub-80-warnguide.css). De VEILIGHEIDS-popup blijft protected via PROTECTED_CTXT
+         * hieronder ("warnguide/HighPriorityAlert"): die Dialog3 fullScreen popup krijgt NOOIT de B2-klasse. */
         "mobile911"     : true,   // noodoproep 911
         "androidauto"   : true,   // AA projectie (NoCtrl)
         "carplay"       : true,   // CarPlay projectie (NoCtrl)
@@ -117,9 +126,13 @@ try { log.addSrcFile("OemplusInject.js", "system"); } catch (eOemplusSrc) { }
         "system/WaitForEnding"       : true,
         "system/IntroAnimation"      : true,
         "system/QuickStartLoop"      : true,
-        "system/PowerDownAnimation"  : true
+        "system/PowerDownAnimation"  : true,
+        /* v2.1: wettelijke high-priority waarschuwing-popup van warnguide blijft ALTIJD OEM (geen B2-klasse,
+         * geen B2Sub-CSS) -- ook al staat de rest van warnguide (WarningList/WarningDetail) in B2-stijl. */
+        "warnguide/HighPriorityAlert": true
     };
-    var NOTE_MSGS = ["StatusUpdateNotifications", "StatusUpdateAudioSource", "StatusUpdateMissedCallCount", "StatusUpdateSchedMaint"];
+    /* Fable-B: NOTE_MSGS is WEG: _oemplusB2Note + de 4 aanroepen staan statisch in de uib2-kopie
+     * van systemApp.js (hookCount() geeft daarom 0; de data loopt via het statische prototype). */
     /* OEMPLUS-INJECT v1.2: SBN-filter. Alleen de navigatie-straatnaam-SBN's (Style05, type navigationNear/typeC
      * of navigationFar/typeJ -- de enigen die Style05 gebruiken, emnaviApp.js:757) worden onderdrukt zolang B2 aan
      * staat. typeK is al geblokkeerd door de OEM-blacklist (Common.js:145-147). Veiligheidsmeldingen (errorNotification
@@ -129,31 +142,16 @@ try { log.addSrcFile("OemplusInject.js", "system"); } catch (eOemplusSrc) { }
     var SBN_APIS = ["startTimedSbn", "showStateSbn", "endStateSbn", "cancelTimedSbn"];
     var SBN_NAV_IDS = { "emnaviemnaviTurnByTurnStateSbn" : true, "emnaviemnaviTurnByTurnTimedSbn" : true };
     var SBN_DROPPED = ["emnaviTurnByTurnStateSbn", "emnaviTurnByTurnTimedSbn"];
-    // B2-methoden die van buiten (MainMenuTmplt, framework, systemApp) worden aangeroepen -> elk in try/catch
-    var GUARD_METHODS = ["handleControllerEvent", "startTransitionFrom", "endTransitionTo", "getContextCapture", "restoreContext",
-                         "finishPartialActivity", "cleanUp", "setText", "getRemoteUiButtonStatus", "oemplusB2Update"];
-    var LOAD_TIMEOUT_MS = 8000;
+    /* Fable-B: GUARD_METHODS en LOAD_TIMEOUT_MS zijn WEG: het bewaakte-constructor/vangnet zit in de
+     * statische keuzefunctie (MainMenuCtrl-selector.js) in de uib2-kopie van MainMenuCtrl.js. */
     var GUARD_MS = 500;
     var BODY_CLASS = "OemplusB2Home";
 
     var S = {
-        on : false,            // B2 actief (window.MainMenuCtrl = bewaakte B2-constructor)
-        loading : false,       // laadpoging loopt (paneel wacht op antwoord)
-        expectReg : false,     // registerCtrlLoaded("MainMenuCtrl") van het B2-bestand wordt verwacht en geslikt
-        regHooked : false,     // eigen wrapper op framework.registerCtrlLoaded staat
-        origReg : null,        // originele framework.registerCtrlLoaded
-        origCtor : null,       // originele (v74) MainMenuCtrl-constructor
-        b2Ctor : null,         // B2-constructor (na laden)
-        wrapper : null,        // bewaakte constructor (guardedCtor)
-        origHandlers : {},     // msgId -> originele gebonden handler uit systemApp._messageTable
-        links : {},            // eigen <link>-elementen
-        removedOrg : [],       // uit de DOM gehaalde originele MainMenuCtrl.css-links: {node, parent, next}
-        cssOn : false,         // B2-CSS actief (originele MainMenuCtrl.css-link uit de DOM)
+        on : false,            // B2 runtime-deel actief (submenu's etc.); home via window.OemplusB2Off (Fable-B)
         sbnHooked : false,     // eigen wrappers op framework.common.*Sbn* staan
         origSbnApis : {},      // api-naam -> originele Common-functie
         sbnDropped : 0,        // aantal onderdrukte nav-SBN's sinds 'aan'
-        liveB2 : 0,            // aantal B2-instanties dat nog niet opgeruimd is
-        b2Errors : 0,          // fouten in bewaakte B2-methoden/constructor
         guardTimer : null,
         subOn : false,         // OEMPLUS-INJECT v1.4 / P0: B2-submenu's aan (body.OemplusB2 + B2Sub-* links)
         subLinks : [],         // eigen B2Sub-<link>-elementen (in PATHS.subCss-volgorde)
@@ -177,6 +175,9 @@ try { log.addSrcFile("OemplusInject.js", "system"); } catch (eOemplusSrc) { }
         termItem : null,       // het terminal-item dat we in _masterApplicationDataList.items zetten
         termNames : [],        // appName-entries die we aan _applicationsCtxtWiseAppNames["Applications"] toevoegen
         termCtxts : [],        // context-namen waarvoor we appNames toevoegden (voor opruimen)
+        swapHooked : false,    // v2.1 punt 9: "Wissel UI"-item in Applicaties staat (callbacks gewrapd)
+        swapItem : null,       // het wissel-item in _masterApplicationDataList.items (blijft staan bij revert)
+        swapNames : [],        // appName-entries voor SWAP_APP (blijven staan bij revert; pas swapDeinit haalt ze weg)        swapCtxts : [],        // context-namen waarvoor we SWAP_APP toevoegden
         tpmsHooked : false,    // v1.4 / P5-eco: TPMS-wrappers (read-only) op warnguide + TPMS-divs staan
         tpmsOrigHandler : null,// originele handler (tabel-entry of prototype)
         tpmsOrigTable : null,  // de _messageTable waarin we wrapten
@@ -576,256 +577,19 @@ try { log.addSrcFile("OemplusInject.js", "system"); } catch (eOemplusSrc) { }
         S.origTransition = null;
     }
 
-    /* ------------------------------------------------------------------ CSS (M2/M3) ------------------------------------------------------------------ */
-
-    function addCss(key, href)
-    {
-        try
-        {
-            if (S.links[key] && S.links[key].parentNode)
-            {
-                return;
-            }
-            var l = document.createElement("link");
-            l.type = "text/css";
-            l.rel = "stylesheet";
-            l.href = href;
-            document.querySelector("head").appendChild(l);
-            S.links[key] = l;
-        }
-        catch (e)
-        {
-            fail("addCss " + key, e);
-        }
-    }
-
-    function removeCss(key)
-    {
-        try
-        {
-            var l = S.links[key];
-            if (l && l.parentNode)
-            {
-                l.parentNode.removeChild(l);
-            }
-            S.links[key] = null;
-        }
-        catch (e)
-        {
-            fail("removeCss " + key, e);
-        }
-    }
-
-    function endsWith(h, tail)
-    {
-        return h.length >= tail.length && h.substr(h.length - tail.length) === tail;
-    }
-
-    // originele MainMenuCtrl.css-link(s) uit de DOM halen (positie onthouden) / op dezelfde plek terugzetten
-    function takeOrgCss()
-    {
-        var links = document.querySelectorAll("link");
-        for (var i = 0; i < links.length; i++)
-        {
-            var h = links[i].getAttribute("href") || "";
-            if (endsWith(h, PATHS.mmCssOrg) && links[i].parentNode)
-            {
-                S.removedOrg.push({ node : links[i], parent : links[i].parentNode, next : links[i].nextSibling });
-                links[i].parentNode.removeChild(links[i]);
-            }
-        }
-    }
-
-    function restoreOrgCss()
-    {
-        // omgekeerde volgorde: 'next' van een eerder weggehaalde link kan zelf een weggehaalde link zijn
-        for (var i = S.removedOrg.length - 1; i >= 0; i--)
-        {
-            var r = S.removedOrg[i];
-            try
-            {
-                if (!r.node.parentNode)
-                {
-                    if (r.next && r.next.parentNode === r.parent)
-                    {
-                        r.parent.insertBefore(r.node, r.next);
-                    }
-                    else
-                    {
-                        r.parent.appendChild(r.node);
-                    }
-                }
-            }
-            catch (e)
-            {
-                fail("originele CSS terugzetten", e);
-                try { document.querySelector("head").appendChild(r.node); } catch (e2) { }
-            }
-        }
-        S.removedOrg = [];
-    }
-
-    function cssB2On()
-    {
-        if (S.cssOn)
-        {
-            return;
-        }
-        try
-        {
-            addCss("mmCss", PATHS.mmCss);
-            addCss("sbCss", PATHS.sbCss);
-            addCss("sbnCss", PATHS.sbnCss);   /* OEMPLUS-INJECT v1.2: B2-stijl voor de SBN-banner */
-            takeOrgCss();
-            S.cssOn = true;
-        }
-        catch (e)
-        {
-            fail("cssB2On", e);
-        }
-    }
-
-    function cssB2Off()
-    {
-        try
-        {
-            restoreOrgCss();
-            removeCss("mmCss");
-            removeCss("sbCss");
-            removeCss("sbnCss");
-        }
-        catch (e)
-        {
-            fail("cssB2Off", e);
-        }
-        S.cssOn = false;
-    }
-
-    /* ------------------------------------------------------------------ systemApp-haken ------------------------------------------------------------------ */
-
-    // systemApp: _oemplusB2Note (identiek aan B2 systemApp.js) + omwikkelen van de gebonden handlers
-    function b2Note(name, msg)
-    {
-        try
-        {
-            var payload = (msg && msg.params) ? msg.params.payload : null;
-            if (!this._oemplusB2Data)
-            {
-                this._oemplusB2Data = {};
-            }
-            this._oemplusB2Data[name] = payload;
-            if (this._currentContext && this._currentContext.ctxtId === "HomeScreen" && this._currentContextTemplate &&
-                this._currentContextTemplate.mainMenuControl && typeof this._currentContextTemplate.mainMenuControl.oemplusB2Update === "function")
-            {
-                this._currentContextTemplate.mainMenuControl.oemplusB2Update(name, payload);
-            }
-        }
-        catch (e)
-        {
-            try { log.warn("OEMPLUS-B2 _oemplusB2Note(" + name + "): " + (e && e.message ? e.message : e)); } catch (e2) { }
-        }
-    }
-
-    function makeWrapper(sys, name, orig)
-    {
-        var w = function (msg)
-        {
-            try
-            {
-                if (!isHome())
-                {
-                    dropBodyClass();     // M4
-                }
-                if (S.on && typeof sys._oemplusB2Note === "function")
-                {
-                    sys._oemplusB2Note(name, msg);
-                }
-            }
-            catch (e) { }
-            return orig(msg);
-        };
-        w.oemplusInjectWrapper = true;
-        return w;
-    }
-
-    function hookSystem()
-    {
-        var n = 0;
-        try
-        {
-            var sys = framework.getAppInstance("system");
-            if (!sys || !sys._messageTable)
-            {
-                fail("hookSystem", "systemApp niet gevonden");
-                return 0;
-            }
-            if (typeof sys._oemplusB2Note !== "function")
-            {
-                sys._oemplusB2Note = b2Note;   // eigen instantie-eigenschap; prototype blijft ongemoeid
-            }
-            for (var i = 0; i < NOTE_MSGS.length; i++)
-            {
-                var name = NOTE_MSGS[i];
-                var cur = sys._messageTable[name];
-                if (typeof cur === "function" && !cur.oemplusInjectWrapper)
-                {
-                    S.origHandlers[name] = cur;
-                    sys._messageTable[name] = makeWrapper(sys, name, cur);
-                }
-                if (sys._messageTable[name] && sys._messageTable[name].oemplusInjectWrapper)
-                {
-                    n++;
-                }
-            }
-        }
-        catch (e)
-        {
-            fail("hookSystem", e);
-        }
-        return n;
-    }
-
-    function unhookSystem()
-    {
-        try
-        {
-            var sys = framework.getAppInstance("system");
-            if (!sys || !sys._messageTable)
-            {
-                return;
-            }
-            for (var name in S.origHandlers)
-            {
-                if (S.origHandlers.hasOwnProperty(name))
-                {
-                    sys._messageTable[name] = S.origHandlers[name];
-                }
-            }
-            S.origHandlers = {};
-            // _oemplusB2Note/_oemplusB2Data mogen blijven (ongebruikt zonder wrappers)
-        }
-        catch (e)
-        {
-            fail("unhookSystem", e);
-        }
-    }
-
+    /* ------------------------------------------------------------------ systemApp-haken (Fable-B) ------------------------------------------------------------------
+     * Fable-B (2026-12-03, docs/designs/FABLE-B2-AANPAK-HOLISTISCH-2026-12-03.md): in de uib2-kopie
+     * _oemplusB2Note + the four calls are STATIC in systemApp.js (see overlay-src/apps/system/js/); the
+     * home-CSS staat statisch in MainMenuCtrl.css en het Home-bestand is het samengevoegde
+     * MainMenuCtrl.js met de keuzefunctie/vangnet. Daarom zijn hier WEG: addCss/removeCss/endsWith/
+     * takeOrgCss/restoreOrgCss/cssB2On/cssB2Off (home-CSS), b2Note/makeWrapper/hookSystem/unhookSystem/
+     * hookCount (statisch in systemApp.js), expectedCtor (constructor-deel van guardTick),
+     * isB2Ctor/unhookReg/hookReg/loadB2Ctor (laden B2), onB2Error/guardMethods/guardedCtor/makeGuarded
+     * (vangnet zit in de keuzefunctie). Blijft: submenu-klasse + bewaker, subCssOn, SBN-filter,
+     * Terminal, Rit, TPMS, eco-paneel en guardTick voor body-klassen/TPMS. */
     function hookCount()
     {
-        var n = 0;
-        try
-        {
-            var sys = framework.getAppInstance("system");
-            for (var i = 0; i < NOTE_MSGS.length; i++)
-            {
-                if (sys && sys._messageTable[NOTE_MSGS[i]] && sys._messageTable[NOTE_MSGS[i]].oemplusInjectWrapper)
-                {
-                    n++;
-                }
-            }
-        }
-        catch (e) { }
-        return n;
+        return 0;   // Fable-B: systemApp-haken zijn statisch; geen runtime-wrappers meer (4/4 in systemApp.js)
     }
 
     /* ------------------------------------------------------------------ SBN-filter (v1.2) ------------------------------------------------------------------
@@ -991,29 +755,10 @@ try { log.addSrcFile("OemplusInject.js", "system"); } catch (eOemplusSrc) { }
         }
     }
 
-    /* ------------------------------------------------------------------ bewaker (M1/M4) ------------------------------------------------------------------ */
-
-    // aan: bewaakte B2-constructor. Uit maar B2-CSS nog actief (fout terwijl een B2-instantie leefde): ook de bewaakte
-    // constructor, die dan eerst de CSS terugzet en het origineel bouwt. Anders: het origineel.
-    function expectedCtor()
-    {
-        if (S.wrapper && (S.on || S.cssOn))
-        {
-            return S.wrapper;
-        }
-        return S.origCtor;
-    }
-
     function guardTick()
     {
         try
         {
-            var want = expectedCtor();
-            if (want && window.MainMenuCtrl !== want)
-            {
-                window.MainMenuCtrl = want;
-                note("bewaker: MainMenuCtrl teruggezet naar " + (want === S.origCtor ? "origineel" : "B2 (bewaakt)"));
-            }
             if (!isHome())
             {
                 dropBodyClass();
@@ -1076,275 +821,14 @@ try { log.addSrcFile("OemplusInject.js", "system"); } catch (eOemplusSrc) { }
         }
     }
 
-    /* ------------------------------------------------------------------ laden (M1/M3) ------------------------------------------------------------------ */
-
-    function isB2Ctor(f)
-    {
-        return typeof f === "function" && f !== S.origCtor && f !== S.wrapper && f.prototype && typeof f.prototype._b2Start === "function";
-    }
-
-    function unhookReg()
-    {
-        try
-        {
-            if (S.regHooked && S.origReg)
-            {
-                framework.registerCtrlLoaded = S.origReg;
-            }
-        }
-        catch (e) { fail("registerCtrlLoaded terugzetten", e); }
-        S.regHooked = false;
-        S.expectReg = false;
-    }
-
-    // Wrapper op framework.registerCtrlLoaded: slikt alleen de ene aanroep "MainMenuCtrl" van het B2-bestand (ook als die te laat
-    // komt). Al het andere gaat ongewijzigd door. Wordt verwijderd zodra die aanroep gezien is of het bestand aantoonbaar faalt.
-    function hookReg()
-    {
-        if (S.regHooked)
-        {
-            S.expectReg = true;
-            return;
-        }
-        S.origReg = framework.registerCtrlLoaded;
-        S.expectReg = true;
-        S.regHooked = true;
-        framework.registerCtrlLoaded = function (controlName)
-        {
-            if (controlName === "MainMenuCtrl" && S.expectReg)
-            {
-                var now = window.MainMenuCtrl;
-                try
-                {
-                    if (isB2Ctor(now))
-                    {
-                        S.b2Ctor = now;
-                    }
-                    window.MainMenuCtrl = expectedCtor();      // nooit op de kale B2-constructor laten staan
-                    note("registerCtrlLoaded(MainMenuCtrl) van B2-bestand geslikt" + (S.loading ? "" : " (te laat binnen; geen wijziging)"));
-                }
-                catch (e) { fail("registratie B2", e); }
-                unhookReg();
-                if (S.onReg)
-                {
-                    var cb = S.onReg;
-                    S.onReg = null;
-                    setTimeout(cb, 0);
-                }
-                return;
-            }
-            return S.origReg.apply(framework, arguments);
-        };
-    }
-
-    function loadB2Ctor(done)
-    {
-        if (S.b2Ctor)
-        {
-            done(true);
-            return;
-        }
-        if (S.loading)
-        {
-            return;
-        }
-        var finished = false;
-        var timer = null;
-        var script = null;
-
-        function finish(ok, why)
-        {
-            if (finished)
-            {
-                return;
-            }
-            finished = true;
-            S.loading = false;
-            S.onReg = null;
-            try { clearTimeout(timer); } catch (e0) { }
-            if (ok && !S.b2Ctor)
-            {
-                ok = false;
-                why = "B2-constructor niet herkend";
-            }
-            try
-            {
-                if (window.MainMenuCtrl !== expectedCtor())
-                {
-                    window.MainMenuCtrl = expectedCtor();
-                }
-            }
-            catch (e1) { }
-            if (!ok)
-            {
-                fail("laden " + PATHS.mmJs, why);
-            }
-            try { done(ok); } catch (e4) { fail("done", e4); }
-        }
-
-        try
-        {
-            S.loading = true;
-            hookReg();
-            S.onReg = function () { finish(true, ""); };
-            script = document.createElement("script");
-            script.type = "text/javascript";
-            script.src = PATHS.mmJs;
-            // versnellers; het resultaat hangt er niet van af (M3)
-            script.onerror = function ()
-            {
-                unhookReg();                                  // bestand komt niet: geen late aanroep meer te verwachten
-                finish(false, "bestand niet gevonden/leesbaar");
-            };
-            script.onload = function ()
-            {
-                // de registratie gebeurt synchroon tijdens het uitvoeren, voor onload; zonder registratie = fout in het bestand
-                if (!S.b2Ctor)
-                {
-                    unhookReg();                              // script is al uitgevoerd: er komt geen registratie meer
-                    finish(false, "bestand geladen maar niet geregistreerd (fout in het script?)");
-                }
-            };
-            timer = setTimeout(function ()
-            {
-                try { if (script && script.parentNode) { script.parentNode.removeChild(script); } } catch (e5) { }
-                finish(false, "timeout " + LOAD_TIMEOUT_MS + " ms");
-            }, LOAD_TIMEOUT_MS);
-            document.querySelector("head").appendChild(script);
-        }
-        catch (e)
-        {
-            finish(false, msgOf(e));
-        }
-    }
-
-    /* ------------------------------------------------------------------ bewaakte constructor (H2) ------------------------------------------------------------------ */
-
-    function onB2Error(where, e)
-    {
-        S.b2Errors++;
-        fail("B2 " + where, e);
-        dropBodyClass();
-        if (S.on)
-        {
-            revert(true);     // volgende Home = origineel; CSS pas weg als deze B2-instantie opgeruimd is
-            note("B2 uit na fout in " + where);
-        }
-    }
-
-    function guardMethods(o)
-    {
-        for (var i = 0; i < GUARD_METHODS.length; i++)
-        {
-            (function (name)
-            {
-                var fn = o[name];
-                if (typeof fn !== "function")
-                {
-                    return;
-                }
-                o[name] = function ()
-                {
-                    var r;
-                    try
-                    {
-                        r = fn.apply(o, arguments);
-                    }
-                    catch (e)
-                    {
-                        onB2Error(name, e);
-                        r = (name === "getContextCapture") ? {} : ((name === "handleControllerEvent") ? "ignored" : undefined);
-                    }
-                    if (name === "cleanUp")
-                    {
-                        S.liveB2 = Math.max(0, S.liveB2 - 1);
-                        if (!S.on && S.liveB2 === 0 && S.cssOn)
-                        {
-                            cssB2Off();
-                        }
-                    }
-                    else if (name === "startTransitionFrom")
-                    {
-                        dropBodyClass();
-                    }
-                    return r;
-                };
-            })(GUARD_METHODS[i]);
-        }
-    }
-
-    function guardedCtor(uiaId, parentDiv, controlId, properties)
-    {
-        if (!S.on || !S.b2Ctor)
-        {
-            if (S.cssOn)
-            {
-                cssB2Off();
-            }
-            return new S.origCtor(uiaId, parentDiv, controlId, properties);
-        }
-        var before = 0;
-        var bodyAdds = [];
-        var body = document.body;
-        var hadOwnAdd = false;
-        try { before = parentDiv ? parentDiv.childNodes.length : 0; } catch (e0) { }
-        cssB2On();          // M2: pas nu, als het OEM-home niet meer in beeld hoeft te blijven
-        try
-        {
-            // body-luisteraars van een half gebouwde instantie kunnen worden opgeruimd
-            hadOwnAdd = body.hasOwnProperty("addEventListener");
-            var protoAdd = body.addEventListener;
-            body.addEventListener = function (t, f, c)
-            {
-                bodyAdds.push([t, f, c]);
-                return protoAdd.call(body, t, f, c);
-            };
-            var o = new S.b2Ctor(uiaId, parentDiv, controlId, properties);
-            if (!hadOwnAdd) { try { delete body.addEventListener; } catch (eD) { } }
-            guardMethods(o);
-            S.liveB2++;
-            return o;
-        }
-        catch (e)
-        {
-            if (!hadOwnAdd) { try { delete body.addEventListener; } catch (eD2) { } }
-            S.b2Errors++;
-            fail("B2-constructor", e);
-            try
-            {
-                while (parentDiv && parentDiv.childNodes.length > before)
-                {
-                    parentDiv.removeChild(parentDiv.lastChild);
-                }
-            }
-            catch (e2) { }
-            for (var i = 0; i < bodyAdds.length; i++)
-            {
-                try { body.removeEventListener(bodyAdds[i][0], bodyAdds[i][1], bodyAdds[i][2]); } catch (e3) { }
-            }
-            revert(false);       // constructor, CSS, handlers, body-klasse terug
-            note("B2-constructor faalde -> origineel home gebouwd");
-            return new S.origCtor(uiaId, parentDiv, controlId, properties);
-        }
-    }
-
-    function makeGuarded()
-    {
-        if (!S.wrapper)
-        {
-            var w = function (uiaId, parentDiv, controlId, properties)
-            {
-                return guardedCtor(uiaId, parentDiv, controlId, properties);
-            };
-            w.prototype = S.b2Ctor.prototype;     // MainMenuCtrl.prototype.* blijft naar B2 wijzen
-            w.oemplusGuarded = true;
-            S.wrapper = w;
-        }
-        return S.wrapper;
-    }
+    /* ------------------------------------------------------------------ laden / bewaakte constructor (Fable-B: WEG) ------------------------------------------------------------------
+     * Fable-B (2026-12-03): isB2Ctor/unhookReg/hookReg/loadB2Ctor en onB2Error/guardMethods/guardedCtor/makeGuarded
+     * zijn UIT dit bestand: het Home is statisch (samengevoegd MainMenuCtrl.js in de uib2-kopie, met de
+     * keuzefunctie + vangnet uit MainMenuCtrl-selector.js). b2On laadt geen B2-bestand meer en wisselt geen
+     * constructor: "B2 aan" wist alleen de vlag window.OemplusB2Off (zie b2Off/b2On hieronder). */
 
     /* ------------------------------------------------------------------ punt 8: Terminal-item in Applicaties (runtime-patch, RAM-only) ----
-     * Live-bewezen door een andere agent via bind-mount + GUI-herlaad (zie mzd-toolkit: toolkit-v74/terminal/):
+     * Live-bewezen door een andere agent via bind-mount + GUI-herlaad (analysis/2026-11-27-terminal-applicaties/):
      * item 'oemplusterminal' in _masterApplicationDataList + _applicationsCtxtWiseAppNames["Applications"] en een
      * _menuItemSelectCallback die ws://127.0.0.1:9997/ opent en NIETS naar MMUI stuurt. Wij mogen systemApp.js
      * NIET herladen -> we patchen de AL GELADEN systemApp-instantie bij "B2 aan" (idempotent, ook als een gepatchte
@@ -1356,6 +840,304 @@ try { log.addSrcFile("OemplusInject.js", "system"); } catch (eOemplusSrc) { }
      * Als die al een oemplus-wrapper heeft, niet nogmaals. */
     var TERM_APP = "oemplusterminal";
     var TERM_WS = "ws://127.0.0.1:9997/";
+
+    /* ------------------------------------------------------------------ punt 9 (v2.1): "Wissel UI"-item in Applicaties ----
+     * Zelfde termHook-patroon als Terminal, maar de actie is b2Off()/b2On() (vlag window.OemplusB2Off +
+     * runtime-delen), NIETS naar MMUI. v2.1 fixronde B2 F1 (o@m W1, BLOKKEREND): de swap-wrapper wordt NIET
+     * meer ge-unhookt in revert()/b2Off() -- anders deed het item in de OEM-stand niets en stuurde het een
+     * onbekend event naar MMUI. De wrapper reageert alleen op appName === SWAP_APP; alle andere selecties gaan
+     * ongewijzigd naar het origineel. Het item + appNames blijven sowieso staan. swapDeinit (item + appNames weg,
+     * aangeroepen uit een expliciete "alles uit"-pad dat NOOIT door b2Off wordt aangeroepen) is de enige deinit.
+     * Na een herstart is alles fabriek (RAM-only). */
+    var SWAP_APP = "oemplusuiswap";
+
+    function swapItemPresent(sys)
+    {
+        try
+        {
+            var items = sys._masterApplicationDataList && sys._masterApplicationDataList.items;
+            if (!items) { return false; }
+            for (var i = 0; i < items.length; i++)
+            {
+                if (items[i] && items[i].appData && items[i].appData.appName === SWAP_APP) { return true; }
+            }
+        }
+        catch (e) { }
+        return false;
+    }
+
+    // invoegpositie: direct na het Terminal-item (als dat er is), anders achteraan
+    function swapInsertIndex(items)
+    {
+        for (var i = 0; i < items.length; i++)
+        {
+            if (items[i] && items[i].appData && items[i].appData.appName === TERM_APP) { return i + 1; }
+        }
+        return items.length;
+    }
+
+    function swapLabel()
+    {
+        return window.OemplusB2Off ? "Wissel UI: naar B2" : "Wissel UI: naar OEM";
+    }
+
+    function swapToggle(src)
+    {
+        try
+        {
+            try { log.info("OEMPLUS swap " + (src || "wrapper") + ": tik (B2Off=" + !!window.OemplusB2Off + ")"); } catch (eLg) { }
+            if (window.OemplusB2Off)
+            {
+                note("Wissel UI: b2On() (vlag gewist, runtime aan) -> volgende Home is B2");
+                b2On(function (ok) { if (!ok) { fail("Wissel UI b2On", S.lastErr); } });
+                try { framework.sendEventToMmui("common", "Global.IntentHome"); } catch (eH) { note("Wissel UI: IntentHome niet gelukt (" + msgOf(eH) + ") -- volgende Home-wissel toont de andere UI"); }
+            }
+            else
+            {
+                note("Wissel UI: b2Off() (vlag gezet) -> volgende Home is origineel");
+                b2Off();
+                try { framework.sendEventToMmui("common", "Global.IntentHome"); } catch (eH) { note("Wissel UI: IntentHome niet gelukt (" + msgOf(eH) + ") -- volgende Home-wissel toont de andere UI"); }
+            }
+            /* label van het item direct meewisselen (de lijst herbouwt pas bij heropenen; dit klopt voor de
+             * levende list2Ctrl als die openstaat) */
+            try
+            {
+                var sys = framework.getAppInstance("system");
+                if (sys && S.swapItem) { S.swapItem.text1 = swapLabel(); }
+                var t = sys && sys._currentContextTemplate;
+                if (t && t.list2Ctrl && framework.getCurrCtxtId() === "Applications")
+                {
+                    t.list2Ctrl.updateItems(0, (t.list2Ctrl.dataList ? t.list2Ctrl.dataList.items.length : 0) - 1);
+                }
+            }
+            catch (eL) { }
+        }
+        catch (e)
+        {
+            fail("swapToggle", e);
+        }
+    }
+
+    // wrap de selectCallback in de List2Ctrl-properties van een context-template (zelfde mechaniek als termWrapListCallback)
+    function swapWrapListCallback(tmpl)
+    {
+        try
+        {
+            var l2 = tmpl && tmpl.list2Ctrl;
+            var props = l2 && l2.properties;
+            if (!props || typeof props.selectCallback !== "function" || props.selectCallback.oemplusSwapWrapper)
+            {
+                return false;
+            }
+            var orig = props.selectCallback;
+            var w = function (listCtrlObj, appData, params)
+            {
+                try
+                {
+                    if (appData && appData.appName === SWAP_APP)
+                    {
+                        swapToggle();     // NIETS naar MMUI
+                        return true;
+                    }
+                }
+                catch (eS) { fail("Wissel UI select", eS); }
+                return orig.call(this, listCtrlObj, appData, params);
+            };
+            w.oemplusSwapWrapper = true;
+            w.oemplusSwapOrig = orig;
+            props.selectCallback = w;
+            return true;
+        }
+        catch (e) { fail("swapWrapListCallback", e); }
+        return false;
+    }
+
+    function swapUnwrapListCallback(tmpl)
+    {
+        try
+        {
+            var l2 = tmpl && tmpl.list2Ctrl;
+            var props = l2 && l2.properties;
+            if (props && typeof props.selectCallback === "function" && props.selectCallback.oemplusSwapWrapper)
+            {
+                props.selectCallback = props.selectCallback.oemplusSwapOrig || props.selectCallback;
+            }
+        }
+        catch (e) { }
+    }
+
+    function swapHook()
+    {
+        try
+        {
+            if (S.swapHooked)
+            {
+                return true;
+            }
+            var sys = framework.getAppInstance("system");
+            if (!sys || !sys._masterApplicationDataList || !sys._applicationsCtxtWiseAppNames)
+            {
+                note("Wissel UI: systemApp niet gevonden -> overslaan");
+                return false;
+            }
+            // 1) item in _masterApplicationDataList (idempotent; label = huidige toestand)
+            if (!swapItemPresent(sys))
+            {
+                S.swapItem = { appData : { appName : SWAP_APP, isVisible : true, audioSourceId : "None", mmuiEvent : "OemplusUiSwap" },
+                               text1 : swapLabel(), disabled : false, itemStyle : "style01", hasCaret : false };
+                sys._masterApplicationDataList.items.splice(swapInsertIndex(sys._masterApplicationDataList.items), 0, S.swapItem);
+                sys._masterApplicationDataList.itemCount = sys._masterApplicationDataList.items.length;
+            }
+            else
+            {
+                S.swapItem = null;   // al aanwezig -> niet nogmaals toevoegen
+                try
+                {
+                    var it2 = sys._masterApplicationDataList.items;
+                    for (var i = 0; i < it2.length; i++)
+                    {
+                        if (it2[i] && it2[i].appData && it2[i].appData.appName === SWAP_APP) { S.swapItem = it2[i]; break; }
+                    }
+                }
+                catch (eI) { }
+            }
+            // 2) appName in _applicationsCtxtWiseAppNames["Applications"] (idempotent; BLIJFT bij revert staan, zie boven)
+            var cwn = sys._applicationsCtxtWiseAppNames;
+            for (var ctxt in cwn)
+            {
+                if (cwn.hasOwnProperty(ctxt) && ctxt === "Applications" && Object.prototype.toString.call(cwn[ctxt]) === "[object Array]")
+                {
+                    if (cwn[ctxt].indexOf(SWAP_APP) === -1)
+                    {
+                        var ti = cwn[ctxt].indexOf(TERM_APP);
+                        if (ti >= 0) { cwn[ctxt].splice(ti + 1, 0, SWAP_APP); } else { cwn[ctxt].push(SWAP_APP); }
+                        S.swapNames.push(SWAP_APP);
+                        S.swapCtxts.push(ctxt);
+                    }
+                }
+            }
+            // 3) selectCallback wrappen: levende Applications-template + contextTable-definitie
+            var wrapped = 0;
+            try
+            {
+                var t = sys._currentContextTemplate;
+                if (t && framework.getCurrCtxtId() === "Applications")
+                {
+                    if (swapWrapListCallback(t)) { wrapped++; }
+                }
+            }
+            catch (eC) { }
+            try
+            {
+                var entry = sys._contextTable && sys._contextTable["Applications"];
+                var props = entry && entry.controlProperties && entry.controlProperties.List2Ctrl;
+                if (props && typeof props.selectCallback === "function" && !props.selectCallback.oemplusSwapWrapper)
+                {
+                    var orig = props.selectCallback;
+                    var w = function (listCtrlObj, appData, params)
+                    {
+                        try
+                        {
+                            if (appData && appData.appName === SWAP_APP) { swapToggle(); return true; }
+                        }
+                        catch (eT) { fail("Wissel UI select (ctxtTable)", eT); }
+                        return orig.call(this, listCtrlObj, appData, params);
+                    };
+                    w.oemplusSwapWrapper = true;
+                    w.oemplusSwapOrig = orig;
+                    props.selectCallback = w;
+                    wrapped++;
+                }
+            }
+            catch (eT2) { }
+            S.swapHooked = true;
+            /* W2 (o@m, fixronde B2 v2.1): label van een BESTAAND item mee-wisselen, ook als de swap al gehookt was
+             * (eco-wissel via het Brandstofverbruik-paneel loopt niet via swapToggle en moet het label toch
+             * mee laten lopen). */
+            try
+            {
+                if (S.swapItem) { S.swapItem.text1 = swapLabel(); }
+            }
+            catch (eL2) { }
+            note("Wissel UI-item gepatcht (item " + (S.swapItem ? "toegevoegd" : "al aanwezig") + ", appNames " + S.swapNames.length + ", callbacks " + wrapped + ")");
+            return true;
+        }
+        catch (e)
+        {
+            fail("swapHook", e);
+            return false;
+        }
+    }
+
+    // ALLEEN de wrappers terug (item + appNames blijven staan). v2.1 fixronde B2 F1: wordt NIET meer uit
+    // revert()/b2Off() aangeroepen (alleen swapDeinit roept hem); de swap-wrapper blijft in de OEM-stand staan.
+    function swapUnhook()
+    {
+        try
+        {
+            var sys = framework.getAppInstance("system");
+            if (sys)
+            {
+                try
+                {
+                    var entry = sys._contextTable && sys._contextTable["Applications"];
+                    var props = entry && entry.controlProperties && entry.controlProperties.List2Ctrl;
+                    if (props && typeof props.selectCallback === "function" && props.selectCallback.oemplusSwapWrapper)
+                    {
+                        props.selectCallback = props.selectCallback.oemplusSwapOrig || props.selectCallback;
+                    }
+                }
+                catch (e1) { }
+                swapUnwrapListCallback(sys._currentContextTemplate);
+            }
+        }
+        catch (e) { fail("swapUnhook", e); }
+        S.swapHooked = false;
+    }
+
+    // VOLLEDIGE deinit: item + appNames eraf (alleen bij expliciete "alles uit", NOOIT via b2Off/revert)
+    function swapDeinit()
+    {
+        try
+        {
+            swapUnhook();
+            var sys = framework.getAppInstance("system");
+            if (sys)
+            {
+                if (S.swapItem && sys._masterApplicationDataList && sys._masterApplicationDataList.items)
+                {
+                    var items = sys._masterApplicationDataList.items;
+                    for (var i = items.length - 1; i >= 0; i--)
+                    {
+                        if (items[i] === S.swapItem || (items[i] && items[i].appData && items[i].appData.appName === SWAP_APP && S.swapItem))
+                        {
+                            items.splice(i, 1);
+                        }
+                    }
+                    sys._masterApplicationDataList.itemCount = items.length;
+                }
+                var cwn = sys._applicationsCtxtWiseAppNames;
+                if (cwn)
+                {
+                    for (var c = 0; c < S.swapCtxts.length; c++)
+                    {
+                        var arr = cwn[S.swapCtxts[c]];
+                        if (Object.prototype.toString.call(arr) === "[object Array]")
+                        {
+                            for (var k = arr.length - 1; k >= 0; k--)
+                            {
+                                if (arr[k] === SWAP_APP) { arr.splice(k, 1); }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        catch (e) { fail("swapDeinit", e); }
+        S.swapItem = null;
+        S.swapNames = [];
+        S.swapCtxts = [];
+    }
 
     function termItemPresent(sys)
     {
@@ -1627,7 +1409,7 @@ try { log.addSrcFile("OemplusInject.js", "system"); } catch (eOemplusSrc) { }
     }
 
     /* ------------------------------------------------------------------ P5-eco: TPMS (indirect, read-only uit warnguide) ----
-     * Bron: docs/designs/TPMS-ONDERZOEK-2026-11-27.md (commit 441cbdef). Deze Mazda 3 BM heeft indirect
+     * Bron: docs/designs/TPMS-ONDERZOEK-2026-11-27.md (commit 441cbdef). the owner's Mazda 3 BM heeft indirect
      * TPMS: geen drukwaarden/per-wiel, alleen warnguide-meldingen via MMUI -> GUI. We lezen ALLEEN:
      *   framework._appInstances.warnguide._cachedVWMValues (array met warning_no's) EN ._warningCount
      *   (samen lezen: _cachedVWMValues wordt alleen bijgewerkt als Warning_count truthy is) en hangen
@@ -1917,27 +1699,28 @@ try { log.addSrcFile("OemplusInject.js", "system"); } catch (eOemplusSrc) { }
     {
         try
         {
-            var hooks = hookSystem();
             var sbn = hookSbn();          /* v1.2: nav-straatnaam-SBN's filteren */
             S.on = true;
             endNavSbnNow();               /* v1.2: evt. nu getoonde straatnaam-banner direct weg */
-            window.MainMenuCtrl = makeGuarded();
             startGuard();
             hookCallHandle();             /* v1.4 / P0: synchrone contextwissel-hook voor de submenu-bewaker */
             hookTransition();             /* v1.4 / P0 (F1/V1): tweede synchrone hook, voor template-constructie */
-            if (!isHome())
-            {
-                cssB2On();
-            }
             /* v1.4 / P0: submenu-CSS + body.OemplusB2 aan (bewaker zet de klasse per context, protected uitgezonderd) */
             S.subOn = true;
             subCssOn();
             setSubClass();
+            /* v2.1 fixronde B2 F1 (o@m W1, blokkerend): swapHook() staat als BINNENSTE laag (voor termHook), zodat
+             * revert() term+rit LIFO weghaalt (termUnhook ziet dan de swap-wrapper erboven en laat term zitten --
+             * W3) terwijl de swap-wrapper blijft staan. Volgorde keten: orig <- swap <- term <- rit. */
+            swapHook();               /* v2.1 punt 9: "Wissel UI"-item in Applicaties (runtime-patch, RAM-only; blijft bij revert) */
             termHook();               /* v1.4 punt 8: Terminal-item in Applicaties (runtime-patch, RAM-only) */
             ritHook();                /* v1.5: item "Rit & rijstijl" direct na Brandstofverbruik (runtime-patch) */
             homeRitHook();            /* v1.5 punt 7: contextvak-regel op B2-home ("Rijstijl 8,6" / "Rit 12 km") */
             tpmsHook();               /* v1.4 / P5-eco: TPMS (indirect) read-only uit warnguide + 2 bandenbubbels */
-            note("B2 aan (hooks " + hooks + "/4, sbn-hooks " + sbn + "/" + SBN_APIS.length + (S.cssOn ? "" : ", CSS bij eerste B2-home") +
+            /* Fable-B fixronde (o@m B7): apply() raakt window.OemplusB2Off NIET aan: alleen b2On()
+             * (de bewuste eco-keuze "B2 aan") wist de vlag, revert()/b2Off() zetten hem. Zo wist een
+             * autostart-runtimeOn() na een vroege terugval de vlag niet stilletjes. */
+            note("B2 aan (statisch home; sbn-hooks " + sbn + "/" + SBN_APIS.length +
                  ", submenu-CSS " + PATHS.subCss.length + " posities, TPMS " + S.tpmsState + ")");
             return true;
         }
@@ -1955,7 +1738,6 @@ try { log.addSrcFile("OemplusInject.js", "system"); } catch (eOemplusSrc) { }
         try
         {
             S.on = false;
-            unhookSystem();
             unhookSbn();              /* v1.2 */
             /* v1.4 / P0: submenu's uit (klasse weg + B2Sub-links weg),-onafhankelijk van de home-CSS */
             S.subOn = false;
@@ -1964,19 +1746,22 @@ try { log.addSrcFile("OemplusInject.js", "system"); } catch (eOemplusSrc) { }
             S.pendingCtxt = null;
             subCssOffLinks();
             ritUnhook();              /* v1.5: Rit-item + paneel + wrappers netjes terug (LIFO: v----r termUnhook) */
-            termUnhook();             /* v1.4 punt 8: Terminal-item + wrapper netjes terug */
+            termUnhook();             /* v1.4 punt 8: Terminal-item + wrapper netjes terug (LIFO; swap blijft expres staan, zie F1) */
+            /* v2.1 fixronde B2 F1 (o@m W1/W3): GEEN swapUnhook() meer hier -- de swap-wrapper blijft in de OEM-stand
+             * staan (reageert alleen op SWAP_APP, alle andere selecties naar het origineel), zodat "Wissel UI: naar B2"
+             * na "B2 uit" WEL werkt. swapDeinit (item + appNames weg) loopt NOOIT via b2Off/revert. */
+            try
+            {
+                if (S.swapItem) { S.swapItem.text1 = swapLabel(); }   /* W2: label mee-wisselen bij eco-wissel */
+            }
+            catch (eL3) { }
             homeRitUnhook();          /* v1.5 punt 7: home-contextregel weg */
             tpmsUnhook();             /* v1.4 / P5-eco: TPMS-wrapper + divs netjes terug */
             unhookCallHandle();
             unhookTransition();
-            if (!(keepCssForLive && S.liveB2 > 0))
-            {
-                cssB2Off();
-            }
-            if (expectedCtor())
-            {
-                window.MainMenuCtrl = expectedCtor();
-            }
+            /* Fable-B: "B2 uit" zet de vlag; de keuzefunctie in MainMenuCtrl.js bouwt dan het
+             * origineel en wisselt de CSS-link (MainMenuCtrl.css -> MainMenuCtrl-orig.css). */
+            window.OemplusB2Off = true;
             dropBodyClass();
             note("B2 uit");
         }
@@ -1990,28 +1775,18 @@ try { log.addSrcFile("OemplusInject.js", "system"); } catch (eOemplusSrc) { }
     {
         try
         {
+            /* o@m R1: vlag altijd wissen, ook als de runtime al aan staat (autostart na terugval) */
+            window.OemplusB2Off = false;
             if (S.on)
             {
                 cb(true);
                 return;
             }
-            if (!S.origCtor)
-            {
-                S.origCtor = window.MainMenuCtrl;
-            }
-            if (typeof S.origCtor !== "function" || S.origCtor.oemplusGuarded || isB2Ctor(S.origCtor))
-            {
-                fail("b2On", "originele MainMenuCtrl ontbreekt/onherkenbaar");
-                S.origCtor = null;
-                cb(false);
-                return;
-            }
-            startGuard();
+            /* Fable-B: geen B2-bestand laden en geen constructor wisselen (statisch in de uib2-
+             * kopie); "B2 aan" = vlag wissen (enige plaats, zie o@m B7) + runtime-delen aan. */
+            window.OemplusB2Off = false;
             S.lastErr = "";
-            loadB2Ctor(function (ok)
-            {
-                cb(ok ? apply() : false);
-            });
+            cb(apply());
         }
         catch (e)
         {
@@ -2032,12 +1807,17 @@ try { log.addSrcFile("OemplusInject.js", "system"); } catch (eOemplusSrc) { }
         return {
             version : VERSION,
             on : S.on,
-            ctor : (S.on && S.wrapper && window.MainMenuCtrl === S.wrapper) ? "B2" : "origineel",
-            b2Loaded : !!S.b2Ctor,
+            /* Fable-B: home is statisch (samengevoegd MainMenuCtrl.js in de uib2-kopie); de vlag
+             * OemplusB2Off en OemplusB2LastHome (gezet door de keuzefunctie) tonen aan/uit en of de
+             * laatste Home B2 of origineel was. */
+            b2Off : !!window.OemplusB2Off,
+            lastHome : (typeof window.OemplusB2LastHome === "string") ? window.OemplusB2LastHome : "?",
+            /* K1 (o@m): ctor niet afleiden uit MainMenuCtrl.prototype (die wijst altijd naar B2);
+             * afleiden uit de vlag + de laatste Home. */
+            ctor : (!window.OemplusB2Off && window.OemplusB2LastHome === "B2") ? "B2 (statisch)" : "origineel",
             hooks : hookCount(),
             sbnHooks : sbnHookCount(),
             sbnDropped : S.sbnDropped,
-            cssOn : S.cssOn,
             subOn : S.subOn,             /* v1.4 / P0 */
             subClass : document.body.classList.contains(SUB_CLASS),   /* v1.4 / P0 */
             protectedNow : (function () { var i = currIds(); return isProtected(i.uia, i.ctxt); })(),  /* v1.4 / P0 */
@@ -2047,14 +1827,13 @@ try { log.addSrcFile("OemplusInject.js", "system"); } catch (eOemplusSrc) { }
             ctxtHook : S.ctxtHooked,     /* v1.4 / P0 (F4/V3): wrapper op _callHandleContext staat */
             transHook : S.transHooked,   /* v1.4 / P0 (F4/V3): wrapper op _transitionChange staat */
             ritHooked : S.ritHooked,     /* v1.5: item "Rit & rijstijl" staat in Applicaties */
+            swapHooked : S.swapHooked,   /* v2.1 punt 9: "Wissel UI"-item wrappers actief */
+            swapItem : !!S.swapItem,     /* v2.1: item zelf in de lijst (blijft ook na revert staan) */
             ritPanel : S.ritPanel ? { open : true, page : S.ritPanel.model.page, drive : S.ritPanel.model.drive } : null,  /* v1.5 */
             live : (window.OemplusLive ? window.OemplusLive.status() : null),  /* v1.5: transport/stats van OemplusLive */
             tpmsHook : S.tpmsHooked,     /* v1.4 / P5-eco */
             tpmsState : S.tpmsState,     /* v1.4 / P5-eco: none | ok | low | fault */
             tpmsSeen : S.tpmsSeen,       /* v1.4 / P5-eco: ooit warnguide-data gehad */
-            liveB2 : S.liveB2,
-            b2Errors : S.b2Errors,
-            regHooked : S.regHooked,
             guard : !!S.guardTimer,
             fwState : fw,
             lastErr : S.lastErr,
@@ -2091,7 +1870,7 @@ try { log.addSrcFile("OemplusInject.js", "system"); } catch (eOemplusSrc) { }
         d.className = "OemplusInjPanel";
         var t = document.createElement("div");
         t.className = "OemplusInjTitle";
-        t.innerHTML = "OEM+ &middot; B2 (proef, v1.5)";
+        t.innerHTML = "OEM+ &middot; B2 (proef, v2.0)";
         d.appendChild(t);
         this.stateEl = document.createElement("div");
         this.stateEl.className = "OemplusInjState";
@@ -2218,10 +1997,10 @@ try { log.addSrcFile("OemplusInject.js", "system"); } catch (eOemplusSrc) { }
             else if (id === "info")
             {
                 var st = status();
-                this.setInfo(st.version + " &middot; home: " + st.ctor + " &middot; B2-bestand: " + (st.b2Loaded ? "ja" : "nee") +
-                    " &middot; hooks: " + st.hooks + "/4 &middot; SBN: " + st.sbnHooks + "/" + SBN_APIS.length +
-                    " (nav onderdrukt: " + st.sbnDropped + ") &middot; CSS: " + (st.cssOn ? "aan" : "uit") +
-                    " &middot; fouten: " + st.b2Errors + "<br>" +
+                this.setInfo(st.version + " &middot; home: " + st.ctor +
+                    " &middot; B2 uit (vlag): " + (st.b2Off ? "ja" : "nee") + " &middot; laatste Home: " + st.lastHome +
+                    " &middot; SBN: " + st.sbnHooks + "/" + SBN_APIS.length +
+                    " (nav onderdrukt: " + st.sbnDropped + ")<br>" +
                     "submenu's: " + (st.subOn ? "aan" : "uit") + " &middot; OemplusB2: " + (st.subClass ? "ja" : "nee") +
                     " &middot; scherm: " + st.subCtxt + " &middot; protected: " + (st.protectedNow ? "ja" : "nee") +
                     " &middot; links: " + st.subLinks + "/" + PATHS.subCss.length +
@@ -2309,7 +2088,7 @@ try { log.addSrcFile("OemplusInject.js", "system"); } catch (eOemplusSrc) { }
     /* ------------------------------------------------------------------ v1.5: paneel "Rit & rijstijl" (BOUWPLAN-RIT) ----
      * Item "Rit & rijstijl" direct ONDER Brandstofverbruik (ecoenergy) in Applicaties; Enter opent een eigen
      * DOM-paneel over de Applications-template (geen MMUI-verkeer, zelfde mechaniek als termHook). Navigeren =
-     * draaien + kantelen L/R (B2DriveView.nav), ook rijdend (besluit de gebruiker: GEEN rustscherm-lock; max 1x/s verversen, geen animaties).
+     * draaien + kantelen L/R (B2DriveView.nav), ook rijdend (besluit by the owner: GEEN rustscherm-lock; max 1x/s verversen, geen animaties).
      * Terug-knop = OEM (MMUI verlaat Applicaties -> cleanUp ruimt op); lang indrukken = paneel dicht.
      * Startpagina: Vorige rit als de huidige rit < 0,5 km (B2DriveView.startPage). */
     var RIT_APP = "oemplusrit";
@@ -2894,6 +2673,19 @@ try { log.addSrcFile("OemplusInject.js", "system"); } catch (eOemplusSrc) { }
         attach : attach,
         b2On : b2On,
         b2Off : b2Off,
+        /* B1/B7 (o@m): runtimeOn = apply voor het autostart-blok in de uib2-systemApp.js; apply()
+         * zelf wist de vlag NIET (alleen b2On), zodat een late autostart na een vroege terugval de
+         * vlag niet wist. */
+        runtimeOn : apply,
+        /* v2.3 (live 12-04: tik op Wissel UI/Rit bereikte de STOCK _menuItemSelectCallback -> onbekend event 1508
+         * naar MMUI). De uib2-systemApp.js handelt onze eigen appNames nu zelf af en roept dit aan; NIETS naar MMUI. */
+        onStockSelect : function (listCtrlObj, appData)
+        {
+            var a = appData && appData.appName;
+            if (a === SWAP_APP) { swapToggle("systemApp"); return true; }
+            if (a === RIT_APP) { try { log.info("OEMPLUS rit systemApp: tik"); } catch (eLr) { } ritPanelOpen(listCtrlObj); return true; }
+            return false;
+        },
         status : status,
         _liveLog : function (m) { note("live: " + m); }   /* OemplusLive.js logt hierheen */
     };

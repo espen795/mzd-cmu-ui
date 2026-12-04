@@ -212,7 +212,7 @@
         panel.b2 = { title : c[0].childNodes[0], chip : c[0].childNodes[1], body : c[2], prev : c[3].childNodes[0], dots : c[3].childNodes[1], next : c[3].childNodes[2] };
         return panel.b2;
     }
-    /* Besluit de gebruiker: ook rijdend GEEN rustscherm-lock -- gewoon de pagina's (opent op Deze rit), zelf doorscrollen met
+    /* Besluit the owner: ook rijdend GEEN rustscherm-lock -- gewoon de pagina's (opent op Deze rit), zelf doorscrollen met
      * draaien/kantelen mag; rustig/groot, verversen max 1x/s (controller), geen animaties/pop-ups. Rijdend: geen touch. */
     function render(panel, m) {
         var e = panel.b2 || build(panel);
@@ -247,7 +247,7 @@
         var r = { consumed : false, page : m.page, action : null };
         switch (ev) {
         case "cw": case "rightStart":
-            return go(m, 1);      /* ook rijdend (besluit de gebruiker) */
+            return go(m, 1);      /* ook rijdend (besluit by the owner) */
         case "ccw": case "leftStart":
             return go(m, -1);
         case "select":

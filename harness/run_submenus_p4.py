@@ -28,7 +28,7 @@ Gebruik:  sh harness/build_root.sh && python3 harness/run_submenus_p4.py  -> har
 """
 import os, sys, json, re
 HERE = os.path.dirname(os.path.abspath(__file__))
-B2H = os.path.join(HERE, "lib")
+B2H = os.path.join(os.path.dirname(os.path.abspath(__file__)), "lib")
 sys.path.insert(0, B2H)
 import hlib
 # HARNAS-SHIM (geen productiecode): Presto (Opera 12.10) kent Element.currentStyle (IE-heritage);
