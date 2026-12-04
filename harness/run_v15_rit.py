@@ -65,7 +65,7 @@ class MountHarness(Harness):
 
     def start(self):
         # BELANGRIJK: de hlib-Harness registreert al route_web_socket(ws://.*) -> die vangt ALLE ws,
-        # inclusief onze mock-Pi. Daarom zetten we hier de mock-route VÓÓR Harness.start() via een
+        # inclusief onze mock-Pi. Daarom zetten we hier de mock-route VOOR Harness.start() via een
         # eigen init: we onderschrijven de hlib-route door de pagina opnieuw te laden NADAT we onze
         # eigen route registreerden. Playwright: laatste geregistreerde route wint.
         self.pw = __import__('playwright.sync_api', fromlist=['sync_playwright']).sync_playwright().start()
@@ -126,7 +126,7 @@ class MountHarness(Harness):
                 # mock-Pi: NIET afhandelen via hlib._ws (die registreert alleen on_message en laat de
                 # browser NIET zelf verbinden); we moeten de route doorverbinden naar de echte server:
                 # Playwright: WebSocketRoute heeft geen connect_to_server in deze versie -> we senden
-                # zélf frames door vanuit een eigen client (zie _mock_relay hieronder).
+                # zelf frames door vanuit een eigen client (zie _mock_relay hieronder).
                 self._mock_relay(ws)
             else:
                 self._ws(ws)

@@ -101,7 +101,7 @@ def main():
            sysmsg("StatusMenu", {"statusMenu": {"appName": "ecoenergy", "appStatus": "Available"}}))
     p.wait_for_timeout(1200)
     goto(h, p, "system", "HomeScreen", 2200)
-    # stock-aantal items in Applications (vóór B2 aan)
+    # stock-aantal items in Applications (voor B2 aan)
     goto(h, p, "system", "Applications", 2600)
     pre = h.ev(APPS_JS)
     check("setup: stock Applications geladen (n=%d, geen Terminal, cb niet gewrapped)" % pre["n"],

@@ -1,5 +1,5 @@
 #!/bin/sh
-# mod.sh — module uib2 (OEM+ B2 UI, volledige kopie over /jci/gui, variant A).
+# mod.sh - module uib2 (OEM+ B2 UI, volledige kopie over /jci/gui, variant A).
 # RONDE 2c (BLOCKER uib2-payload, besluit 2026-12-03): de module-payload in de repo is ALLEEN
 # de overlay (payload/overlay/). De VOLLEDIGE boom wordt OP DE CMU opgebouwd bij install/arm
 # (g_build_uib2_tree in guard-lib.sh, aangeroepen door guard-install.sh en guard-status.sh arm):
@@ -7,8 +7,8 @@
 # Deze mod.sh mount NIET meer payload/gui maar $AA_M/gui (de volledige kopie).
 # Gedrag overgenomen uit ../ui-oemplus-inject-v2.0 (mount_inject.sh v1.0): bind-mount van de
 # VOLLEDIGE kopie over /jci/gui (RAM-only; reboot = weg). De kopie bevat de Terminal-patch
-# (systemApp.js = a9cdde3e…), dus als uib2 gemount is, mount uiterm NOOIT (één eigenaar van
-# systemApp.js per boot — exclusie handled in guard.sh, claim /jci/gui vs claim systemApp.js).
+# (systemApp.js = a9cdde3e...), dus als uib2 gemount is, mount uiterm NOOIT (een eigenaar van
+# systemApp.js per boot - exclusie handled in guard.sh, claim /jci/gui vs claim systemApp.js).
 # Faalt altijd open (stock bij elke twijfel).
 AA_M=${AA_M:-/data_persist/oemplus/guard/modules/uib2}
 TMPD=${TMPD:-/tmp/uib2}
@@ -28,7 +28,7 @@ PROOF_MD5=542ba3fd6892ebd2d31362ce41fd348d
 PROOF2=apps/system/controls/MainMenu/js/MainMenuCtrl.js
 PROOF2_MD5=30fbb3c3a0af8b01954b09a0f3cdd8d0
 # Stock-bewijsbestand (stap0_v74.sh v74-md5): index.html moet via /jci/gui leesbaar zijn met
-# exact de v74-md5 — bewijs dat de kopie de VOLLEDIGE boom bevat (niet alleen de overlay).
+# exact de v74-md5 - bewijs dat de kopie de VOLLEDIGE boom bevat (niet alleen de overlay).
 STOCK=index.html
 STOCK_MD5=0ad187b787e242953a9a7612f55bfcfb
 MEMINFO=${MEMINFO:-/proc/meminfo}
@@ -54,7 +54,7 @@ find_pidg() {
     done
     return 1
 }
-memfree() {  # zet MEMFREE (kB) — 0 forks
+memfree() {  # zet MEMFREE (kB) - 0 forks
     MEMFREE=0
     while IFS= read -r _ml || [ -n "$_ml" ]; do
         case "$_ml" in MemFree:*)
@@ -156,7 +156,7 @@ fingerprint)
     exit 0
     ;;
 build)
-    # RONDE 2c: NIET tijdens boot aanroepen (besluit 03-12) — alleen via guard-install.sh /
+    # RONDE 2c: NIET tijdens boot aanroepen (besluit 03-12) - alleen via guard-install.sh /
     # guard-status.sh arm (g_build_uib2_tree). Hier als no-op met rc 1 zodat een aanroep
     # tijdens boot faalt open (stock) in plaats van de boom te overschrijven.
     mlog "build geweigerd tijdens mod.sh (alleen install/arm)"

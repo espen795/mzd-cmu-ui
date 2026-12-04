@@ -1,4 +1,4 @@
-"""Gedeelde harnas-helpers: laadt de échte v74-GUI (root-*) in Chromium met nep-MMUI-websockets.
+"""Gedeelde harnas-helpers: laadt de echte v74-GUI (root-*) in Chromium met nep-MMUI-websockets.
 - Bestanden worden via page.route uit root-<mode>/ geserveerd onder http://cmu.local/.
 - CSS: -o-transition/-o-transform/-o-transform-origin worden voor Chromium unprefixed (Presto-gedrag nabootsen).
 - JS-shim: 'OTransitionEnd' -> 'transitionend' (Presto-eventnaam).

@@ -1,6 +1,6 @@
 #!/bin/sh
-# mod.sh — module splashloop (eigen opstartlus K3 via splashplayer, Fable R1 "lus-wissel").
-# Ontwerp: the splash-loop/boot-timing analysis §A (R1, gates P0-P4).
+# mod.sh - module splashloop (eigen opstartlus K3 via splashplayer, Fable R1 "lus-wissel").
+# Ontwerp: the splash-loop/boot-timing analysis S.A (R1, gates P0-P4).
 # Live bron: the live p0 measurement (C1-C4) + the live logo timing:
 #   - init_cmu r.182 start de fabriekslus als:
 #       taskset 2 /usr/bin/splashplayer -l -t NEWLOOPLOGO_SURFACE -z 1700 -p /var/run/newlooplogo.pid /jci/resources/newLoopLogo.ivf &
@@ -12,11 +12,11 @@
 #   - XDG_RUNTIME_DIR=/tmp is nodig (live gebleken, Wayland+EGL init).
 # R1: start EIGEN speler met zelfde surface/z/pid-bestand (MMUI treft dan onze speler, F1),
 #     bron = payload LoopK3.ivf op /data_persist (RAM-only; geen rootfs-schrijfactie; reboot = fabriek).
-#     Daarna de fabriekslus stoppen — pas NA eigen eerste frame (wacht max loop_wait_s), anders zwart (F2/F6).
+#     Daarna de fabriekslus stoppen - pas NA eigen eerste frame (wacht max loop_wait_s), anders zwart (F2/F6).
 # Vangnet (hard): watch_loop stopt eigen speler bij uptime >= loop_max_s (60) OF zodra
-#     /var/run/tranlogoend.pid bestaat (intro gestart, live mtime 00:00:26 = uptime 26 s —
-#     the live p0 measurement §C1; dan is de GUI-overgang bezig en moet de lus weg, z=1700 ligt anders
-#     boven TRANLOGO_SURFACE z=700 én boven Opera). tranlogoend.pid = zachte overgang (NATGUICTRL
+#     /var/run/tranlogoend.pid bestaat (intro gestart, live mtime 00:00:26 = uptime 26 s -
+#     the live p0 measurement S.C1; dan is de GUI-overgang bezig en moet de lus weg, z=1700 ligt anders
+#     boven TRANLOGO_SURFACE z=700 en boven Opera). tranlogoend.pid = zachte overgang (NATGUICTRL
 #     "Hiding Newlooplogo surface..." is de normale fade-out), loop_max_s = harde bovengrens (F1).
 # Alles async (setsid &): de boot wordt NOOIT geblokkeerd door deze module.
 # Faalt ALTIJD open: ontbrekende/kapotte payload of geen speler = niets starten, fabriekslus blijft.
@@ -39,7 +39,7 @@ MD5SUM=${MD5SUM:-md5sum}
 # # strings libjciuiasystem.so (C2: kill -TERM $(cat /var/run/newlooplogo.pid)). Live te bevestigen:
 # #   ssh cmu@<CMU_IP> -p 2222 'strings /sbin/init_cmu | grep splashplayer'   (C-3, the live p0 measurement)
 # #   ssh cmu@<CMU_IP> -p 2222 'ps | grep splashplayer'  direct na boot        (C-1: welke argsdraait de fabriekslus echt)
-# #   P1-proef (Fable §A5): handmatig starten met deze args + schermwissel -> beeld over UI?
+# #   P1-proef (Fable S.A5): handmatig starten met deze args + schermwissel -> beeld over UI?
 LOOP_PLAYER=/usr/bin/splashplayer
 LOOP_ARGS='-l -t NEWLOOPLOGO_SURFACE -z 1700 -p /var/run/newlooplogo.pid'
 LOOP_PIDFILE=/var/run/newlooplogo.pid
@@ -61,7 +61,7 @@ while IFS='=' read -r k v || [ -n "$k" ]; do
     esac
     k=
 done < "$AA_M/module.conf" 2>/dev/null
-# pid-paden vertalen naar $RUN (harnas: G_RUN=/run; CMU: /var/run — idem)
+# pid-paden vertalen naar $RUN (harnas: G_RUN=/run; CMU: /var/run - idem)
 _pf=${LOOP_PIDFILE#/var/run/};      LOOP_PIDF=$RUN/$_pf
 _sf=${LOOP_STOP_PIDFILE#/var/run/}; LOOP_STOPF=$RUN/$_sf
 # idem voor het -p argument BINNEN loop_args: de speler krijgt het vertaalde pad
@@ -82,7 +82,7 @@ upg() { read -r u _ < "$UPTIME" 2>/dev/null; _UP=${u%%.*}; }
 mlog() { upg; printf '[%s] [%s] %s\n' "${_UP:-0}" "$MODNAME" "$*" >> "${G_LOG:-$AA_M/mod.log}" 2>/dev/null; }
 size_of() { SIZEV=$(stat -c %s "$1" 2>/dev/null) || SIZEV=; }
 # ivf_header_ok <bestand>: zelfde header-check als splash (DKIF/VP80/800x480), maar fps/frames
-# (bytes 17-24) zijn VRIJ — LoopK3 is een lange lus (~44 s @24 fps), niet de 5 s fabrieksvideo.
+# (bytes 17-24) zijn VRIJ - LoopK3 is een lange lus (~44 s @24 fps), niet de 5 s fabrieksvideo.
 ivf_header_ok() {
     _f=$1
     [ -f "$_f" ] || return 1
@@ -138,22 +138,22 @@ check)
     exit 0
     ;;
 mount)
-    # F4: niet wisselen in het venster 22-29 s (3 VPU-instanties tegelijk) — start alleen <= 20 s
+    # F4: niet wisselen in het venster 22-29 s (3 VPU-instanties tegelijk) - start alleen <= 20 s
     upg
     [ "$_UP" -le "$LOOP_START_MAX_S" ] || { mlog "mount: uptime ${_UP}s > loop_start_max_s $LOOP_START_MAX_S -> skip (fabriekslus blijft)"; exit 1; }
     payload_ok || { mlog "mount: payload ongeldig/afwezig -> stock"; exit 1; }
     [ -x "$LOOP_PLAYER" ] || { mlog "mount: speler niet uitvoerbaar -> stock"; exit 1; }
     mkdir -p "$TMPD" 2>/dev/null
-    # OEM pid lezen VÓÓR eigen start: onze speler schrijft hetzelfde pid-bestand (F1: MMUI
+    # OEM pid lezen VOOR eigen start: onze speler schrijft hetzelfde pid-bestand (F1: MMUI
     # stopt via dit bestand onze speler) en overschrijft damit de OEM-pid. Bewaar de OEM-pid in
     # een bestand (niet alleen in een var): de speler start async en kan het pid-bestand al
-    # overschrijven vóór we de kill doen.
+    # overschrijven voor we de kill doen.
     oem_pid=
     [ -f "$LOOP_PIDF" ] && { read -r oem_pid _ < "$LOOP_PIDF" 2>/dev/null; }
     echo "$oem_pid" > "$TMPD/oem.pid" 2>/dev/null
     # XDG_RUNTIME_DIR=/tmp is nodig (live: Wayland+EGL init faalt zonder)
     XDG_RUNTIME_DIR=${XDG_RUNTIME_DIR:-/tmp}; export XDG_RUNTIME_DIR
-    # eigen speler starten — zelfde surface/z/pid-bestand als fabriek (F5: camera wint via
+    # eigen speler starten - zelfde surface/z/pid-bestand als fabriek (F5: camera wint via
     # dezelfde ShowCamera-logica; P3 is de harde gate)
     # # TODO-P0: taskset 2 uit init_cmu (C3 r.182); als taskset ontbreekt -> direct starten.
     # # Live te bevestigen: C-1 `ps | grep splashplayer` (echte args van de fabriekslus).
@@ -185,7 +185,7 @@ mount)
         kill -TERM "$oem_pid" 2>/dev/null; _krc=$?
         mlog "mount: fabriekslus gestopt pid=$oem_pid kill -TERM rc=$_krc (eigen pid=$MYPIDV)"
     else
-        mlog "mount: geen levende fabriekslus pid ($oem_pid) — niets te stoppen (eigen pid=$MYPIDV)"
+        mlog "mount: geen levende fabriekslus pid ($oem_pid) - niets te stoppen (eigen pid=$MYPIDV)"
     fi
     rm -f "$TMPD/oem.pid" 2>/dev/null
     # hard vangnet als achtergrond: stopt eigen speler bij tranlogoend.pid of loop_max_s
@@ -195,12 +195,12 @@ mount)
     exit 0
     ;;
 verify)
-    # pid-bestand bevat een numerieke pid (speler gestart; op de CMU additionally pid_alive —
+    # pid-bestand bevat een numerieke pid (speler gestart; op de CMU additionally pid_alive -
     # in het harnas zit de stub in een andere pid-namespace, dus alleen het pid-bestand checken)
     my_pid
     case "$MYPID" in ''|*[!0-9]*) mlog "verify: geen pid in $LOOP_PIDF -> rc1"; exit 1 ;; esac
     if pid_alive "$MYPID"; then mlog "verify OK (pid=$MYPID leeft)"; exit 0; fi
-    # harnas: pid niet in ons /fakeproc, maar pid-bestand is er —OUNT als OK (CMU checkt pid_alive wel)
+    # harnas: pid niet in ons /fakeproc, maar pid-bestand is er -OUNT als OK (CMU checkt pid_alive wel)
     [ -n "${G_HARNESS:-}" ] && { mlog "verify OK (pid=$MYPID in pid-bestand; harnas: pid_alive overgeslagen)"; exit 0; }
     mlog "verify: pid=$MYPID leeft niet -> rc1"
     exit 1
@@ -219,7 +219,7 @@ umount)
     ;;
 health)
     # gezond = Opera leeft na 180 s (zelfde criterium als splash/uiterm/uib2, besluit 2026-11-30
-    # vraag 5). De lus kan Opera crashen (F3: dubbele surface-registratie) — dat vangt dit oordeel.
+    # vraag 5). De lus kan Opera crashen (F3: dubbele surface-registratie) - dat vangt dit oordeel.
     t=$T_ARG; case "$t" in ''|*[!0-9]*) upg; t=$_UP ;; esac
     [ "$t" -ge "$HEALTHY_AT" ] || { mlog "health: t=$t < $HEALTHY_AT -> rc3"; exit 3; }
     if find_pidg opera; then
@@ -230,7 +230,7 @@ health)
     exit 1
     ;;
 fingerprint)
-    # grootte-gebaseerd (geen md5 van de 1,1 MB ivf in het boot-budget — besluit 2026-12-03/04,
+    # grootte-gebaseerd (geen md5 van de 1,1 MB ivf in het boot-budget - besluit 2026-12-03/04,
     # 30-boot-splash8a.txt). Geldig state-formaat [a-z0-9._+:-], <= 64 tekens.
     size_of "$AA_M/payload/$PAYLOAD"
     [ -n "$SIZEV" ] && { echo "loopk3:$SIZEV"; exit 0; }
@@ -239,7 +239,7 @@ fingerprint)
     ;;
 watch_loop)
     # hard vangnet (F1): stop eigen speler zodra de intro gestart is (tranlogoend.pid, live 26 s)
-    # — dan is de GUI-overgang bezig en moet de z=1700-lus weg (zacht: NATGUICTRL fade-out) —
+    # - dan is de GUI-overgang bezig en moet de z=1700-lus weg (zacht: NATGUICTRL fade-out) -
     # of uiterlijk bij uptime loop_max_s (harde bovengrens). Nooit de boot blokkeren: eigen proces.
     mkdir -p "$TMPD" 2>/dev/null
     n=0

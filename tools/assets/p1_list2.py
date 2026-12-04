@@ -33,7 +33,7 @@ def list_focus(h, name, a_l, a_r, red=True):
 
 
 def list_sep():
-    """B2ListSep.png 732x2: 1px scheiding onderaan item, fade naar rechts (DESIGN-SYSTEEM §4 haarlijnen)."""
+    """B2ListSep.png 732x2: 1px scheiding onderaan item, fade naar rechts (DESIGN-SYSTEEM S.4 haarlijnen)."""
     w = 732
     im = Image.new("RGBA", (w, 2), (0, 0, 0, 0))
     im.paste(hfade_line(w, 0, 71, int(255 * 0.09), 0.6), (0, 1))

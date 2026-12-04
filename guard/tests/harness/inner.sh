@@ -1,9 +1,9 @@
 #!/bin/sh
-# inner.sh — draait BINNEN de bb119-chroot (als /tests/inner.sh <scenario>).
+# inner.sh - draait BINNEN de bb119-chroot (als /tests/inner.sh <scenario>).
 # Ronde 1 (besluit 2026-12-02): generieke testmodules uitest (usbkey=ui) + aatest (usbkey=aa),
 # aa-module is geparkeerd (parked/). Schaduw-scenario's en stick_l1 (vroege probe) zijn
 # geschrapt; nieuw: proccount, rearm*, rc2_strict, dash_name, deadline, l2_l3, on_stick,
-# watch_off_usb, mount_first_order (teller vóór mount).
+# watch_off_usb, mount_first_order (teller voor mount).
 # Faalinjectie: /flags/* bestanden. Uptime: /fakeproc/uptime.
 SCENARIO=${1:-smoke}
 BB=/bin/busybox
@@ -52,7 +52,7 @@ sp_n() { wc -l < /flags/splashplayer.calls 2>/dev/null | tr -d ' '; }
 sp_has() { grep -q -- "$1" /flags/splashplayer.calls 2>/dev/null; }
 myloop_pid() { read -r p _ < /run/newlooplogo.pid 2>/dev/null; echo "$p"; }
 # loop_alive: in het harnas draait de splashplayer-stub in een EIGEN pid-namespace (unshare),
-# dus /fakeproc/<pid>/stat bestaat niet — daar telt: pid-bestand bevat numerieke pid = leeft.
+# dus /fakeproc/<pid>/stat bestaat niet - daar telt: pid-bestand bevat numerieke pid = leeft.
 # "gestopt" = mod.sh killde de stub -> in het harnas simuleren we dat door het pid-bestand weg
 # te halen OF /fakeproc/<pid>/stat te verwijderen (kill_fake).
 loop_alive() { p=$(myloop_pid); case "$p" in ''|*[!0-9]*) return 1 ;; esac; [ -f /fakeproc/$p/stat ] && return 0; return 1; }
@@ -66,21 +66,21 @@ mk_oem_lus() { # mk_oem_lus <pid>
 kill_fake() { rm -rf /fakeproc/$1 2>/dev/null; }   # "proces dood" in het harnas
 # eigen speler simuleren als "levend": /fakeproc/<pid>/stat aanmaken NADAT mod.sh het pid-bestand
 # schreef (de stub draait in een andere pid-namespace; voor loop_alive/umount is het fake-proc
-# Genoeg). Roep aan ná run_boot: mk_mypid_fake
+# Genoeg). Roep aan na run_boot: mk_mypid_fake
 mk_mypid_fake() { p=$(myloop_pid); case "$p" in ''|*[!0-9]*) return 1 ;; esac; mkdir -p /fakeproc/$p; /bin/busybox echo "$p (splashplayer) S 1 1" > /fakeproc/$p/stat; }
 kill_mypid_fake() { p=$(myloop_pid); case "$p" in ''|*[!0-9]*) return 1 ;; esac; kill_fake "$p"; rm -f /run/newlooplogo.pid; }
 # simuleer dat de watch_loop/mod.sh de eigen speler killde: fake proc weg (kill -TERM slaagt
-# in het harnas niet echt — het proces zit in een andere namespace; het fake-proc weghalen is
+# in het harnas niet echt - het proces zit in een andere namespace; het fake-proc weghalen is
 # het harnas-equivalent van "proces gestopt")
 kill_loop_now() { p=$(myloop_pid); case "$p" in ''|*[!0-9]*) return 1 ;; esac; kill_fake "$p"; }
 # direct mod.sh draaien (zoals run_mod maar zonder budget-wrapper, voor watch_loop/umount tests)
-run_modsh() { # run_modsh <fase> [arg] — op $TM=splashloop (G_HARNESS mee: mod.sh vertrouwt dan pid-bestand)
+run_modsh() { # run_modsh <fase> [arg] - op $TM=splashloop (G_HARNESS mee: mod.sh vertrouwt dan pid-bestand)
   MODSH=$G/modules/splashloop
   G_HARNESS=1 AA_M=$MODSH TMPD=/tmp/splashloop PROC=/fakeproc UPTIME=/fakeproc/uptime RUN=/run MOUNTS=/flags/mounts G_LOG=$G/log/guard.log MODNAME=splashloop SH=/bin/sh $BB sh $MODSH/mod.sh "$@"
 }
 lg() { grep -q "$1" $G/log/guard.log 2>/dev/null; }
 mcalls() { grep -q -- "$1" /flags/mount.calls 2>/dev/null; }
-setmode() { # setmode <mode> [k v] — op $TM
+setmode() { # setmode <mode> [k v] - op $TM
   m=$1; k=; v=
   [ $# -ge 2 ] && k=$2
   [ $# -ge 3 ] && v=$3
@@ -129,12 +129,12 @@ reset_env() {
   fi
   rm -f /data_persist/dev/aa/DISABLE 2>/dev/null
 }
-mk_stick_sys() { # mk_stick_sys <bestand...> — stick gemount door het SYSTEEM in /fakemnt/sdb1 (L2)
+mk_stick_sys() { # mk_stick_sys <bestand...> - stick gemount door het SYSTEEM in /fakemnt/sdb1 (L2)
   mkdir -p /fakemnt/sdb1
   for f in "$@"; do touch "/fakemnt/sdb1/$f"; done
 }
 mk_md5_stub() {  # 2026-12-04: md5sum-stub die elke aanroep telt in /flags/md5.calls
-  # LET OP: /bin/md5sum is een symlink naar /bin/busybox — eerst rm, anders overschrijf je busybox zelf
+  # LET OP: /bin/md5sum is een symlink naar /bin/busybox - eerst rm, anders overschrijf je busybox zelf
   rm -f /bin/md5sum
   printf '#!/bin/sh\necho "$@" >> /flags/md5.calls\nexec /bin/busybox.real md5sum "$@"\n' > /bin/md5sum
   chmod +x /bin/md5sum
@@ -174,7 +174,7 @@ reboot_keep() {
   : > /flags/splashplayer.calls 2>/dev/null
   rm -rf /tmp/splashloop
 }
-run_watch() { # run_watch <uptime> — watch met statische uptime
+run_watch() { # run_watch <uptime> - watch met statische uptime
   /bin/busybox echo "$1 1.00" > /fakeproc/uptime
   rm -f /tmp/oemplus/guard/pid
   G_CONF_MAXWATCH_S=400 timeout -t 60 $BB sh $G/guard.sh watch >/dev/null 2>&1
@@ -228,31 +228,31 @@ smoke)
   setmode trial
   run_boot
   mounted; ok $? "smoke: uitest gemount in trial"
-  [ "$(failc)" = 1 ]; ok $? "smoke: fail teller 0->1 (durable, teruggelezen vóór mount)"
+  [ "$(failc)" = 1 ]; ok $? "smoke: fail teller 0->1 (durable, teruggelezen voor mount)"
   lg "teller geschreven"; ok $? "smoke: teller-logregel"
   [ -e /tmp/oemplus/guard/run/uitest ]; ok $? "smoke: run-marker aanwezig"
   ;;
 proccount)
   # RONDE 2b punt 1: ECHTE meting via pid-namespace (unshare -Urmpf in run-bb119-tests.sh).
   # Binnen de pid-namespace is `echo $$` van een verse subshell het namespace-pid; het verschil
-  # vóór/na `guard.sh boot` = aantal processen dat de boot startte (inclusief afvallige
+  # voor/na `guard.sh boot` = aantal processen dat de boot startte (inclusief afvallige
   # subshells die nog leven). De tel-wrapper in /bin/busybox mat niets (ash forkt applets
-  # intern zonder exec) — vandaar deze pid-meting. Assert: < 60 voor een boot met 2 modules.
+  # intern zonder exec) - vandaar deze pid-meting. Assert: < 60 voor een boot met 2 modules.
   reset_env
   setmode trial
   setkv aatest mode trial          # 2 modules gewapend: uitest + aatest
   : > /flags/procs.count
   # Echte pid-namespace meting (unshare -Urmpf in run-bb119-tests.sh): in de namespace is
   # pid 1 het scenario zelf; `echo $$` in een verse subshell geeft het LAAGSTE vrije pid.
-  # Het verschil vóór/na de boot = aantal processen dat de boot startte (incl. subshells
-  # die nog leven ná de boot). De tel-wrapper mat niets (ash forkt applets intern zonder
-  # exec); /fakeproc heeft in de namespace óók host-pids, dus telproc mat 0.
+  # Het verschil voor/na de boot = aantal processen dat de boot startte (incl. subshells
+  # die nog leven na de boot). De tel-wrapper mat niets (ash forkt applets intern zonder
+  # exec); /fakeproc heeft in de namespace ook host-pids, dus telproc mat 0.
   a=$($BB sh -c 'echo $$')
   $BB sh $G/guard.sh boot
   b=$($BB sh -c 'echo $$')
   n=$((b - a))
   echo "proccount: pid-namespace meting: a=$a b=$b -> boot startte $n processen (2 modules)"
-  # uitrol 03-12: +1 pgrep (g_wait_kit) — draait pas NA de kit, dus buiten het kit-venster
+  # uitrol 03-12: +1 pgrep (g_wait_kit) - draait pas NA de kit, dus buiten het kit-venster
   [ "$n" -lt 62 ]; ok $? "proccount: boot met 2 modules < 62 processen (nu: $n, a=$a b=$b)"
   # beide modules moeten gemount zijn (de meting is pas zinnig als de boot echt werkte)
   grep -q ' /jci/usbmgr/svcjciusbmgr.so ' /flags/mounts; ok $? "proccount: uitest gemount (boot werkte echt)"
@@ -277,7 +277,7 @@ upgrade)
   mv $R/guard.stage $R/guard
   sync
   m=$(mode); f=$(failc)
-  { [ "$m" = "$m0" ] && [ "$f" = "$f0" ]; }; ok $? "upgrade: state behouden (vóór: mode=$m0 fail=$f0; na: mode=$m fail=$f)"
+  { [ "$m" = "$m0" ] && [ "$f" = "$f0" ]; }; ok $? "upgrade: state behouden (voor: mode=$m0 fail=$f0; na: mode=$m fail=$f)"
   [ "$m" = trial ]; ok $? "upgrade: mode=trial na upgrade (nu: '$m')"
   [ -f $G/state/guard.state.bak ]; ok $? "upgrade: .bak behouden"
   ;;
@@ -291,13 +291,13 @@ off_manual)
   rm -f $G/state/OFF
   ;;
 once)
-  # top-5 #5c: `once` gaat UIT vóór de mount
+  # top-5 #5c: `once` gaat UIT voor de mount
   reset_env
   setmode once
   run_boot
   mounted; ok $? "once: 1e boot gemount"
-  [ "$(mode)" = off ]; ok $? "once: mode -> off vóór mount (nu: '$(mode)')"
-  lg "teller geschreven"; ok $? "once: teller geschreven vóór mount"
+  [ "$(mode)" = off ]; ok $? "once: mode -> off voor mount (nu: '$(mode)')"
+  lg "teller geschreven"; ok $? "once: teller geschreven voor mount"
   ;;
 count)
   reset_env
@@ -408,7 +408,7 @@ aa_only)
   grep -q ' /jci/usbmgr/svcjciusbmgr.so ' /flags/mounts && ko "aa_only: usbmgr NIET gemount" || ok 0 "aa_only: usbmgr niet gemount (corrupt)"
   [ -e /tmp/oemplus/guard/run/aatest ]; ok $? "aa_only: run-marker aanwezig (module telt mee)"
   [ "$(failc)" = 1 ]; ok $? "aa_only: fail 0->1 (nu: '$(failc)')"
-  # 2026-12-04: run-marker fp is gesanitizerd (max 64 tekens, zie g_mark_run) — verwacht afkapt
+  # 2026-12-04: run-marker fp is gesanitizerd (max 64 tekens, zie g_mark_run) - verwacht afkapt
   [ "$(runfp)" = "aapa:486628ae7b5be7c80527968a0b85ae38:a9c44143c0e89d66464269446a" ]; ok $? "aa_only: fp = alleen aapa (gesanitizerd, nu: '$(runfp)')"
   /bin/busybox printf '\012' | /bin/busybox dd of=/jci/usbmgr/svcjciusbmgr.so bs=1 seek=$((0xbca27)) conv=notrunc 2>/dev/null
   echo x > /data_persist/dev/aa/DISABLE_AAPA
@@ -497,7 +497,7 @@ uptime_late)
   lg "niet vanuit de hook"; ok $? "uptime laat: gelogd"
   ;;
 l2_l3)
-  # L2 + L3: stick in systeem-mounts tijdens watch -> off-usb + ÉÉN herstart; volgende boot geen lus
+  # L2 + L3: stick in systeem-mounts tijdens watch -> off-usb + EEN herstart; volgende boot geen lus
   reset_env
   setmode trial
   run_boot
@@ -508,7 +508,7 @@ l2_l3)
   [ "$m" = off-usb ]; ok $? "l2_l3: UI-OFF in systeem-mounts -> off-usb (nu: '$m')"
   [ -f /flags/reboot.calls ]; ok $? "l2_l3: L3 herstart aangeroepen (1x)"
   n=$(wc -l < /flags/reboot.calls 2>/dev/null | tr -d ' ')
-  [ "$n" = 1 ]; ok $? "l2_l3: precies 1 herstart (nu: $n) — geen lus"
+  [ "$n" = 1 ]; ok $? "l2_l3: precies 1 herstart (nu: $n) - geen lus"
   # volgende boot zonder stick: off-usb plakt, niet gemount, watch start NIET opnieuw L3
   reboot_keep
   rm -rf /fakemnt/*
@@ -560,7 +560,7 @@ stick_ui_only)
   ;;
 stick_legacy)
   # kit-3.1 kill-switchnaam AA_BUSPATCH_DISABLE = AA-OFF. L2 detecteert in de WATCH (stick pas
-  # in systeem-mounts ná boot), dus: boot mount nog, watch zet off-usb + L3 herstart; ná de
+  # in systeem-mounts na boot), dus: boot mount nog, watch zet off-usb + L3 herstart; na de
   # herstart (volgende boot) is de module NIET gemount. Hier simuleren we dat direct.
   reset_env
   TM=aatest; setmode trial
@@ -575,7 +575,7 @@ stick_legacy)
   rm -rf /fakemnt/*
   ;;
 watch_off_usb)
-  # top-5 #3a: alle modules off maar één off-usb -> watch start WEL (ON-stick moet gezien worden)
+  # top-5 #3a: alle modules off maar een off-usb -> watch start WEL (ON-stick moet gezien worden)
   reset_env
   setkv uitest mode off-usb; setkv uitest why stick-l2-10000   # why begint met stick- (alsof door OFF-stick gezet)
   run_boot
@@ -647,15 +647,15 @@ fw_wrong)
 md5_mismatch)
   # RONDE 2b (besluit 2026-12-03): integriteit zit NIET meer in het boot-pad. Een kapot
   # module-bestand blokkeert de boot dus NIET (de crash-teller vangt het in de watch);
-  # `guard-status.sh verify` (install/arm-tijd) signaleert het wél.
+  # `guard-status.sh verify` (install/arm-tijd) signaleert het wel.
   reset_env
   setmode trial
   echo "beschadigd" >> $G/modules/uitest/payload/svcjciusbmgr.so.patched
   run_boot
   # boot blokkeert niet op het manifest, maar de module kan ook niet mounten: mod.sh check
-  # leest de stock-md5 van het DOEL (stock .so is OK) — het kapotte bestand is de PAYLOAD;
+  # leest de stock-md5 van het DOEL (stock .so is OK) - het kapotte bestand is de PAYLOAD;
   # mount kopieert payload -> md5 wijkt af van PATCH -> mount skipt dat doel -> rc1 (schoon,
-  # teller terug). Dus: NIET gemount, maar wél de crash-teller-bump als check faalt.
+  # teller terug). Dus: NIET gemount, maar wel de crash-teller-bump als check faalt.
   # In dit harnas faalt check niet (stock .so is OK) maar mount wel -> module blocked, niet gemount.
   mounted && ko "md5_mismatch: kapotte payload -> NIET gemount (mount md5-check vangt het)" || ok 0 "md5_mismatch: kapotte payload -> niet gemount (boot blokkeert niet op manifest; mount-md5 vangt het)"
   out=$($BB sh $G/guard-status.sh verify uitest 2>&1); rc=$?
@@ -844,7 +844,7 @@ uiterm_fallback)
   setkv uiterm mode trial
   # uib2 expres NIET gewapend (off) -> uiterm moet gewoon mounten
   run_boot
-  rm -rf /tmp/oemplus/guard/run; mkdir -p /tmp/oemplus/guard/run   # RONDE 2c: markers van boot 1 wissen vóór boot 2
+  rm -rf /tmp/oemplus/guard/run; mkdir -p /tmp/oemplus/guard/run   # RONDE 2c: markers van boot 1 wissen voor boot 2
   grep -q " /jci/gui/apps/system/js/systemApp.js " /flags/mounts; ok $? "uiterm_fallback: uiterm mount zelfstandig als uib2 off"
   # uib2 gewapend + kopie opgebouwd, maar mount faalt (fail_bind op /jci/gui) -> uiterm moet DAN alsnog mounten
   reset_env
@@ -853,7 +853,7 @@ uiterm_fallback)
   $BB sh $G/guard-status.sh arm uib2 >/dev/null 2>&1   # bouwt de volledige kopie
   touch /flags/fail_bind.gui
   run_boot
-  rm -rf /tmp/oemplus/guard/run; mkdir -p /tmp/oemplus/guard/run   # RONDE 2c: markers van boot 1 wissen vóór boot 2
+  rm -rf /tmp/oemplus/guard/run; mkdir -p /tmp/oemplus/guard/run   # RONDE 2c: markers van boot 1 wissen voor boot 2
   grep -q " /jci/gui " /flags/mounts && ko "uiterm_fallback: uib2 bind faalt -> /jci/gui NIET gemount" || ok 0 "uiterm_fallback: uib2 bind faalt -> /jci/gui niet gemount"
   grep -q " /jci/gui/apps/system/js/systemApp.js " /flags/mounts; ok $? "uiterm_fallback: uiterm mount ALSNOg na uib2-fout (zelfstandig)"
   rm -f /flags/fail_bind.gui
@@ -866,7 +866,7 @@ uib2_fail_no_uiterm_off)
   $BB sh $G/guard-status.sh arm uib2 >/dev/null 2>&1   # kopie opgebouwd
   touch /flags/fail_bind.gui
   run_boot
-  rm -rf /tmp/oemplus/guard/run; mkdir -p /tmp/oemplus/guard/run   # RONDE 2c: markers van boot 1 wissen vóór boot 2
+  rm -rf /tmp/oemplus/guard/run; mkdir -p /tmp/oemplus/guard/run   # RONDE 2c: markers van boot 1 wissen voor boot 2
   f=$(grep "^mod.uiterm.fail=" $G/state/guard.state 2>/dev/null | cut -d= -f2)
   [ "$f" = 1 ]; ok $? "uib2_fail_no_uiterm_off: uiterm fail=1 (eigen teller) (nu: '$f')"
   m=$(modeget uiterm)
@@ -874,8 +874,8 @@ uib2_fail_no_uiterm_off)
   rm -f /flags/fail_bind.gui
   ;;
 stick_ui_complete)
-  # RONDE 2b punt 3 (usbkey uiterm=TERM): TERM-OFF -> off-usb + vlag + ÉÉN herstart ALLEEN als er gemount was;
-  # TERM-ON heft op (OFF wint); AA-OFF/OEMPLUS-OFF zet óók /data_persist/dev/aa/DISABLE
+  # RONDE 2b punt 3 (usbkey uiterm=TERM): TERM-OFF -> off-usb + vlag + EEN herstart ALLEEN als er gemount was;
+  # TERM-ON heft op (OFF wint); AA-OFF/OEMPLUS-OFF zet ook /data_persist/dev/aa/DISABLE
   reset_env
   TM=uiterm; setmode trial
   run_boot
@@ -887,14 +887,14 @@ stick_ui_complete)
   [ -s /flags/reboot.calls ]; ok $? "stick_ui_complete: L3 herstart aangeroepen (er was gemount)"
   n=$(wc -l < /flags/reboot.calls 2>/dev/null | tr -d ' ')
   [ "$n" = 1 ]; ok $? "stick_ui_complete: precies 1 herstart (nu: $n)"
-  # TERM-OFF raakt géén aa-marker (alleen UI); AA-OFF doet dat wel — zie volgende scenario
+  # TERM-OFF raakt geen aa-marker (alleen UI); AA-OFF doet dat wel - zie volgende scenario
   [ ! -e /data_persist/dev/aa/DISABLE ]; ok $? "stick_ui_complete: TERM-OFF zet GEEN aa/DISABLE"
   # volgende boot zonder stick: off-usb plakt, niet gemount, geen herstart (niets gemount)
   reboot_keep
   rm -rf /fakemnt/*
   : > /flags/reboot.calls
   run_boot
-  rm -rf /tmp/oemplus/guard/run; mkdir -p /tmp/oemplus/guard/run   # RONDE 2c: markers van boot 1 wissen vóór boot 2
+  rm -rf /tmp/oemplus/guard/run; mkdir -p /tmp/oemplus/guard/run   # RONDE 2c: markers van boot 1 wissen voor boot 2
   grep -q " /jci/gui/apps/system/js/systemApp.js " /flags/mounts && ko "stick_ui_complete: 2e boot niet gemount" || ok 0 "stick_ui_complete: 2e boot zonder stick niet gemount"
   run_watch 30.00
   [ ! -s /flags/reboot.calls ]; ok $? "stick_ui_complete: geen herstart als niets gemount (geen lus)"
@@ -915,7 +915,7 @@ stick_oemplus_off_aa_disable)
   reset_env
   TM=uiterm; setmode trial
   run_boot
-  rm -rf /tmp/oemplus/guard/run; mkdir -p /tmp/oemplus/guard/run   # RONDE 2c: markers van boot 1 wissen vóór boot 2
+  rm -rf /tmp/oemplus/guard/run; mkdir -p /tmp/oemplus/guard/run   # RONDE 2c: markers van boot 1 wissen voor boot 2
   mk_stick_sys OEMPLUS-OFF
   run_watch 30.00
   [ "$(mode)" = off-usb ]; ok $? "stick_oemplus_off_aa_disable: OEMPLUS-OFF -> off-usb (nu: '$(mode)')"
@@ -926,15 +926,15 @@ stick_oemplus_off_aa_disable)
   TM=uiterm; setmode trial
   rm -f /data_persist/dev/aa/DISABLE
   run_boot
-  rm -rf /tmp/oemplus/guard/run; mkdir -p /tmp/oemplus/guard/run   # RONDE 2c: markers van boot 1 wissen vóór boot 2
+  rm -rf /tmp/oemplus/guard/run; mkdir -p /tmp/oemplus/guard/run   # RONDE 2c: markers van boot 1 wissen voor boot 2
   mk_stick_sys AA_BUSPATCH_DISABLE
   run_watch 30.00
-  [ -s /data_persist/dev/aa/DISABLE ]; ok $? "stick_oemplus_off_aa_disable: AA_BUSPATCH_DISABLE zet óók aa/DISABLE"
+  [ -s /data_persist/dev/aa/DISABLE ]; ok $? "stick_oemplus_off_aa_disable: AA_BUSPATCH_DISABLE zet ook aa/DISABLE"
   rm -rf /fakemnt/*; rm -f /data_persist/dev/aa/DISABLE
   ;;
 inetd_once)
   # B2 (review ronde 2): het Terminal-item heeft inetd op 127.0.0.1:9997 nodig; na de
-  # shim-wissel startte niemand die meer. De watch moet één keer per boot, zodra t >= 20
+  # shim-wissel startte niemand die meer. De watch moet een keer per boot, zodra t >= 20
   # en uiterm of uib2 gemount is, uiterm/mod.sh start_inetd draaien (eigenaar uiterm).
   reset_env
   setkv uiterm mode trial
@@ -950,7 +950,7 @@ inetd_once)
   n=$(wc -l < /flags/inetd.calls 2>/dev/null | tr -d ' '); case "$n" in ''|*[!0-9]*) n=0 ;; esac
   [ "$n" = 1 ]; ok $? "inetd_once: precies 1 inetd-call bij t=30 met uiterm gemount (nu: $n)"
   grep -q -- "-f /flags/inetd.conf" /flags/inetd.calls 2>/dev/null; ok $? "inetd_once: inetd gestart met -e -f <conf> (Terminal-poort 9997)"
-  # uib2 gemount (uiterm niet) -> óók 1 call (uiterm is eigenaar van de inetd-logica)
+  # uib2 gemount (uiterm niet) -> ook 1 call (uiterm is eigenaar van de inetd-logica)
   reset_env
   setkv uib2 mode trial
   $BB sh $G/guard-status.sh arm uib2 >/dev/null 2>&1
@@ -959,7 +959,7 @@ inetd_once)
   : > /flags/inetd.calls
   run_watch 30.00
   n=$(wc -l < /flags/inetd.calls 2>/dev/null | tr -d ' '); case "$n" in ''|*[!0-9]*) n=0 ;; esac
-  [ "$n" = 1 ]; ok $? "inetd_once: uib2 gemount -> óók precies 1 inetd-call (nu: $n)"
+  [ "$n" = 1 ]; ok $? "inetd_once: uib2 gemount -> ook precies 1 inetd-call (nu: $n)"
   # negatief: niets gemount -> geen call
   reset_env
   : > /flags/inetd.calls
@@ -980,7 +980,7 @@ inetd_once)
   rm -f /bin/pgrep; ln -s busybox /bin/pgrep
   ;;
 rev_loop_ui_off_uib2)
-  # B3 (review ronde 2 bijlage): UI-OFF met gewapende uib2 mag géén herstartlus geven.
+  # B3 (review ronde 2 bijlage): UI-OFF met gewapende uib2 mag geen herstartlus geven.
   # Verwacht: boot1 1 herstart + uib2 off-usb, boot2/3 0 herstarts, uiterm gemount
   # (Terminal-fallback), uib2 NIET off-auto.
   reset_env; setkv uib2 mode trial; setkv uiterm mode trial
@@ -1063,30 +1063,30 @@ splash_mount)
   res_mounted TranLogo.ivf; ok $? "splash_mount: TranLogo.ivf gemount"
   res_mounted ExitLogo.ivf; ok $? "splash_mount: ExitLogo.ivf gemount"
   [ -e /tmp/oemplus/guard/run/splash ]; ok $? "splash_mount: run-marker splash"
-  [ "$(failc)" = 1 ]; ok $? "splash_mount: fail teller 0->1 (vóór mount, durable) (nu: '$(failc)')"
+  [ "$(failc)" = 1 ]; ok $? "splash_mount: fail teller 0->1 (voor mount, durable) (nu: '$(failc)')"
   [ "$(res_md5 TranLogo.ivf)" = "f65c203f3ca52d8fcc03ad14aa040051" ]; ok $? "splash_mount: gemount TranLogo = payload md5 (nu: $(res_md5 TranLogo.ivf))"
   [ "$(res_md5 ExitLogo.ivf)" = "ee557b5522d524ef97c722adc3dbd0b0" ]; ok $? "splash_mount: gemount ExitLogo = payload md5"
   fp=$(runfp); case "$fp" in splash:1240681:317440) ok 0 "splash_mount: fp = splash:<grootte tran>:<grootte exit> ($fp)" ;; *) ko "splash_mount: fp onverwacht: '$fp'" ;; esac
-  # 2026-12-04: fp moet in geldig state-formaat zijn ([a-z0-9._+:-], <= 64 tekens) — anders
-  # wordt hoofd én .bak onleesbaar (state-verlies, 32-state-verlis.txt)
+  # 2026-12-04: fp moet in geldig state-formaat zijn ([a-z0-9._+:-], <= 64 tekens) - anders
+  # wordt hoofd en .bak onleesbaar (state-verlies, 32-state-verlis.txt)
   case "$fp" in *[!a-z0-9._+:-]*) ko "splash_mount: fp bevat verboden tekens: '$fp'" ;; *) ok 0 "splash_mount: fp alleen toegestane tekens" ;; esac
   [ ${#fp} -le 64 ]; ok $? "splash_mount: fp <= 64 tekens (nu: ${#fp})"
-  # fp wordt pas in de WATCH in de state gezet (g_state_set fp in guard.sh watch) — in de
+  # fp wordt pas in de WATCH in de state gezet (g_state_set fp in guard.sh watch) - in de
   # boot-fase staat hij alleen in de run-marker. Check hier: run-marker fp + state leesbaar.
   $BB sh -c ". $G/guard-lib.sh; export $LIBENV; g_load_modules >/dev/null; g_read_state \"\$G_STATEFILE\"" 2>/dev/null; ok $? "splash_mount: state leesbaar na boot (g_read_state rc0)"
   rm -f /bin/md5sum
   mcalls "--bind $G/modules/splash/payload/TranLogo.ivf /jci/resources/TranLogo.ivf"; ok $? "splash_mount: bind-call TranLogo in mount.calls"
   lg "splash"; ok $? "splash_mount: module-log in guard.log"
-  # module.conf-velen parsen: usbkey=SPLASH, order=5 (vóór uib2=20), claims = beide ivf's
+  # module.conf-velen parsen: usbkey=SPLASH, order=5 (voor uib2=20), claims = beide ivf's
   uk=$($BB sh -c ". $G/guard-lib.sh; export $LIBENV; g_load_modules >/dev/null; g_module_field splash usbkey" 2>/dev/null)
-  [ "$uk" = SPLASH ]; ok $? "splash_mount: usbkey=SPLASH geparsed (nu: '$uk') — stick SPLASH-OFF/ON"
+  [ "$uk" = SPLASH ]; ok $? "splash_mount: usbkey=SPLASH geparsed (nu: '$uk') - stick SPLASH-OFF/ON"
   od=$($BB sh -c ". $G/guard-lib.sh; export $LIBENV; g_load_modules >/dev/null; g_module_field splash order" 2>/dev/null)
-  [ "$od" = 5 ]; ok $? "splash_mount: order=5 (vóór uib2=20) (nu: '$od')"
+  [ "$od" = 5 ]; ok $? "splash_mount: order=5 (voor uib2=20) (nu: '$od')"
   cl=$($BB sh -c ". $G/guard-lib.sh; export $LIBENV; g_load_modules >/dev/null; g_module_field splash claims" 2>/dev/null)
   case "$cl" in *"/jci/resources/TranLogo.ivf"*"/jci/resources/ExitLogo.ivf"*) ok 0 "splash_mount: claims = beide ivf's ($cl)" ;; *) ko "splash_mount: claims onverwacht: '$cl'" ;; esac
   ;;
 splash_header_bad)
-  # header fout in TranLogo-payload (eerste bytes overschreven — append breekt de header niet)
+  # header fout in TranLogo-payload (eerste bytes overschreven - append breekt de header niet)
   # -> TranLogo NIET gemount, ExitLogo WEL (per-bestand, atomair)
   reset_env
   TM=splash; setmode trial
@@ -1094,7 +1094,7 @@ splash_header_bad)
   run_boot
   res_mounted TranLogo.ivf && ko "splash_header_bad: TranLogo NIET gemount bij foute header" || ok 0 "splash_header_bad: TranLogo niet gemount (header fout)"
   res_mounted ExitLogo.ivf; ok $? "splash_header_bad: ExitLogo WEL gemount (ander bestand OK)"
-  [ -e /tmp/oemplus/guard/run/splash ]; ok $? "splash_header_bad: run-marker gezet (module mountte wél iets)"
+  [ -e /tmp/oemplus/guard/run/splash ]; ok $? "splash_header_bad: run-marker gezet (module mountte wel iets)"
   lg "TranLogo.ivf ongeldig/afwezig -> overgeslagen"; ok $? "splash_header_bad: overgeslagen gelogd"
   # foute resolutie in header (breedte != 800) -> ook geweigerd
   reset_env
@@ -1115,7 +1115,7 @@ splash_header_bad)
   f=$(failc); case "$f" in ''|0) ok 0 "splash_header_bad: teller terug (niet gemount = niet geteld, nu: '$f')" ;; *) ko "splash_header_bad: fail=$f (moet teruggezet zijn)" ;; esac
   ;;
 splash_one_missing)
-  # één payload-bestand ontbreekt -> alleen het andere mounten
+  # een payload-bestand ontbreekt -> alleen het andere mounten
   reset_env
   TM=splash; setmode trial
   rm -f $G/modules/splash/payload/ExitLogo.ivf
@@ -1187,7 +1187,7 @@ splash_crashloop)
   lg "off-auto"; ok $? "splash_crashloop: off-auto gelogd"
   ;;
 splash_order)
-  # volgorde: splash (order=5) mount VÓÓR uib2 (order=20) — TranLogo-bind-call staat vóór de /jci/gui bind-call
+  # volgorde: splash (order=5) mount VOOR uib2 (order=20) - TranLogo-bind-call staat voor de /jci/gui bind-call
   reset_env
   setkv splash mode trial
   setkv uib2 mode trial
@@ -1199,9 +1199,9 @@ splash_order)
   ln_u=$(grep -n -- "--bind.* /jci/gui$" /flags/mount.calls | head -1 | cut -d: -f1)
   case "$ln_s" in ''|*[!0-9]*) ln_s=999 ;; esac
   case "$ln_u" in ''|*[!0-9]*) ln_u=999 ;; esac
-  [ "$ln_s" -lt "$ln_u" ]; ok $? "splash_order: splash bind (regel $ln_s) VÓÓR uib2 gui bind (regel $ln_u) in mount.calls"
+  [ "$ln_s" -lt "$ln_u" ]; ok $? "splash_order: splash bind (regel $ln_s) VOOR uib2 gui bind (regel $ln_u) in mount.calls"
   # de guard logt de mount-volgorde expliciet (order-sortering in g_load_modules)
-  lg "plan splash"; ok $? "splash_order: splash in plan (order=5 vóór uib2 order=20)"
+  lg "plan splash"; ok $? "splash_order: splash in plan (order=5 voor uib2 order=20)"
   ;;
 splash_proccount)
   # procesbudget: boot met 3 gewapende modules (splash + uitest + aatest) moet binnen budget blijven
@@ -1217,7 +1217,7 @@ splash_proccount)
   # 2026-12-04: boot-verify is mount-check + stat-grootte (geen md5 meer) -> splash kost in
   # de boot alleen check (dd+od per ivf) + mount + verify (stat) + fingerprint (md5, in de
   # boot-fase begroot via run_mod maar ZONDER ivf-md5 in verify). Baseline 2 modules = 60.
-  # Assert: < 145 voor 3 modules (vóór de fix: 131 met 2x md5 per ivf in verify).
+  # Assert: < 145 voor 3 modules (voor de fix: 131 met 2x md5 per ivf in verify).
   [ "$n" -lt 145 ]; ok $? "splash_proccount: boot met 3 modules < 145 processen (2-module baseline 60, nu: $n)"
   res_mounted TranLogo.ivf; ok $? "splash_proccount: splash gemount (boot werkte echt)"
   grep -q ' /jci/usbmgr/svcjciusbmgr.so ' /flags/mounts; ok $? "splash_proccount: uitest gemount"
@@ -1256,7 +1256,7 @@ splash_boot_no_md5)
   TM=splash; setmode trial
   mk_md5_stub
   # controle vooraf: de stub werkt en telt (anders is de 0-meting waardeloos).
-  # LET OP: $BB is /bin/busybox (de tel-wrapper) — die roept busybox.real direct aan en
+  # LET OP: $BB is /bin/busybox (de tel-wrapper) - die roept busybox.real direct aan en
   # omzeilt de /bin/md5sum-stub. Roep md5sum via PATH aan (/bin/md5sum = stub).
   md5sum /jci/resources/TranLogo.ivf >/dev/null 2>&1
   [ "$(md5n)" -ge 1 ]; ok $? "splash_boot_no_md5 setup: md5-stub telt aanroepen (nu: $(md5n))"
@@ -1265,7 +1265,7 @@ splash_boot_no_md5)
   n=$(md5n); case "$n" in ''|*[!0-9]*) n=0 ;; esac
   echo "INFO splash_boot_no_md5: md5.calls na boot: [$(cat /flags/md5.calls 2>/dev/null | tr '\n' ';')] (n=$n)"
   # alleen ivf-md5's tellen: sm.conf-sentinel (g_fw_ok1) en de fingerprint-fase (begroot,
-  # 15 s in de watch-budget maar hier in boot ook run_mod) mogen WEL md5 — besluit is:
+  # 15 s in de watch-budget maar hier in boot ook run_mod) mogen WEL md5 - besluit is:
   # geen md5 van de 1,2 MB ivf in de 1 s mount/verify-grens. fingerprint doet md5 van de
   # gemounten ivf, maar die draait via run_mod fingerprint met mount_budget (1 s)... in de
   # praktijk liep dat tegen de grens (zie guard.sh r.63). Daarom telt ALLEEN de verify-fase:
@@ -1278,12 +1278,12 @@ splash_boot_no_md5)
   [ "$(failc)" = 1 ]; ok $? "splash_boot_no_md5: fail 0->1, GEEN rc2 (geen verify-timeout) (nu: '$(failc)')"
   lg "mount OK"; ok $? "splash_boot_no_md5: mount OK gelogd (geen rc=2)"
   lg "rc=2" && ko "splash_boot_no_md5: rc=2 in log (verify-timeout)" || ok 0 "splash_boot_no_md5: geen rc=2 in log"
-  # controle: de fingerprint-fase (watch, begroot) mag WEL md5 doen — alleen boot telt niet
+  # controle: de fingerprint-fase (watch, begroot) mag WEL md5 doen - alleen boot telt niet
   # (hier alleen aantonen dat md5sum uberhaupt telt via de stub)
   md5sum /jci/resources/TranLogo.ivf >/dev/null 2>&1
   [ "$(md5n)" -ge 1 ]; ok $? "splash_boot_no_md5: stub telt md5sum-aanroepen wel degelijk (nu: $(md5n))"
   rm -f /bin/md5sum; ln -s busybox /bin/md5sum
-  # NEGATIEF: ontbrekende bind faalt wél — mount-stub forceren dat de bind-regel NIET
+  # NEGATIEF: ontbrekende bind faalt wel - mount-stub forceren dat de bind-regel NIET
   # in /flags/mounts komt (fail_bind) -> verify ziet geen mount -> rc1, teller terug
   reset_env
   TM=splash; setmode trial
@@ -1319,7 +1319,7 @@ splash_verify_mount_missing)
   res_mounted TranLogo.ivf && ko "splash_verify_mount_missing: na grootte-fout ge-unmount" || ok 0 "splash_verify_mount_missing: na grootte-fout ge-unmount (niet in mounts)"
   ;;
 fp_sanitize)
-  # 2026-12-04 (state-verlies, 32-state-verlies.txt): defense in depth — g_state_set moet
+  # 2026-12-04 (state-verlies, 32-state-verlies.txt): defense in depth - g_state_set moet
   # elke waarde door g_sanitize_waarde_g halen. Een module met fp met hoofdletters/';' mag
   # NOOIT een ongeldige state schrijven: state blijft leesbaar, andere modules behouden mode.
   reset_env
@@ -1327,12 +1327,12 @@ fp_sanitize)
   setkv uib2 mode trial
   # module (uitest) schrijft een 'vuile' fp (hoofdletters + ;) via g_state_set
   $BB sh -c ". $G/guard-lib.sh; export $LIBENV; g_load_modules >/dev/null; g_read_state; g_state_set uitest fp 'splash:TranLogo.ivf:f65C203F;ExitLogo.ivf:ee557B55;'; g_state_set uib2 mode trial; g_write_state" 2>/dev/null
-  # state-bestand moet GELDIG zijn (g_read_state rc 0) — anders was dit het state-verlies
+  # state-bestand moet GELDIG zijn (g_read_state rc 0) - anders was dit het state-verlies
   $BB sh -c ". $G/guard-lib.sh; export $LIBENV; g_load_modules >/dev/null; g_read_state "\$G_STATEFILE"" 2>/dev/null; ok $? "fp_sanitize: state bestand blijft leesbaar na vuile fp (g_state_set sanitizet)"
   fp=$(grep '^mod.uitest.fp=' $G/state/guard.state 2>/dev/null | cut -d= -f2-)
   case "$fp" in *[!a-z0-9._+:-]*) ko "fp_sanitize: fp in state bevat verboden tekens: '$fp'" ;; *) ok 0 "fp_sanitize: fp in state gesanitizerd ('$fp')" ;; esac
   [ ${#fp} -le 64 ]; ok $? "fp_sanitize: fp <= 64 tekens (nu: ${#fp})"
-  # andere modules behouden hun mode (uib2 trial) — dit was het live state-verlies
+  # andere modules behouden hun mode (uib2 trial) - dit was het live state-verlies
   [ "$(modeget uib2)" = trial ]; ok $? "fp_sanitize: uib2.mode=trial behouden (nu: '$(modeget uib2)')"
   [ "$(mode)" = trial ]; ok $? "fp_sanitize: uitest.mode=trial behouden (nu: '$(mode)')"
   # .bak ook geldig
@@ -1343,9 +1343,9 @@ fp_sanitize)
   run_boot
   $BB sh -c ". $G/guard-lib.sh; export $LIBENV; g_load_modules >/dev/null; g_read_state \"\$G_STATEFILE\" && echo RDOK" 2>/dev/null | grep -q RDOK; ok $? "fp_sanitize: na echte splash-boot state leesbaar (g_read_state rc0)"
   fp=$(runfp); case "$fp" in splash:1240681:317440) ok 0 "fp_sanitize: splash run-fp = '$fp' (geldig formaat, grootte-gebaseerd)" ;; *) ko "fp_sanitize: splash run-fp onverwacht: '$fp'" ;; esac
-  # watch zet fp in state — simuleer (g_state_set fp + g_write_state) en check leesbaarheid
+  # watch zet fp in state - simuleer (g_state_set fp + g_write_state) en check leesbaarheid
   $BB sh -c ". $G/guard-lib.sh; export $LIBENV; g_load_modules >/dev/null; g_read_state; g_state_set splash fp '$fp'; g_write_state" 2>/dev/null
-  $BB sh -c ". $G/guard-lib.sh; export $LIBENV; g_load_modules >/dev/null; g_read_state \"\$G_STATEFILE\" && echo RDOK" 2>/dev/null | grep -q RDOK; ok $? "fp_sanitize: state leesbaar ná fp in state"
+  $BB sh -c ". $G/guard-lib.sh; export $LIBENV; g_load_modules >/dev/null; g_read_state \"\$G_STATEFILE\" && echo RDOK" 2>/dev/null | grep -q RDOK; ok $? "fp_sanitize: state leesbaar na fp in state"
   fp2=$(grep '^mod.splash.fp=' $G/state/guard.state 2>/dev/null | cut -d= -f2-)
   [ "$fp2" = "$fp" ]; ok $? "fp_sanitize: splash fp in state = '$fp2' (g_read_state accepteert hem)"
   [ "$(modeget uib2)" = off ]; ok $? "fp_sanitize: uib2.mode=off (onbeschadigd) (nu: '$(modeget uib2)')"
@@ -1366,7 +1366,7 @@ gate_open)
 gate_closed)
   # mount_gate=intro: vlag AANWEZIG (intro gestart, live 26 s) -> NIET gemount,
   # GEEN fail++ (teller terug), boots.log 'gate', logregel mount_gate geweigerd.
-  # W1: vlag pas ZETTEN bij uptime 26 (> 15 s drempel) — bij t0 < 15 s zou de guard de
+  # W1: vlag pas ZETTEN bij uptime 26 (> 15 s drempel) - bij t0 < 15 s zou de guard de
   # vlag als stale (persistent /var/run) negeren.
   reset_env
   TM=splash; setmode trial
@@ -1412,7 +1412,7 @@ gate_stale)
   rm -f /run/tranlogoend.pid
   ;;
 gate_uib2)
-  # o@m W2: uib2 met gate — vlag afwezig -> /jci/gui WEL gemount; 2e boot vlag aanwezig -> geweigerd
+  # o@m W2: uib2 met gate - vlag afwezig -> /jci/gui WEL gemount; 2e boot vlag aanwezig -> geweigerd
   reset_env
   setkv uib2 mode trial
   $BB sh $G/guard-status.sh arm uib2 >/dev/null 2>&1
@@ -1430,15 +1430,15 @@ gate_uib2)
   [ ! -e /tmp/oemplus/guard/run/uib2 ]; ok $? "gate_uib2: geen run-marker uib2"
   grep -q "uib2=gate" $G/log/boots.log 2>/dev/null; ok $? "gate_uib2: boots.log uib2=gate"
   # GEEN fail++ door de gate: fail is na boot 2 (gate) weer terug op de boot-1-waarde 1
-  # (bump 1 -> 2 in .bak, gate zet terug naar 1 in hoofd) — niet 2 of hoger.
+  # (bump 1 -> 2 in .bak, gate zet terug naar 1 in hoofd) - niet 2 of hoger.
   f=$(grep "^mod.uib2.fail=" $G/state/guard.state 2>/dev/null | cut -d= -f2)
-  case "$f" in ''|1) ok 0 "gate_uib2: geen fail++ (fail terug naar boot-1 waarde, nu: '$f')" ;; *) ko "gate_uib2: fail=$f (moet 1/leeg zijn — geen fail++ door gate)" ;; esac
+  case "$f" in ''|1) ok 0 "gate_uib2: geen fail++ (fail terug naar boot-1 waarde, nu: '$f')" ;; *) ko "gate_uib2: fail=$f (moet 1/leeg zijn - geen fail++ door gate)" ;; esac
   lg "mount_gate=intro geweigerd"; ok $? "gate_uib2: weigering gelogd"
   lg "tranlogoend.pid"; ok $? "gate_uib2: signaal in logregel"
   rm -f /run/tranlogoend.pid
   ;;
 gate_uiterm)
-  # o@m W2/W5: uiterm met gate — vlag aanwezig (bij t0 26 s > 15 s, geen stale) -> systemApp.js
+  # o@m W2/W5: uiterm met gate - vlag aanwezig (bij t0 26 s > 15 s, geen stale) -> systemApp.js
   # NIET gemount, =gate, teller terug
   reset_env
   setkv uiterm mode trial
@@ -1453,7 +1453,7 @@ gate_uiterm)
   rm -f /run/tranlogoend.pid
   ;;
 gate_proven)
-  # o@m W5: proven-mode met gate — vlag aanwezig (t0 26 s > 15 s) -> niet gemount, SHORT terug
+  # o@m W5: proven-mode met gate - vlag aanwezig (t0 26 s > 15 s) -> niet gemount, SHORT terug
   reset_env
   TM=splash; setmode proven
   setkv splash short 1
@@ -1468,7 +1468,7 @@ gate_proven)
   rm -f /run/tranlogoend.pid
   ;;
 gate_between)
-  # o@m W5: vlag verschijnt TUSSEN twee modules — splashloop (order 3) mount WEL, de check
+  # o@m W5: vlag verschijnt TUSSEN twee modules - splashloop (order 3) mount WEL, de check
   # van splash (order 5, fake) zet de vlag -> splash geweigerd (=gate, teller terug)
   reset_env
   TM=splashloop; setmode trial
@@ -1478,10 +1478,10 @@ gate_between)
   sed -i 's|^check)|check)\n    touch /run/tranlogoend.pid 2>/dev/null   # FAKE gate_between: vlag verschijnt tijdens check van splash|' $G/modules/splash/mod.sh
   run_boot
   mk_mypid_fake
-  [ -e /tmp/oemplus/guard/run/splashloop ]; ok $? "gate_between: splashloop WEL gemount (vlag kwam ná zijn gate-toets)"
+  [ -e /tmp/oemplus/guard/run/splashloop ]; ok $? "gate_between: splashloop WEL gemount (vlag kwam na zijn gate-toets)"
   [ "$(sp_n)" = 1 ]; ok $? "gate_between: precies 1 splashplayer-start (nu: $(sp_n))"
   [ -e /run/tranlogoend.pid ]; ok $? "gate_between: vlag gezet tijdens check van splash"
-  res_mounted TranLogo.ivf && ko "gate_between: splash NIET gemount (vlag nu aanwezig)" || ok 0 "gate_between: splash geweigerd ná vlag"
+  res_mounted TranLogo.ivf && ko "gate_between: splash NIET gemount (vlag nu aanwezig)" || ok 0 "gate_between: splash geweigerd na vlag"
   [ ! -e /tmp/oemplus/guard/run/splash ]; ok $? "gate_between: geen run-marker splash"
   grep -q "splashloop=mount@" $G/log/boots.log 2>/dev/null; ok $? "gate_between: boots.log splashloop=mount@"
   grep -q "splash=gate" $G/log/boots.log 2>/dev/null; ok $? "gate_between: boots.log splash=gate"
@@ -1491,7 +1491,7 @@ gate_between)
   rm -f /run/tranlogoend.pid
   ;;
 gate_uib2_max30)
-  # o@m W4: uib2 mount_gate_max_s=30 — vlag afwezig maar uptime 35 > 30 -> geweigerd (=gate)
+  # o@m W4: uib2 mount_gate_max_s=30 - vlag afwezig maar uptime 35 > 30 -> geweigerd (=gate)
   reset_env
   setkv uib2 mode trial
   $BB sh $G/guard-status.sh arm uib2 >/dev/null 2>&1
@@ -1506,7 +1506,7 @@ gate_uib2_max30)
   rm -f /run/tranlogoend.pid
   ;;
 dmesg_late)
-  # 2026-12-04 (Fable §C-7): shim start op uptime > 15 s -> eenmalig dmesg bestand
+  # 2026-12-04 (Fable S.C-7): shim start op uptime > 15 s -> eenmalig dmesg bestand
   # (1 fork), max 3 (4e keer oudste weg); start <= 15 s -> geen bestand.
   # De shim leest /proc/uptime (hardcoded) en checkt md5 van guard.sh/guard-lib.sh
   # tegen GUARD.md5 (in het harnas fris gekopieerd -> klopt).
@@ -1568,7 +1568,7 @@ splashloop_start)
   case "$fp" in *[!a-z0-9._+:-]*) ko "splashloop_start: fp bevat verboden tekens: '$fp'" ;; *) ok 0 "splashloop_start: fp geldig state-formaat" ;; esac
   [ ${#fp} -le 64 ]; ok $? "splashloop_start: fp <= 64 tekens (nu: ${#fp})"
   uk=$($BB sh -c ". $G/guard-lib.sh; export $LIBENV; g_load_modules >/dev/null; g_module_field splashloop usbkey" 2>/dev/null)
-  [ "$uk" = LOOP ]; ok $? "splashloop_start: usbkey=LOOP geparsed (nu: '$uk') — stick LOOP-OFF/ON"
+  [ "$uk" = LOOP ]; ok $? "splashloop_start: usbkey=LOOP geparsed (nu: '$uk') - stick LOOP-OFF/ON"
   od=$($BB sh -c ". $G/guard-lib.sh; export $LIBENV; g_load_modules >/dev/null; g_module_field splashloop order" 2>/dev/null)
   [ "$od" = 3 ]; ok $? "splashloop_start: order=3 (< splash=5, zo vroeg mogelijk) (nu: '$od')"
   $BB sh -c ". $G/guard-lib.sh; export $LIBENV; g_load_modules >/dev/null; g_read_state \"\$G_STATEFILE\"" 2>/dev/null; ok $? "splashloop_start: state leesbaar na boot"
@@ -1728,7 +1728,7 @@ splashloop_crashloop)
   kill_fake 500
   ;;
 splashloop_order)
-  # volgorde: splashloop (order=3) mount VÓÓR splash (order=5) — regelnummers in guard.log
+  # volgorde: splashloop (order=3) mount VOOR splash (order=5) - regelnummers in guard.log
   reset_env
   setkv splashloop mode trial
   setkv splash mode trial
@@ -1739,7 +1739,7 @@ splashloop_order)
   ln_sp=$(grep -n 'splash] mount OK' $G/log/guard.log 2>/dev/null | head -1 | cut -d: -f1)
   case "$ln_sl" in ''|*[!0-9]*) ln_sl=999 ;; esac
   case "$ln_sp" in ''|*[!0-9]*) ln_sp=999 ;; esac
-  [ "$ln_sl" -lt "$ln_sp" ]; ok $? "splashloop_order: splashloop mount (regel $ln_sl) VÓÓR splash (regel $ln_sp)"
+  [ "$ln_sl" -lt "$ln_sp" ]; ok $? "splashloop_order: splashloop mount (regel $ln_sl) VOOR splash (regel $ln_sp)"
   sp_has "NEWLOOPLOGO_SURFACE"; ok $? "splashloop_order: speler gestart"
   res_mounted TranLogo.ivf; ok $? "splashloop_order: splash ivf gemount"
   lg "plan splashloop"; ok $? "splashloop_order: splashloop in plan gelogd"

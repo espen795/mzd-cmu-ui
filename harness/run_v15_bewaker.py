@@ -9,7 +9,7 @@ komen todat een niet-protected context actief is. Bewijs = event-volgorde uit ee
 inject-wrappers (zoals R-cmu's probe): registreer bij elke relevante hook-moment de body-klasse + een
 teller. Specifiek:
   - ctxt-pre (voor origineel _callHandleContext), ctxt-post (na origineel), inst (binnen instantiateTemplate,
-    VÓÓR het origineel), trans-pre (voor origineel _transitionChange), trans-end (na origineel).
+    VOOR het origineel), trans-pre (voor origineel _transitionChange), trans-end (na origineel).
   - Verwacht bij wissel ecoenergy/FuelConsumption -> backupparking/BackupCameraDisplay:
     ctxt-pre: klasse AAN (nog ecoenergy), ctxt-post: WEG (transPending blokkeert setSubClass),
     inst backupparking: WEG, trans-end backupparking: WEG, en DAARNA pas (bij terug naar fmradio) "aan".
@@ -138,11 +138,11 @@ def main():
     h.ev(RESTORE)
     st = h.ev("({app: framework.getCurrentApp(), ctxt: framework.getCurrCtxtId(), cls: document.body.classList.contains('OemplusB2')})")
     p.screenshot(path=os.path.join(SHOTS, "v15-bewaker-camera.png"))
-    # event-volgorde-eis: binnen de WISSEL naar backupparking — de wissel begint bij de ctxt-pre met
-    # BackupCameraDisplay ná de eerste 'weg'. De trans-end/trans-pre met de OUDE context (ecoenergy) die
-    # ná ctxt-post-cls=false vallen, zijn het afronden van de OUDE transitie (nog binnen dezelfde wissel)
-    # en horen NIET bij de flap: de v1.3-flap was een event met cls=true ná de eerste weg TUSSEN de
-    # protected events. We nemen daarom wissel = events ná de eerste 'weg' (ctxt-post cls=false) tot
+    # event-volgorde-eis: binnen de WISSEL naar backupparking - de wissel begint bij de ctxt-pre met
+    # BackupCameraDisplay na de eerste 'weg'. De trans-end/trans-pre met de OUDE context (ecoenergy) die
+    # na ctxt-post-cls=false vallen, zijn het afronden van de OUDE transitie (nog binnen dezelfde wissel)
+    # en horen NIET bij de flap: de v1.3-flap was een event met cls=true na de eerste weg TUSSEN de
+    # protected events. We nemen daarom wissel = events na de eerste 'weg' (ctxt-post cls=false) tot
     # en met trans-end BackupCameraDisplay, MAAR filteren trans-end/trans-pre met de OUDE app eruit
     # (die horen bij het afronden van de vorige transitie, niet bij de protected-constructie).
     weg_idx = None
@@ -192,7 +192,7 @@ def main():
     # ---- punt 2b mutatie A: alleen de transition-wrapper vervangen door prototype -> camera moet WEG zijn ----
     goto(h, p, "ecoenergy", "FuelConsumption", 2400)
     h.ev("""(function(){ var fw = framework;
-        // bewaar de inject-wrapper, zet het PROTOTYPE terug (simuleert: transition-bewaker отсутствует)
+        // bewaar de inject-wrapper, zet het PROTOTYPE terug (simuleert: transition-bewaker ???????????)
         window.__mutA = fw._transitionChange;
         fw._transitionChange = Object.getPrototypeOf(fw)._transitionChange || fw._transitionChange;
         return typeof fw._transitionChange; })()""")

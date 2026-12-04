@@ -584,7 +584,7 @@ def main():
     ap.add_argument("--preview", action="store_true", help="ook MP4 + GIF maken")
     ap.add_argument("--gif-fps", type=int, default=15)
     ap.add_argument("--gif-width", type=int, default=480)
-    ap.add_argument("--still", type=float, default=None, help="alleen 1 frame op t=… s naar /tmp")
+    ap.add_argument("--still", type=float, default=None, help="alleen 1 frame op t=... s naar /tmp")
     ap.add_argument("--svg", action="store_true", help="exporteer bron-SVG's van beide logo's")
     a = ap.parse_args()
 

@@ -1,7 +1,7 @@
 #!/bin/sh
-# guard-lib.sh — gedeelde functies van modulaire boot-guard v2 (CMU v74, busybox 1.19 ash).
+# guard-lib.sh - gedeelde functies van modulaire boot-guard v2 (CMU v74, busybox 1.19 ash).
 # Ronde 1 (owner decision 2026-12-02, Fable stap 1): KERN vereenvoudigd en versneld:
-#   - module.conf wordt ÉÉN keer per boot geparsed (g_load_modules -> MP_* vars),
+#   - module.conf wordt EEN keer per boot geparsed (g_load_modules -> MP_* vars),
 #     g_module_field/g_mod_dir lezen uit die cache (geen 66 processen per veld meer)
 #   - g_log zonder subprocessen (printf builtin, uptime direct uit /proc/uptime)
 #   - modulenamen met '-' werken in de state (interne var-naam gesanitised)
@@ -62,11 +62,11 @@ g_files_equal() {
 }
 # g_run_timed <secs> <cmd...>: draait cmd met een tijdslimiet.
 #  - timeout applet aanwezig: busybox 1.19 syntax `timeout -t <secs> cmd`.
-#  - anders fallback: ( exec "$@" ) & + watchdog-subshell kill -9 — het KINDproces zelf
+#  - anders fallback: ( exec "$@" ) & + watchdog-subshell kill -9 - het KINDproces zelf
 #    wordt gedood (Fable top-5 #4: `( exec "$@" )` zodat kill het echte proces raakt).
 #  Retourneert rc van cmd; bij timeout 124 (busybox) of 137 (fallback kill -9).
 #  Test-hook: G_NO_TIMEOUT=1 forceert de fallback.
-# RONDE 2b: G_HAS_TIMEOUT cache — de applet-probe (g_has_applet timeout = type + busybox
+# RONDE 2b: G_HAS_TIMEOUT cache - de applet-probe (g_has_applet timeout = type + busybox
 # --list|awk = 2-3 forks) + `timeout -t 1 true` (1 fork) kostte per run_mod 3-4 forks.
 # Eenmalig per proces cachen (de applet-set wijzigt niet tijdens een boot).
 g_run_timed() {
@@ -93,7 +93,7 @@ g_run_timed() {
 }
 # g_start_bg <cmd...>: start cmd losgekoppeld (setsid als applet er is, anders plain &).
 # g_start_bg_nice: zelfde, maar laag geprioriteerd (watch-fase; de boot-fase draait NIET geniced,
-# want onder `nice 19` werd de guard tijdens de drukke boot uitgehongerd — uitrol 03-12).
+# want onder `nice 19` werd de guard tijdens de drukke boot uitgehongerd - uitrol 03-12).
 g_start_bg_nice() {
     if type nice >/dev/null 2>&1 && nice -n 19 true 2>/dev/null; then g_start_bg nice -n 19 "$@"; else g_start_bg "$@"; fi
 }
@@ -106,13 +106,13 @@ g_start_bg() {
 }
 
 # --- hulpfuncties (alleen ash-builtins; 0 externe processen) ------------------------------
-# RONDE 2 (fork-reductie): g_upd/g_upd_cs zetten GLOBALS G_UP/G_UPCS — aanroepen in $( )
+# RONDE 2 (fork-reductie): g_upd/g_upd_cs zetten GLOBALS G_UP/G_UPCS - aanroepen in $( )
 # kostte 1 fork per call. Echo-varianten blijven voor compat (tests).
-g_upd() {       # zet G_UP (seconden, geheel) — 0 forks
+g_upd() {       # zet G_UP (seconden, geheel) - 0 forks
     read -r u _ < "$G_PROC/uptime" 2>/dev/null || { G_UP=0; return 1; }
     G_UP=${u%%.*}
 }
-g_upd_cs() {    # zet G_UPCS (hundredsten, string) — 0 forks
+g_upd_cs() {    # zet G_UPCS (hundredsten, string) - 0 forks
     read -r u _ < "$G_PROC/uptime" 2>/dev/null || { G_UPCS=0; return 1; }
     u=${u:-0.00}
     case "$u" in *.*) i=${u#*.}; f=${u%%.*} ;; *) f=$u; i=00 ;; esac
@@ -125,8 +125,8 @@ g_isnum() { case "$1" in ''|*[!0-9]*) return 1 ;; esac; return 0; }
 g_nz_g() { v=$1; while :; do case "$v" in 0?*) v=${v#0} ;; *) break ;; esac; done; G_NZ=$v; }
 # RONDE 2: g_md5_g zet G_MD5 via read uit redirect-bestand (1 fork md5sum; was pipe md5sum|cut = 2).
 # RONDE 2b: het tmp-bestand wordt NIET meer per call gewist (rm = 1 fork; tmpfs is per boot
-# gewist) — zelfde $$ binnen één proces, dus geen vervuiling.
-# RONDE 2b (vervolg): nog goedkoper — busybox md5sum kan naar stdout; in ash 1.19 is
+# gewist) - zelfde $$ binnen een proces, dus geen vervuiling.
+# RONDE 2b (vervolg): nog goedkoper - busybox md5sum kan naar stdout; in ash 1.19 is
 # `md5sum "$1" | read ...` 2 forks, maar `read` uit een redirect van een bestand is 1 fork.
 # Blijft 1 fork (md5sum), dat is de ondergrens zonder een md5-applet in de shell zelf.
 g_md5_g() { md5sum "$1" > "$G_TMP/.md5.$$" 2>/dev/null; read -r G_MD5 _ < "$G_TMP/.md5.$$" 2>/dev/null; }
@@ -140,7 +140,7 @@ g_san_naam() { case "$1" in *-*) printf '%s' "${1//-/_}" ;; *) printf '%s' "$1" 
 g_san_g() { case "$1" in *-*) G_SAN=${1//-/_} ;; *) G_SAN=$1 ;; esac; }  # bb1.19: ${x//} op lege x = SEGV
 # g_split_claims <claims> -> G_CLAIMS (spatie-gescheiden); veilig voor lege invoer (bb1.19 SEGV)
 g_split_claims() { case "$1" in *,*) G_CLAIMS=${1//,/ } ;; *) G_CLAIMS=$1 ;; esac; }
-# g_log <bericht...> — leesbaar log, GEEN subprocessen (printf builtin; uptime inline).
+# g_log <bericht...> - leesbaar log, GEEN subprocessen (printf builtin; uptime inline).
 g_log() {
     read -r u _ < "$G_PROC/uptime" 2>/dev/null
     case "$u" in *.*) f=${u%%.*}; i=${u#*.} ;; *) f=${u:-0}; i=00 ;; esac
@@ -150,7 +150,7 @@ g_log() {
 g_log_raw() { printf '%s\n' "$*" >> "$G_LOG" 2>/dev/null; }
 # RONDE 2b: logrotatie zonder wc/tail forks. Houdt G_LOG_N (aantal regels) in memory bij;
 # alleen als die > limiet: tail+mv (1x per boot maximaal, acceptabel). De eerste call na een
-# boot berekent N via wc (1 fork, één keer).
+# boot berekent N via wc (1 fork, een keer).
 g_rotate_log() {
     [ -f "$G_LOG" ] || return 0
     case "${G_LOG_N:-}" in ''|*[!0-9]*) n=$(wc -l < "$G_LOG" 2>/dev/null); g_isnum "$n" || n=0; G_LOG_N=$n ;; *) G_LOG_N=${G_LOG_N:-0} ;; esac
@@ -192,13 +192,13 @@ g_load_conf() {
     return 0
 }
 
-# --- state: één bestand, strikt geparsed, atomair geschreven --------------------------------
+# --- state: een bestand, strikt geparsed, atomair geschreven --------------------------------
 # Formaat: regels "mod.<naam>.<sleutel>=<waarde>", plus "seq=<n>" en laatste regel "end=<aantal>".
 # Namen [a-z0-9-] (dus 'ui-b2' mag), sleutels [a-z0-9_], waarden [a-z0-9._+:-]. Max 4 kB.
 # In-memory: ST_mod_<san(naam)>_<sleutel> (san: '-' -> '_'), plus ST_seq en ST_EXTRA
 # (regels van onbekende modules, worden 1:1 behouden bij herschrijven).
 G_STATE_KEYS="mode fail short healthy soak_s count_n why fp late"
-# RONDE 2: 0 forks — char-loop i.p.v. printf|tr|cut (3 forks per aanroep).
+# RONDE 2: 0 forks - char-loop i.p.v. printf|tr|cut (3 forks per aanroep).
 
 # RONDE 2b: g_state_getg zet SG (global, 0 forks); g_state_get = echo-wrapper (compat/tests).
 g_state_getg() { g_san_g "$1"; eval "SG=\"\${ST_mod_${G_SAN}_$2:-}\""; }
@@ -222,14 +222,14 @@ g_sanitize_waarde_g() {
     SV=${_so:0:64}
 }
 g_sanitize_waarde() { g_sanitize_waarde_g "$1"; printf '%s' "$SV"; }
-# 2026-12-04 (state-verlies, 32-state-verlies.txt): defense in depth — elke waarde via
+# 2026-12-04 (state-verlies, 32-state-verlies.txt): defense in depth - elke waarde via
 # g_state_set gaat door g_sanitize_waarde_g, zodat een module NOOIT een ongeldige state
-# kan schrijven (hoofdletters/';' in fp maakten hoofd én .bak onleesbaar). 0 forks extra.
-# 2026-12-04 (state-verlies, 32-state-verlies.txt): defense in depth — elke waarde via
+# kan schrijven (hoofdletters/';' in fp maakten hoofd en .bak onleesbaar). 0 forks extra.
+# 2026-12-04 (state-verlies, 32-state-verlies.txt): defense in depth - elke waarde via
 # g_state_set gaat door g_sanitize_waarde_g, zodat een module NOOIT een ongeldige state
-# kan schrijven (hoofdletters/';' in fp maakten hoofd én .bak onleesbaar). 0 forks extra.
+# kan schrijven (hoofdletters/';' in fp maakten hoofd en .bak onleesbaar). 0 forks extra.
 # LET OP: waarden langer dan 64 tekens worden afgekapt (bestaande fp-formaten van
-# uitest/aatest zijn 72 tekens en worden door de test-scenario's zo verwacht — de fp-
+# uitest/aatest zijn 72 tekens en worden door de test-scenario's zo verwacht - de fp-
 # vergelijking in de watch vergelijkt run-fp met state-fp, beide via g_state_set, dus
 # afgekapt == afgekapt en de vergelijking blijft kloppen).
 g_state_set() { g_san_g "$1"; g_sanitize_waarde_g "$3"; eval "ST_mod_${G_SAN}_$2=\"\$SV\""; }
@@ -294,10 +294,10 @@ g_read_state_any() {  # hoofd bestand, anders .bak (rc 2 = uit .bak)
     return 1
 }
 # g_commit_state <tmp-bestand>: atomisch en fail-safe (review B4):
-#  1. tmp parsen (geldig?) — anders NIETS schrijven, rc 1;
+#  1. tmp parsen (geldig?) - anders NIETS schrijven, rc 1;
 #  2. oude geldige hoofdversie -> .bak (tmp+mv);
 #  3. tmp -> hoofd (cp+mv), sync;
-#  4. hoofd teruglezen en byte-vergelijken met tmp — mismatch = rc 1.
+#  4. hoofd teruglezen en byte-vergelijken met tmp - mismatch = rc 1.
 # RONDE 2b fork-reductie: de md5-vergelijking (2 forks) vervalt. In plaats daarvan vergelijkt
 # g_write_state de zojuist geschreven state met de IN-MEMORY ST_* set: g_build_state genereerde
 # het bestand uit diezelfde vars, dus eenBestand dat er na de mv anders uitziet dan verwacht
@@ -310,9 +310,9 @@ g_commit_state() {
     [ -f "$G_STATEFILE" ] && {
         cp "$G_STATEFILE" "$G_STATEBAK.tmp" 2>/dev/null && mv "$G_STATEBAK.tmp" "$G_STATEBAK" 2>/dev/null
     }
-    # Uitrol 03-12: GEEN globale `sync` meer — die spoelde tijdens de boot alle vuile pagina's van
+    # Uitrol 03-12: GEEN globale `sync` meer - die spoelde tijdens de boot alle vuile pagina's van
     # kit en Opera naar flash (7,3 s gemeten in de auto). Nu alleen dit bestand + de map: fsync op
-    # het tmp-bestand vóór de mv (inhoud durable), mv (atomair), fsync op de map (naam durable).
+    # het tmp-bestand voor de mv (inhoud durable), mv (atomair), fsync op de map (naam durable).
     # Geen fsync-applet: terugval op sync (oud gedrag).
     { cp "$src" "$G_STATEFILE.tmp" && g_fsync "$G_STATEFILE.tmp" && mv "$G_STATEFILE.tmp" "$G_STATEFILE" && g_fsync "$G_STATE"; } 2>/dev/null || return 1
     return 0
@@ -350,7 +350,7 @@ g_fsync() {
     sync 2>/dev/null
 }
 # g_mod_names: alle module-namen (uit MODS als geladen, anders scan van $G_MODDIR)
-# RONDE 2: zet MODNAMES (spatie-gescheiden) als global — aanroepen in $( ) kostte forks.
+# RONDE 2: zet MODNAMES (spatie-gescheiden) als global - aanroepen in $( ) kostte forks.
 g_mod_names() {
     MODNAMES=
     for d in "$G_MODDIR"/*/; do
@@ -380,7 +380,7 @@ g_known_mod() {  # rc 0 als $1 een module-naam is (leest NIET stdin)
 }
 # g_build_state <uitvoerbestand>: uit ST_* vars + seq++ + end=
 # LET OP: interne vars MOETEN _b*-prefix hebben: POSIX sh kent geen local scope, en callers
-# (guard.sh fase1-loop) gebruiken zelf `m`/`n` — een `for m in ...` hier clobberde de loopvar.
+# (guard.sh fase1-loop) gebruiken zelf `m`/`n` - een `for m in ...` hier clobberde de loopvar.
 g_build_state() {
     _bout=$1
     _bseq=${ST_seq:-0}; g_isnum "$_bseq" || _bseq=0; _bseq=$((_bseq + 1))
@@ -406,7 +406,7 @@ g_build_state() {
 }
 # write_state: build + commit + herladen. rc 0 = ok (durable + teruggelezen).
 # RONDE 2b: de herlaad (g_read_state) is de validatie: als het bestand na de mv ongeldig is
-# (corrupt), faalt g_read_state -> rc 1. De ST_* vars in memory blijven in dat geval ong трit.
+# (corrupt), faalt g_read_state -> rc 1. De ST_* vars in memory blijven in dat geval ong ??it.
 g_write_state() {
     tmp=$G_STATE/guard.state.w
     g_build_state "$tmp" || return 1
@@ -415,17 +415,17 @@ g_write_state() {
     return 0
 }
 
-# --- modules: ÉÉN keer parsen per run (cache in MP_* vars; g_module_field leest de cache) --
-# 2026-12-04 (Fable §B3, mount_gate=intro): NIEUWE sleutel mount_gate + mount_gate_max_s.
-# mount_gate=intro: mounten mag zolang de intro (tranlogo) nog NIET gestart is —
+# --- modules: EEN keer parsen per run (cache in MP_* vars; g_module_field leest de cache) --
+# 2026-12-04 (Fable S.B3, mount_gate=intro): NIEUWE sleutel mount_gate + mount_gate_max_s.
+# mount_gate=intro: mounten mag zolang de intro (tranlogo) nog NIET gestart is -
 # signaal = /var/run/tranlogoend.pid (0 forks, [ -e ]). Live the live p0 measurement
-# §C1: tranlogoend.pid mtime 00:00:26 = uptime 26 s (klok start op boot op 00:00),
+# S.C1: tranlogoend.pid mtime 00:00:26 = uptime 26 s (klok start op boot op 00:00),
 # geschreven bij de start van de TranLogoEnd-speler ~1,5 s na de tranlogo-start
 # 25,289 s (the live logo timing); tranlogo_ready_flag komt NIET voor in de ls -le
-# /var/run listing. Vangnet: mount_gate_max_s (absoluut, standaard 45) — te laat =
+# /var/run listing. Vangnet: mount_gate_max_s (absoluut, standaard 45) - te laat =
 # niet mounten, GEEN fail++ (zoals bij de oude deadline).
 # Zonder mount_gate: oud mount_deadline_s-gedrag (achterwaarts compatibel).
-# 2026-12-04 (module splashloop, Fable R1): NIEUWE sleutels loop_* — alles instelbaar in
+# 2026-12-04 (module splashloop, Fable R1): NIEUWE sleutels loop_* - alles instelbaar in
 # module.conf (speler, args, pid-bestanden, vangnet-tijden). Waarden mogen spaties/slashes
 # bevatten (loop_args), de char-loop hieronder staat die tekens al toe.
 G_MODULE_KEYS="name usbkey order claims maxfail proven_n proven_soak_s maxshort health_at check_budget_ms mount_budget_ms mount_deadline_s mount_gate mount_gate_max_s loop_player loop_args loop_pidfile loop_stop_pidfile loop_max_s loop_wait_s loop_start_max_s loop_taskset"
@@ -440,7 +440,7 @@ g_parse_module_conf() {
         case "$k" in ''|*[!a-z_]*) return 1 ;; esac
         case " $G_MODULE_KEYS " in *" $k "*) ;; *) return 1 ;; esac
         # toegestane tekens in waarden: letters, cijfers, . _ / + , : - en spatie
-        # RONDE 2: 0 forks — char-loop i.p.v. printf|tr|tr (3 forks per regel)
+        # RONDE 2: 0 forks - char-loop i.p.v. printf|tr|tr (3 forks per regel)
         _vb=$v
         while [ -n "$_vb" ]; do
             _c=${_vb:0:1}
@@ -461,10 +461,10 @@ g_parse_module_conf() {
         [ -z "$vv" ] && continue
         g_isnum "$vv" || return 1
     done
-    # mount_gate: alleen 'intro' (of leeg) toegestaan — strikte whitelist, geen externe input
+    # mount_gate: alleen 'intro' (of leeg) toegestaan - strikte whitelist, geen externe input
     case "${MPC_mount_gate:-}" in ''|intro) ;; *) return 1 ;; esac
-    # sla op onder de gesanitiseerde NAAM. busybox 1.19 ash: GEEN geneste $( ) in één
-    # eval — daarom eerst in lokale vars, dan per veld een eigen eval.
+    # sla op onder de gesanitiseerde NAAM. busybox 1.19 ash: GEEN geneste $( ) in een
+    # eval - daarom eerst in lokale vars, dan per veld een eigen eval.
     g_san_g "$MPC_name"; _san=$G_SAN
     _d=$d
     for k in $G_MODULE_KEYS; do
@@ -474,7 +474,7 @@ g_parse_module_conf() {
     eval "MP_${_san}_dir=\"\$_d\""
     return 0
 }
-# g_load_modules: parse ALLE modules één keer; zet MODS="naam:dir naam:dir ..." (gesorteerd
+# g_load_modules: parse ALLE modules een keer; zet MODS="naam:dir naam:dir ..." (gesorteerd
 # op order) en de MP_* cache vars. Echo't MODS.
 g_load_modules() {
     MODS=
@@ -527,7 +527,7 @@ EOF
     done
     printf '%s\n' "$MODS"
 }
-# g_module_field <naam> <veld> — uit de MP_* cache (0 externe processen)
+# g_module_field <naam> <veld> - uit de MP_* cache (0 externe processen)
 g_module_field() {
     g_san_g "$1"; _san=$G_SAN
     eval "printf '%s\\n' \"\${MP_${_san}_$2:-}\""
@@ -549,24 +549,24 @@ g_check_manifest() {
     ( cd "$d" && md5sum -c MANIFEST.md5 >/dev/null 2>&1 )
 }
 
-# --- RONDE 2c: tree-modules (payload/overlay, bv. uib2) — volledige gui-kopie op /data_persist --
+# --- RONDE 2c: tree-modules (payload/overlay, bv. uib2) - volledige gui-kopie op /data_persist --
 # BLOCKER uib2-payload gefixt (besluit 2026-12-03): de module-payload in de repo is ALLEEN de
-# overlay. De VOLLEDIGE boom ($moddir/gui, ~39 MB) wordt OP DE CMU opgebouwd — ALLEEN bij
+# overlay. De VOLLEDIGE boom ($moddir/gui, ~39 MB) wordt OP DE CMU opgebouwd - ALLEEN bij
 # guard-install.sh / `guard-status.sh arm` (NOOIT tijdens boot):
 #   g_build_uib2_tree: cp -a $G_JCI/gui -> $d/gui (kopie_vers.sh), overlay erover (cp -a ovl/.),
 #                      dan g_gui_tree_ok (kopie == stock + overlay, md5 per bestand) en pas
 #                      dan MANIFEST-GUI.md5 van de hele boom schrijven.
 #   gui-early kan systemApp.js bind-gemount hebben: dan bevat de cp -a kopie de gepatchte
-#   a9cdde3e — dat is GEWENST (de overlay levert systemApp.js zelf als a9cd).
+#   a9cdde3e - dat is GEWENST (de overlay levert systemApp.js zelf als a9cd).
 # g_gui_tree_ok <moddir>: rc 0 = $moddir/gui == $G_JCI/gui + overlay (OVERLAY-MD5.txt).
 #Vergelijking per bestand md5, in beide richtingen (zoals kopie_gelijk.sh 'overlay').
-# Alleen bij install/arm — kost ~1 min op de CMU (2x find+md5sum over de boom).
+# Alleen bij install/arm - kost ~1 min op de CMU (2x find+md5sum over de boom).
 g_gui_tree_ok() {
     d=$1; src=$G_JCI/gui; gui=$d/gui; ovl=$d/payload/overlay/OVERLAY-MD5.txt
     [ -d "$src" ] && [ -d "$gui" ] && [ -f "$ovl" ] || return 1
     T=$G_TMP/gt.$$
     rm -rf "$T" 2>/dev/null; mkdir -p "$T" 2>/dev/null || return 1
-    # RONDE 2c fix: md5sum naar stdout (pipe) — busybox 1.19 md5sum appendt NIET aan een
+    # RONDE 2c fix: md5sum naar stdout (pipe) - busybox 1.19 md5sum appendt NIET aan een
     # bestaand bestand met redirect (>> nodig); met > werd het bestand leeg/trunc en matchte
     # de awk niets (alle overlay-paden "weken af").
     ( cd "$src" && find . -type f -exec md5sum {} \; ) 2>/dev/null > "$T/a"
@@ -576,7 +576,7 @@ g_gui_tree_ok() {
         while ((getline l < fo) > 0) { if (length(l) >= 35) ov["./" substr(l,35)] = substr(l,1,32) }
         close(fo)
         # overlay-metabestanden (OVERLAY-MD5.txt/ORIGINAL-MD5.txt/SHA256SUMS) landen in de
-        # boom root via cp -a overlay/. — toegestaan, horen bij de overlay.
+        # boom root via cp -a overlay/. - toegestaan, horen bij de overlay.
         meta["./OVERLAY-MD5.txt"]=1; meta["./ORIGINAL-MD5.txt"]=1; meta["./SHA256SUMS"]=1
         while ((getline l < fa) > 0) { if (length(l) < 35) continue; p = substr(l,35); m = substr(l,1,32); if (p in ov) continue; a[p] = m }
         close(fa)
@@ -593,10 +593,10 @@ g_gui_tree_ok() {
     return $rc
 }
 # g_df_free_kb <pad>: vrije ruimte in kB op de schijf van <pad> (0 bij fout).
-# busybox 1.19 df: "df -k <pad>" -> regel 2 eindigt op de kB-kolom vóór de mountpoint.
+# busybox 1.19 df: "df -k <pad>" -> regel 2 eindigt op de kB-kolom voor de mountpoint.
 g_df_free_kb() {
     # kolom 4 ("Available") van de laatste regel; lange devicenamen breken de regel in busybox
-    # df, dus tel van achteren: Available = 3e veld vanaf het eind (… Avail Use% Mountpoint).
+    # df, dus tel van achteren: Available = 3e veld vanaf het eind (... Avail Use% Mountpoint).
     G_DFFREE=0
     if [ -n "${G_HARNESS:-}" ] && [ -n "${G_TEST_DF_KB:-}" ]; then G_DFFREE=$G_TEST_DF_KB; return 0; fi
     _dfout=$(df -k "$1" 2>/dev/null | tail -n 1)
@@ -605,7 +605,7 @@ g_df_free_kb() {
     while [ $# -gt 3 ]; do shift; done
     case "$1" in ''|*[!0-9]*) G_DFFREE=0 ;; *) G_DFFREE=$1 ;; esac
 }
-# g_tree_size_kb <dir>: grootte van de boom in kB (du -sk; 1 fork — alleen bij build/install).
+# g_tree_size_kb <dir>: grootte van de boom in kB (du -sk; 1 fork - alleen bij build/install).
 g_tree_size_kb() {
     _ts=$(du -sk "$1" 2>/dev/null | cut -f1)
     case "$_ts" in ''|*[!0-9]*) G_TREEKB=0 ;; *) G_TREEKB=$_ts ;; esac
@@ -615,20 +615,20 @@ g_tree_size_kb() {
 # dan g_gui_tree_ok op gui.new, dan atomair wisselen:
 #   mv gui gui.old; mv gui.new gui; mv MANIFEST-GUI.md5.new MANIFEST-GUI.md5; rm -rf gui.old
 # De oude boom gaat pas WEG NADAT de nieuwe geverifieerd is. Bij stroomuitval halverwege
-# blijft óf de oude gui óf gui.new staan — nooit een halve gui als 'gui'.
-# df-precheck: ≥ 2× boomgrootte + 50 MB vrij op $G_DATA (data_persist), anders weigeren
+# blijft of de oude gui of gui.new staan - nooit een halve gui als 'gui'.
+# df-precheck: >= 2x boomgrootte + 50 MB vrij op $G_DATA (data_persist), anders weigeren
 # (een volle schijf mag de AA-kit zijn state niet blokkeren).
 # Precheck (kopie_vers.sh): $G_JCI/gui NIET gemount, overlay aanwezig. Faalt -> niets weg.
 g_build_uib2_tree() {
     d=$1; src=$G_JCI/gui; ovl=$d/payload/overlay
     [ -d "$src" ] || { echo "stock $src ontbreekt"; return 1; }
     [ -d "$ovl" ] || { echo "overlay $ovl ontbreekt"; return 1; }
-    mount_bezet "$src" && { echo "$src is gemount — unmount eerst"; return 1; }
-    # M3: df-precheck (≥ 2× boom + 50 MB vrij)
+    mount_bezet "$src" && { echo "$src is gemount - unmount eerst"; return 1; }
+    # M3: df-precheck (>= 2x boom + 50 MB vrij)
     g_tree_size_kb "$src"; need=$(( G_TREEKB * 2 + 51200 ))
     g_df_free_kb "$d"
     if [ "$G_DFFREE" -lt "$need" ]; then
-        echo "FOUT: te weinig vrij op $d: ${G_DFFREE} kB < ${need} kB (2× boom + 50 MB) — build geweigerd (M3)"
+        echo "FOUT: te weinig vrij op $d: ${G_DFFREE} kB < ${need} kB (2x boom + 50 MB) - build geweigerd (M3)"
         return 1
     fi
     new=$d/gui.new
@@ -636,10 +636,10 @@ g_build_uib2_tree() {
     cp -a "$src" "$new" 2>/dev/null || { echo "FOUT: cp -a $src $new"; rm -rf "$new"; return 1; }
     cp -a "$ovl/." "$new/" 2>/dev/null || { echo "FOUT: overlay over kopie"; rm -rf "$new"; return 1; }
     sync 2>/dev/null
-    # verify op de NIEUWE boom (g_gui_tree_ok_new — vergelijkt expliciet $new, geen wissel nodig)
+    # verify op de NIEUWE boom (g_gui_tree_ok_new - vergelijkt expliciet $new, geen wissel nodig)
     if ! g_gui_tree_ok_new "$d" "$new"; then echo "FOUT: kopie niet gelijk aan $src + overlay"; rm -rf "$new"; return 1; fi
     ( cd "$new" && find . -type f -exec md5sum {} \; ) > "$d/MANIFEST-GUI.md5.new" 2>/dev/null || { echo "FOUT: MANIFEST-GUI.md5.new"; rm -rf "$new"; return 1; }
-    # .complete als LAATSTE bestand — check eist dit; pas dan is de boom "paraats"
+    # .complete als LAATSTE bestand - check eist dit; pas dan is de boom "paraats"
     echo "ok $(g_up_cs 2>/dev/null || echo 0)" > "$new/.complete" 2>/dev/null || { rm -rf "$new" "$d/MANIFEST-GUI.md5.new"; return 1; }
     sync 2>/dev/null
     # atomair wisselen: oude pas weg na succes
@@ -652,7 +652,7 @@ g_build_uib2_tree() {
     return 0
 }
 # g_gui_tree_ok_new <moddir> <gui-dir>: zelfde als g_gui_tree_ok maar op een expliciete boom
-# (gebruikt tijdens de build, vóór de wissel).
+# (gebruikt tijdens de build, voor de wissel).
 g_gui_tree_ok_new() {
     d=$1; gui=$2; src=$G_JCI/gui; ovl=$d/payload/overlay/OVERLAY-MD5.txt
     [ -d "$src" ] && [ -d "$gui" ] && [ -f "$ovl" ] || return 1
@@ -680,7 +680,7 @@ g_gui_tree_ok_new() {
     return $rc
 }
 # g_check_uib2_tree <moddir>: rc 0 = boom paraat voor mount (map + index.html + overlay-bewijs
-# + MANIFEST-GUI.md5 klopt + .complete aanwezig — RONDE 2 fix M3: .complete wordt als
+# + MANIFEST-GUI.md5 klopt + .complete aanwezig - RONDE 2 fix M3: .complete wordt als
 # LAATSTE bestand geschreven tijdens de atomische build, dus een halve boom telt niet als paraat).
 g_check_uib2_tree() {
     d=$1; gui=$d/gui
@@ -704,7 +704,7 @@ g_mark_run() { mkdir -p "$G_RUN_DIR" 2>/dev/null; g_sanitize_waarde_g "${2:-}"; 
 g_unmark_run() { rm -f "$G_RUN_DIR/$1" 2>/dev/null; }
 g_is_run() { [ -e "$G_RUN_DIR/$1" ]; }
 g_run_fp() { read -r _rf _ < "$G_RUN_DIR/$1" 2>/dev/null && printf '%s\n' "$_rf"; }
-# RONDE 2b: mount_bezet <claim> — 0 forks (was grep -q " $c " = 1 fork per claim).
+# RONDE 2b: mount_bezet <claim> - 0 forks (was grep -q " $c " = 1 fork per claim).
 # rc 0 = claim staat al als mountpoint in $G_MOUNTS.
 mount_bezet() {
     _c=$1
@@ -713,20 +713,20 @@ mount_bezet() {
     done < "$G_MOUNTS" 2>/dev/null
     return 1
 }
-# RONDE 2b: mount_in_proc <pad> — 0 forks; rc 0 als pad in /proc/mounts staat (boot-punt d).
+# RONDE 2b: mount_in_proc <pad> - 0 forks; rc 0 als pad in /proc/mounts staat (boot-punt d).
 mount_in_proc() { mount_bezet "$1"; }
 
-# --- mount_gate=intro (2026-12-04, Fable §B3; o@m W1/W2 fixronde) ------------------------------
+# --- mount_gate=intro (2026-12-04, Fable S.B3; o@m W1/W2 fixronde) ------------------------------
 # g_mount_gate <mod>: rc 0 = mounten TOEGESTAAN, rc 1 = geweigerd (te laat).
 #  - mount_gate afwezig -> oud gedrag: uptime <= mount_deadline_s (delegate naar de caller,
 #    hier rc 0; de caller checkt dan mount_deadline_s zoals voorheen).
-#  - mount_gate=intro: 0 forks — [ -e "$G_RUN/tranlogoend.pid" ] = intro gestart (live:
-#    the live p0 measurement §C1 mtime 00:00:26 = uptime 26 s, bij de start van de TranLogoEnd-speler
+#  - mount_gate=intro: 0 forks - [ -e "$G_RUN/tranlogoend.pid" ] = intro gestart (live:
+#    the live p0 measurement S.C1 mtime 00:00:26 = uptime 26 s, bij de start van de TranLogoEnd-speler
 #    ~1,5 s na tranlogo-start 25,289 s). Bestaat de vlag NIET en uptime <= mount_gate_max_s
 #    (vangnet, standaard 45) -> OK. Vlag WEL aanwezig OF uptime > max -> geweigerd (die rit
 #    fabrieks-UI).
-#  - o@m W1 (2026-12-04): als de vlag ER AL STAAT bij guard-start (t0) én t0 < 15 s, kan dat
-#    alleen als /var/run persistent is (bij een verse boot is de vlag onmogelijk — de
+#  - o@m W1 (2026-12-04): als de vlag ER AL STAAT bij guard-start (t0) en t0 < 15 s, kan dat
+#    alleen als /var/run persistent is (bij een verse boot is de vlag onmogelijk - de
 #    TranLogoEnd-speler start pas rond 26 s). guard.sh zet dan G_GATE_STALE=1 (eenmalig bij
 #    start, met logregel "vlag al aanwezig bij start (persistent /var/run?)") en de vlag
 #    wordt deze boot genegeerd (fall back op mount_gate_max_s), anders zou elke boot gate
@@ -752,7 +752,7 @@ g_mount_gate() {
     return 0
 }
 
-# --- firmware sentinel (§7): usb_drivers.sh met hook + sm.conf v74 ----------------------------
+# --- firmware sentinel (S.7): usb_drivers.sh met hook + sm.conf v74 ----------------------------
 G_SENTINEL_UD_MD5=${G_SENTINEL_UD_MD5:-cb2b34823582b55740c8134360c183c1}
 G_SENTINEL_SM_MD5=${G_SENTINEL_SM_MD5:-74d9fc389b74fb01d0cfc2615a82c782}
 g_fw_ok() {
@@ -760,11 +760,11 @@ g_fw_ok() {
     g_md5_g "$G_JCI/sm/sm.conf";      [ "$G_MD5" = "$G_SENTINEL_SM_MD5" ] || return 1
     return 0
 }
-# RONDE 2b: g_fw_ok1 — sentinel op ALLEEN sm.conf (1 bestand lezen, 1 fork). Besluit 2026-12-03:
+# RONDE 2b: g_fw_ok1 - sentinel op ALLEEN sm.conf (1 bestand lezen, 1 fork). Besluit 2026-12-03:
 # de boot-fase doet ALLEEN wat per boot nodig is; firmware-sentinel = "v74". usb_drivers.sh
-# wijzigt Mazda óók bij een update, maar sm.conf v74 is het primaire teken; alsusb_drivers.sh
+# wijzigt Mazda ook bij een update, maar sm.conf v74 is het primaire teken; alsusb_drivers.sh
 # afwijkt maar sm.conf v74 is, is dat een handmatige wijziging (ssh), geen Mazda-update.
-# Wie beide wil: g_fw_ok (2 forks) — hier de 1-fork variant voor de boot.
+# Wie beide wil: g_fw_ok (2 forks) - hier de 1-fork variant voor de boot.
 g_fw_ok1() {
     g_md5_g "$G_JCI/sm/sm.conf"; [ "$G_MD5" = "$G_SENTINEL_SM_MD5" ]
 }
@@ -792,8 +792,8 @@ g_pid_ok() {
 g_opera_running() { g_find_pid opera >/dev/null 2>&1; }
 
 # --- USB: L2 late detectie in de systeem-mounts + ON-bestanden ------------------------------
-# (L1 vroege probe is in ronde 1 verwijderd — Fable §4 V2.)
-# RONDE 2b: g_stick_scan <mode> — gedeelde scan; mode=off -> OFF-hits, mode=on -> ON-hits.
+# (L1 vroege probe is in ronde 1 verwijderd - Fable S.4 V2.)
+# RONDE 2b: g_stick_scan <mode> - gedeelde scan; mode=off -> OFF-hits, mode=on -> ON-hits.
 # Zet G_HITS (spatie-gescheiden, lowercase, dedup via seen-lijst) en rc 1 bij hit.
 # 0 forks voor de scan zelf (was sort|tr per poll = 2 forks).
 g_stick_scan() {

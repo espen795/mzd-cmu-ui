@@ -217,7 +217,7 @@ def main():
     goto(h, "system", "NoConnectionNotify", 2200)
     st = dlg_state(h)
     hb_on = btn_hitboxes(st)
-    shot(h, "p2-aan-NoConnectionNotify.png")   # shot op de initiële focus (initialFocus), vóór cw/select
+    shot(h, "p2-aan-NoConnectionNotify.png")   # shot op de initiele focus (initialFocus), voor cw/select
     foc_on = h.ev(FOCUS_JS, ["cw", "cw", "ccw"])
     sel_on = h.ev(SELECT_JS)  # H2-select: zelfde appData aan/uit; state erna herladen
     # B2 uit (submenu-klasse + links weg; home-B2 blijft maar raakt Dialog3 niet)
@@ -230,7 +230,7 @@ def main():
     check("H6 setup: na b2Off geen body.OemplusB2 en geen B2Sub-links",
           st_off["subCls"] is False and h.ev("document.querySelectorAll('link[data-oemplusb2sub]').length") == 0)
     check("H6 S1: na uit (context herladen zonder B2) bg = OEM DialogBG_Style01.png", st_off["bg"] and "DialogBG_Style01" in st_off["bg"], st_off["bg"])
-    shot(h, "p2-uit-NoConnectionNotify.png")   # shot op de initiële focus (zelfde als aan-shot)
+    shot(h, "p2-uit-NoConnectionNotify.png")   # shot op de initiele focus (zelfde als aan-shot)
     foc_off = h.ev(FOCUS_JS, ["cw", "cw", "ccw"])  # zelfde focus-wissel als 'aan' (verg. H2)
     sel_off = h.ev(SELECT_JS)  # H2: zelfde appData als 'aan'
     hb_off = btn_hitboxes(st_off)
@@ -335,7 +335,7 @@ def main():
     goto(h2, "system", "NoConnectionNotify", 2200)
     st2 = dlg_state(h2)
     check("stock S1: geen OemplusB2, bg = OEM", st2["subCls"] is False and st2["bg"] and "DialogBG_Style" in st2["bg"], {k: st2[k] for k in ("subCls", "bg")})
-    shot(h2, "p2-stock-NoConnectionNotify.png")  # initiële focus, zelfde als aan/uit-shots
+    shot(h2, "p2-stock-NoConnectionNotify.png")  # initiele focus, zelfde als aan/uit-shots
     hb_stock = btn_hitboxes(st2)
     check("H1 stock S1: knop-hitboxes gelijk aan B2-aan (verg across sessies)", hb_stock == hb_on, {"stock": hb_stock, "b2aan": hb_on})
     h2.stop()

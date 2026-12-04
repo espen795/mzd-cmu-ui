@@ -8,7 +8,7 @@
 
 GEEN B2DialogBg*Solid.png: v1.4 (commit ca192db6, p2_dialog3.py) genereert B2DialogBg(Fs).png al met een
 DEKKENDE scrim (alpha 255 over het hele vlak) -- de prototype-A2-dekkingsfix is in v1.4 dus al gedekt en
-zou dubbel werk zijn (zie NOTITIE/rapport P6: overlap-analyse §A2).
+zou dubbel werk zijn (zie NOTITIE/rapport P6: overlap-analyse S.A2).
 
 Bron: potlood-functies overgenomen uit projects/mazda-mzd/tools/make_eco_bel_assets.py (call_assets(),
 Ico/g_handset/g_person), output-ING naar DEZE map (v1.4 overlay-src) via _lib.OUT.
@@ -261,7 +261,7 @@ def call_assets():
         ic.line([(32, 44), (32, 54)], c, 3.6)
 
     def add(ic, c):
-        # v2.1/A11-MDI: mdi:phone-plus (hoorn + plus in eén MDI-glyph)
+        # v2.1/A11-MDI: mdi:phone-plus (hoorn + plus in een MDI-glyph)
         g_handset(ic, c, 3.6, plus=True)
 
     def swap(ic, c):

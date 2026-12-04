@@ -219,7 +219,7 @@ class Car:
         return img
 
     def lamp_light(self, img, z, C, side, sweep, on, bloom=1.0, streak=1.0, level=1.0):
-        """Licht van één koplamp (0 = links, 1 = rechts). sweep 0..1 = DRL van binnen naar buiten
+        """Licht van een koplamp (0 = links, 1 = rechts). sweep 0..1 = DRL van binnen naar buiten
         (negatief = uitdoven van buiten naar binnen), on = lens/vulling."""
         if (sweep == 0 and on <= 0) or level <= 0:
             return img
@@ -452,7 +452,7 @@ def line_mask(ks, phase):
 
 def motion_trail(img, L):
     """Bewegingsonscherpte voor een object dat naar rechts beweegt: staart naar links,
-    gladde (exponentiële) kern, scherpe kop. Geen per-rij verschuiving -> geen spookbeelden."""
+    gladde (exponentiele) kern, scherpe kop. Geen per-rij verschuiving -> geen spookbeelden."""
     L = int(L)
     if L < 2:
         return img
@@ -586,19 +586,19 @@ def k3_shutdown(X, t, T):
 
 # ================================================================= uitvoer
 # ================================================================= K3-opstartlus (LoopK3.ivf)
-# splashplayer -l herhaalt het HELE bestand; er is geen "intro eenmalig". Daarom één lang bestand:
+# splashplayer -l herhaalt het HELE bestand; er is geen "intro eenmalig". Daarom een lang bestand:
 # houdbeeld (de echte fabriekslus newLoopLogo, spinner draait door) + K3-intro tot HomeBg met B2-spinner,
 # daarna N identieke cycli van 4 s (naadloos; elk moment is een zachte overgang naar de UI).
 # 30 fps zoals newLoopLogo.ivf (60 fr = 2 s), zodat de wissel van speler niet in tempo verspringt.
 LOOP_FPS = 30
-LOOP_HOLD = 0.40                 # s fabrieksbeeld vóór de K3-intro begint
+LOOP_HOLD = 0.40                 # s fabrieksbeeld voor de K3-intro begint
 LOOP_SHIFT = LOOP_HOLD - 0.30    # k3_boot houdt zelf al 0,30 s het fabrieksframe vast
 LOOP_CYC_S = 4.0
 LOOP_NCYC = 10                   # totaal ~44,8 s: langer dan het langst gemeten zichtbare venster
 STOCK = os.environ.get("MZD_STOCK", os.path.join(HERE, "..", "stock"))
 NLL = os.path.join(STOCK, "v74/jci/resources/newLoopLogo.ivf")   # from YOUR OWN CMU dump
 NLL_F0 = os.path.join(STOCK, "splash/newLoopLogo-f0.png")   # decoded frame 0 of your own newLoopLogo.ivf
-# cycluslijn: één zachte Kodo-lijn die als komeet onder de gloed door strijkt
+# cycluslijn: een zachte Kodo-lijn die als komeet onder de gloed door strijkt
 CYC_LINE = dict(b=226, a=-22, xc=430, w=260, bu=-26, t0=0.0, v=0, lw=1.1, soft=0.0)
 SPIN = (400.0, 426.0, 12.0)      # B2-spinner: plek van de fabrieksspinner (onder het embleem), straal
 SPIN_TPS = 1.0                   # omwentelingen per s (4 per cyclus -> periodiek)
@@ -693,7 +693,7 @@ def render_loop(a):
     fdir = os.path.join(HERE, "frames", "K3-loop")
     shutil.rmtree(fdir, ignore_errors=True)
     os.makedirs(fdir)
-    total = c0 + LOOP_NCYC * cyc_n              # bestand eindigt vlak vóór een cyclusbegin
+    total = c0 + LOOP_NCYC * cyc_n              # bestand eindigt vlak voor een cyclusbegin
     for i in range(c0 + cyc_n):
         cv2.imwrite(os.path.join(fdir, f"f_{i:04d}.png"), to_bgr(loop_frame(X, fac, i)),
                     [cv2.IMWRITE_PNG_COMPRESSION, 3])
@@ -728,7 +728,7 @@ def storyboard_loop():
     sheet = Image.new("RGB", (Wd, title_h + rows * (th + lab + pad) + pad), (10, 11, 13))
     d = ImageDraw.Draw(sheet)
     d.text((pad, 14), "K3  Opstartlus LoopK3.ivf", font=font(30), fill=(242, 243, 245))
-    d.text((Wd - pad - 660, 24), f"intro {intro_n} fr + {LOOP_NCYC} × cyclus {cyc_n} fr  ·  {LOOP_FPS} fps  ·  800×480",
+    d.text((Wd - pad - 660, 24), f"intro {intro_n} fr + {LOOP_NCYC} x cyclus {cyc_n} fr  -  {LOOP_FPS} fps  -  800x480",
            font=font(18), fill=(154, 161, 170))
     d.line([(pad, title_h - 6), (pad + 60, title_h - 6)], fill=(200, 16, 46), width=3)
     for n, (t, txt) in enumerate(SB_LOOP):
@@ -744,7 +744,7 @@ def storyboard_loop():
         d.text((x, y + th + 5), f"{'CYCLUS' if boost else 'INTRO'} {t:4.2f} s".replace(".", ","), font=font(15),
                fill=(200, 16, 46) if boost else (154, 161, 170))
         d.text((x + 128, y + th + 5), txt, font=font(15), fill=(220, 222, 226))
-    d.text((Wd - pad - 330, title_h + rows * (th + lab + pad) - 8), "cyclusbeelden ×2,5 opgehelderd",
+    d.text((Wd - pad - 330, title_h + rows * (th + lab + pad) - 8), "cyclusbeelden x2,5 opgehelderd",
            font=font(13), fill=(120, 126, 134))
     out = os.path.join(HERE, "stills", "sb-loop.jpg")
     sheet.save(out, quality=90)
@@ -824,7 +824,7 @@ def storyboard(concept):
     d = ImageDraw.Draw(sheet)
     name = {1: "K1  Koplampen aan, de UI in", 3: "K3  Kodo-lichtlijnen (definitief)"}[concept]
     d.text((pad, 14), name, font=font(30), fill=(242, 243, 245))
-    d.text((Wd - pad - 520, 24), "TranLogo 120 fr / ExitLogo 71 fr  ·  24 fps  ·  800×480",
+    d.text((Wd - pad - 520, 24), "TranLogo 120 fr / ExitLogo 71 fr  -  24 fps  -  800x480",
            font=font(18), fill=(154, 161, 170))
     d.line([(pad, title_h - 6), (pad + 60, title_h - 6)], fill=(200, 16, 46), width=3)
     for n, (grp, kind, t, txt) in enumerate(items):

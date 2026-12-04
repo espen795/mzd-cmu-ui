@@ -186,7 +186,7 @@ def build_systemapp_uib2(ge_data):
     i = data.find(marker)
     if i >= 0:
         data = data[:i].rstrip(b"\r\n") + nl
-    # 2. _oemplusB2Note-prototype invoegen vóór de eerste handler-sectie
+    # 2. _oemplusB2Note-prototype invoegen voor de eerste handler-sectie
     anchor = b"systemApp.prototype._StatusPhoneCallMsgHandler"
     j = data.find(anchor)
     if j < 0:

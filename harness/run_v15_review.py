@@ -104,7 +104,7 @@ GEOM = r"""(function(){
   var els = p.querySelectorAll('*');
   for (var i = 0; i < els.length; i++) {
     var e = els[i], own = false;
-    for (var j = 0; j < e.childNodes.length; j++) { var c = e.childNodes[j]; if (c.nodeType === 3 && c.nodeValue.replace(/[\s ]/g, '')) own = true; }
+    for (var j = 0; j < e.childNodes.length; j++) { var c = e.childNodes[j]; if (c.nodeType === 3 && c.nodeValue.replace(/[\s?]/g, '')) own = true; }
     if (!own) continue;
     out.n++;
     var r = e.getBoundingClientRect();
@@ -249,7 +249,7 @@ def main():
             if nm == "vorige":
                 vr = srv_live().get("vorige_rit") or {}
                 check("P2 Vorige rit: cijfer %s + tip uit vorige_rit.tip" % vr.get("cijfer"),
-                      ("%.1f" % vr.get("cijfer", -1)).replace(".", ",") in g["text"] and (vr.get("tip") or "@@")[:25] in g["text"] and "Orion" not in g["text"], g["text"][:220])
+                      ("%.1f" % vr.get("cijfer", -1)).replace(".", ",") in g["text"] and (vr.get("tip") or "@@")[:25] in g["text"] and "ASSISTANT" not in g["text"], g["text"][:220])
             if nm == "deelcijfers":
                 vr = srv_live().get("vorige_rit") or {}
                 n_ok = sum(1 for v in (vr.get("deelcijfers") or {}).values() if ("%.1f" % v).replace(".", ",") in g["text"])
@@ -293,7 +293,7 @@ def main():
         s5 = h.ev(ST)
         exp = "%s/%s soepel" % (r.get("soepel"), r.get("schakelingen"))
         m = re.search(r"(\d+)/(\d+) soepel", hl["txt"] or "")
-        check("P7 home-regel 'Rit N km · a/b soepel' uit HELE rit (%r, server %s)" % (hl["txt"], exp),
+        check("P7 home-regel 'Rit N km - a/b soepel' uit HELE rit (%r, server %s)" % (hl["txt"], exp),
               hl["has"] and m and abs(int(m.group(2)) - r.get("schakelingen", -99)) <= 2, hl)
         check("P7/P5 home zichtbaar: 1 abonnee (subs=%s, transport=%s)" % (s5["live"]["subs"], s5["live"]["transport"]),
               s5["live"]["subs"] == 1 and s5["live"]["transport"] == "ws", s5["live"])

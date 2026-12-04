@@ -75,7 +75,7 @@ var set = %s;
 var s = document.getElementById('stage');
 if (set === 'dlg-std') s.innerHTML = '<div class="Dialog3Ctrl"><div class="titel">Muziekdatabase wordt bijgewerkt</div><div class="tekst">Even geduld&hellip;<br>Voortgang 42%%</div><div class="knoppen"><div class="knop">Annuleren</div></div></div>';
 if (set === 'dlg-fs')  s.innerHTML = '<div class="Dialog3CtrlFs"><div class="sb">08:49 &nbsp; bluetooth</div><div class="titel" style="top:84px">Versie-informatie</div><div class="tekst" style="top:174px">Softwareversie 74.00.545<br>Build 2026-11-01</div></div>';
-if (set === 'call')    s.innerHTML = '<div class="Dialog3Ctrl"><div class="Style04"><div class="t1">Test Caller</div><div class="t2">+31 6 00000000&middot; Mobile</div></div><div class="knoppen"><div class="knop" style="background:#2e7d32">Opnemen</div><div class="knop" style="background:#c62828">Weigeren</div></div></div>';
+if (set === 'call')    s.innerHTML = '<div class="Dialog3Ctrl"><div class="Style04"><div class="t1">Test Caller</div><div class="t2">555-0100&middot; Mobile</div></div><div class="knoppen"><div class="knop" style="background:#2e7d32">Opnemen</div><div class="knop" style="background:#c62828">Weigeren</div></div></div>';
 </script></body></html>"""
 
 

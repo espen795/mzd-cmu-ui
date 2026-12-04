@@ -279,7 +279,7 @@ def main():
         goto(h, uia, ctxt, 2200)
         h.ev("OemplusInject.b2Off()")
         p.wait_for_timeout(800)
-        # 상태 reset: list opnieuw focussen vanaf item 0 met B2 UIT
+        # ?? reset: list opnieuw focussen vanaf item 0 met B2 UIT
         h.ev("(function(){ var t = framework.getAppInstance(framework.getCurrentApp())._currentContextTemplate; t.handleControllerEvent('controllerActive'); t.handleControllerEvent('cw'); })()")
         p.wait_for_timeout(400)
         st_off = h.ev(LIST_JS)
@@ -318,7 +318,7 @@ def main():
         h.ev("new Promise(function(res){ OemplusInject.b2On(function(ok){ res(ok); }); })")
         p.wait_for_timeout(600)
 
-    # ---- H9: protected context — SYNCHROON (R-cmu F1/V1): klasse checken op template-constructie/transitie-eind ----
+    # ---- H9: protected context - SYNCHROON (R-cmu F1/V1): klasse checken op template-constructie/transitie-eind ----
     h.ev("""(function(){ window.__h9 = []; window.__h9save = {i: framework.instantiateTemplate, t: framework._transitionChange};
         var fw = framework;
         var oi = fw.instantiateTemplate;

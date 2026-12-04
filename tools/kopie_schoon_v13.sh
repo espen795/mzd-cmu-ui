@@ -4,7 +4,7 @@
 # Schrijft uitsluitend onder /data_persist/oemplus-test/gui/apps/system/controls/MainMenu/images/.
 # Idempotent: bestanden die al origineel zijn worden niet aangeraakt.
 # Daarna: volledige controle van apps/system/controls/MainMenu/ (kopie == /jci/gui, behalve images/b2/ van B2).
-# Exit: 0 = kopie schoon (12x OK + map gelijk) | 1 = precheck faalt (niets gewijzigd) | 2 = fout tijdens/na kopiëren
+# Exit: 0 = kopie schoon (12x OK + map gelijk) | 1 = precheck faalt (niets gewijzigd) | 2 = fout tijdens/na kopieren
 BASE=/data_persist/oemplus-test
 COPY=$BASE/gui
 I=apps/system/controls/MainMenu/images
@@ -56,7 +56,7 @@ OK=$(echo "$OUT" | grep -c '^OK ')
 [ "$OK" = 12 ] || { echo "STOP: $OK van 12 OK -- opnieuw draaien of melden"; exit 2; }
 
 # 3. Volledige map MainMenu: kopie == /jci/gui (beide richtingen), images/b2/ (B2-overlay) uitgezonderd.
-#    Draai dit dus vóór een apply (of na een revert): een toegepaste B2-overlay geeft hier terecht een STOP.
+#    Draai dit dus voor een apply (of na een revert): een toegepaste B2-overlay geeft hier terecht een STOP.
 D=0
 for f in $(cd "$COPY/$MM" && find . -type f); do
   case "$f" in ./images/b2/*) continue;; esac

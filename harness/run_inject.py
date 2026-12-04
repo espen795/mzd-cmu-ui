@@ -284,7 +284,7 @@ def main():
     p.wait_for_timeout(400)
     st = h.ev(HOME_JS)
     check("4 B2 krijgt systemApp-bericht via omwikkelde handler (3 gemist)", st["hooks"] == 4 and st["comText"] and " 3 GEMIST" in st["comText"], st["comText"])
-    # v1.2-fix B3-repro: audio-bericht KOMT NA 'aan' binnen -> echte status in de cache én in het paneel
+    # v1.2-fix B3-repro: audio-bericht KOMT NA 'aan' binnen -> echte status in de cache en in het paneel
     h.mmui(sysmsg("StatusUpdateAudioSource", {"statusAudio": {"audioSource": "FMRadio", "audioActive": "Play"}}))
     p.wait_for_timeout(400)
     st = h.ev(HOME_JS)
@@ -337,7 +337,7 @@ def main():
           st["subCls"] is False and len(inst) >= 1 and all(e[2] is False for e in inst) and len(trans) > 0 and all(e[3] is False for e in trans),
           {"h9": h9, "st": {k: st[k] for k in ("ctxt", "subCls", "body")}})
     # v1.4 (H2 harnas-fix): mutatietest -- bewaker-wrappers eraf -> de H9-check hierboven MOET falen als hij
-    # echt meet. We meten ALLEEN binnen instantiateTemplate (synchroon, vóór de 500 ms guardTick) met de klasse
+    # echt meet. We meten ALLEEN binnen instantiateTemplate (synchroon, voor de 500 ms guardTick) met de klasse
     # handmatig AAN en de twee inject-wrappers vervangen door de prototype-functies; daarna direct herstellen.
     mut = h.ev("""(function(){ var fw = framework;
         window.__mut = {t: fw._transitionChange, c: fw._callHandleContext};
@@ -348,7 +348,7 @@ def main():
         var oi = fw.instantiateTemplate; window.__h9moi = oi;
         fw.instantiateTemplate = function(){ window.__h9m.push(['inst', arguments[2], document.body.classList.contains('OemplusB2')]); return oi.apply(fw, arguments); };
         return [fw._transitionChange === GuiFramework.prototype._transitionChange, fw._callHandleContext === GuiFramework.prototype._callHandleContext]; })()""")
-    # forceer direct de context-wissel (zoals _contextChange dat doet) en lees de recorder VÓÓR enige timer
+    # forceer direct de context-wissel (zoals _contextChange dat doet) en lees de recorder VOOR enige timer
     h.ev("(function(){ try { framework._callHandleContext({uiaId:'system', ctxtId:'DisplayOff', params:null, contextSeq:998}); } catch(e){} try { framework._transitionChange(false); } catch(e2){} })()")
     p.wait_for_timeout(300)
     h9m = h.ev("window.__h9m")
@@ -374,7 +374,7 @@ def main():
     check("5 v1.3 P0 (H1): touch-hitboxes List2-scherm gelijk met B2 aan/uit (0 px verschil)", hb_on == hb_off, {"aan": hb_on, "uit": hb_off})
     foc_off = h.ev("(function(){ var t = framework.getAppInstance('system')._currentContextTemplate; var r = []; for (var k = 0; k < 3; k++) { r.push(t.handleControllerEvent('cw')); } return r; })()")
     check("5 v1.3 P0 (H2): focus-volgorde (cw x3) gelijk met B2 aan/uit", foc_on == foc_off, {"aan": foc_on, "uit": foc_off})
-    # late lazy-CSS: B2Sub-00 geladen vóór het List2-template -> computed style toch B2 (H3).
+    # late lazy-CSS: B2Sub-00 geladen voor het List2-template -> computed style toch B2 (H3).
     # B2Sub-00 raadt ALLEEN boot-controls (CommonBgImg/StatusBar/LeftBtn/Sbn); de lijst-tekst zelf is P1.
     # H3 hier geverifieerd op een boot-control: CommonBgImg moet B2SubBg.png tonen ook al is de
     # List2-template-CSS later in <head> geladen (prefix body.OemplusB2 wint op specificiteit).
@@ -394,7 +394,7 @@ def main():
     check("5 v1.2-fix B3: tweede home-bezoek toont Ent 'Speelt nu' uit cache (seed overschrijft niet)",
           st["entText"] and "Speelt nu" in st["entText"] and "Actieve bron" not in st["entText"], st["entText"])
     check("5 v1.2-fix B2: na weg-terug is de watcher-klasse er weer (B2SbnWatch aan)", st["watchCls"] is True, st["body"])
-    # panel-klikkers: de rijen zitten in PAGINA-coördinaten (paneel top 64 + template offset). Rijen: top 128/182/236/290, 48 hoog.
+    # panel-klikkers: de rijen zitten in PAGINA-coordinaten (paneel top 64 + template offset). Rijen: top 128/182/236/290, 48 hoog.
     def click_row(i, wait=700):
         p.mouse.click(340, 128 + i * 54 + 24)
         p.wait_for_timeout(wait)

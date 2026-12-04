@@ -1,5 +1,5 @@
 #!/bin/sh
-# build_root.sh — bouw de bb119-chroot-root voor guard-v2 tests (HOST, raakt de CMU niet).
+# build_root.sh - bouw de bb119-chroot-root voor guard-v2 tests (HOST, raakt de CMU niet).
 # Root: /tmp/guardv2-bb119/root met busybox 1.19.0 als /bin/* (sha256 geverifieerd),
 # /sbin/{mount,umount,sync,mv,cp,reboot} stubs met faalinjectie via /flags,
 # /data_persist/oemplus/guard = kopie van cmu/, /jci = mini-stock (usb_drivers.sh + sm.conf + doelen),
@@ -45,7 +45,7 @@ mkdir -p $R/jci/resources
 sh "$HERE/../tools/make-ivf-stub.sh" $R/jci/resources/TranLogo.ivf 1240681
 sh "$HERE/../tools/make-ivf-stub.sh" $R/jci/resources/ExitLogo.ivf 317440
 echo "<html>mini stock index.html v74</html>" > $R/jci/gui/index.html
-# stock systemApp.js = de v74 md5 383d7e68... (gui-early v2 STOCK) — een synthetisch bestand
+# stock systemApp.js = de v74 md5 383d7e68... (gui-early v2 STOCK) - een synthetisch bestand
 # met die md5 is niet te maken; in plaats daarvan: kopieer de ECHTE stock uit de v74 dump als
 # die er is, anders een placeholder en de sentinel-md5 van uiterm aanpassen in het harnas.
 if [ -f "$REPO/stock/v74/jci/gui/apps/system/js/systemApp.js" ]; then
@@ -66,7 +66,7 @@ awk -v tag="$TAGLINE" -v hook="$HOOK" '
     { print }
 ' "$REPO/stock/v74/jci/scripts/usb_drivers.sh" > $R/jci/scripts/usb_drivers.sh
 cp "$REPO/stock/v74/sm.conf" $R/jci/sm/sm.conf
-# stock .so's reconstrueren uit de GEPARKEERDE aa-payloads (1 byte terug) — cmu/modules/aa
+# stock .so's reconstrueren uit de GEPARKEERDE aa-payloads (1 byte terug) - cmu/modules/aa
 # bestaat niet meer (besluit 2026-12-02); parked/modules-aa is de bron.
 PARKED="$REPO/tests/fixtures/modules-aa"   # synthetic AA-module fixtures (no real binaries)
 cp "$PARKED/payload/svcjciusbmgr.so.patched" $R/jci/usbmgr/svcjciusbmgr.so
@@ -88,7 +88,7 @@ cp -r "$CMU" $R/data_persist/oemplus/guard
 # RONDE 2c: GUARD.md5 bevat alleen guard.sh+guard-lib.sh; de harnas-sed op modules raakt die niet.
 # GENERIEKE TESTMODULES (besluit 2026-12-02: aa-module is geparkeerd in parked/; de bb119-suite
 # gebruikt generieke modules): uitest (usbkey=ui, hooked) en aatest (usbkey=aa, hooked).
-# Beiden zijn kopieën van de geparkeerde aa-module met een eigen naam; ze mounten dezelfde
+# Beiden zijn kopieen van de geparkeerde aa-module met een eigen naam; ze mounten dezelfde
 # fake-doelen (/jci/usbmgr, /jci/aapa) zodat alle bestaande scenario's werken.
 PARKED="$REPO/tests/fixtures/modules-aa"   # synthetic AA-module fixtures (no real binaries)
 # cmu/modules bestaat in de repo niet (leeg na parkeren; git bewaart lege mappen niet)
@@ -103,7 +103,7 @@ for m in uitest aatest; do
   sed -i "s/\${MODNAME:-aa-mod}/\${MODNAME:-$m-mod}/" "$R/data_persist/oemplus/guard/modules/$m/mod.sh"
   ( cd "$R/data_persist/oemplus/guard/modules/$m" && md5sum mod.sh aa-kit.sh module.conf payload/blmjciaapa.so.patched payload/svcjciusbmgr.so.patched > MANIFEST.md5 )
 done
-# state init (zoals guard-install.sh) — ALLE modules in de root (uitest/aatest/uiterm/uib2)
+# state init (zoals guard-install.sh) - ALLE modules in de root (uitest/aatest/uiterm/uib2)
 mkdir -p $R/data_persist/oemplus/guard/state $R/data_persist/oemplus/guard/log
 S=$R/data_persist/oemplus/guard/state/guard.state
 { echo "mod.uitest.mode=off"; echo "mod.aatest.mode=off"; echo "mod.uiterm.mode=off"; echo "mod.uib2.mode=off"; echo "mod.splash.mode=off"; echo "mod.splashloop.mode=off"; echo "seq=0"; echo "end=8"; } > $S
@@ -133,14 +133,14 @@ mkdir -p "$R/data_persist/oemplus/guard/modules"
 cp -r "$CMU/modules/uiterm" "$R/data_persist/oemplus/guard/modules/uiterm"
 cp -r "$CMU/modules/uib2"   "$R/data_persist/oemplus/guard/modules/uib2"
 # SPLASH (2026-12-04): splash-module in de testroot (echte payload = fabrieks-ivf's, dus de
-# MANIFEST.md5 uit de repo klopt hier letterlijk; geen sed nodig — RES pad loopt via env)
+# MANIFEST.md5 uit de repo klopt hier letterlijk; geen sed nodig - RES pad loopt via env)
 cp -r "$CMU/modules/splash" "$R/data_persist/oemplus/guard/modules/splash"
 ( cd "$R/data_persist/oemplus/guard/modules/splash" && md5sum -c MANIFEST.md5 >/dev/null ) || { echo "splash MANIFEST.md5 klopt niet"; exit 1; }
 # SPLASHLOOP (2026-12-04, Fable R1): splashloop-module in de testroot. MANIFEST.md5 klopt
 # letterlijk (payload LoopK3.ivf echt). De paden lopen via env (RUN=/run, PROC=/fakeproc).
 cp -r "$CMU/modules/splashloop" "$R/data_persist/oemplus/guard/modules/splashloop"
 ( cd "$R/data_persist/oemplus/guard/modules/splashloop" && md5sum -c MANIFEST.md5 >/dev/null ) || { echo "splashloop MANIFEST.md5 klopt niet"; exit 1; }
-# SPLASHLOOP: splashplayer-stub op het CMU-pad /usr/bin/splashplayer — logt elke start naar
+# SPLASHLOOP: splashplayer-stub op het CMU-pad /usr/bin/splashplayer - logt elke start naar
 # /flags/splashplayer.calls, schrijft bij -p <pidfile> zijn eigen pid en "speelt" (slaapt)
 # net als de echte speler (loop mode) tot hij kill -TERM krijgt.
 mkdir -p "$R/usr/bin"
@@ -168,7 +168,7 @@ sed -i -e "s/^STOCK=.*/STOCK=$STOCK_MD5/" -e "s/^PATCH=.*/PATCH=$PATCH_MD5/" "$R
 # wordt in het harnas door arm gebouwd (g_build_uib2_tree uit mini-/jci/gui + overlay).
 # PROOF/STOCK md5's in mod.sh patchen naar de harnas-placeholders:
 #  - PROOF = overlay OemplusInject.js (echt bestand, md5 dynamisch; B2 v2.2 fixronde 2026-12-04: 542ba3fd...)
-#  - PROOF2 = overlay MainMenuCtrl.js (T5, o@m: tweede bewijsbestand in mod.sh verify) — idem dynamisch
+#  - PROOF2 = overlay MainMenuCtrl.js (T5, o@m: tweede bewijsbestand in mod.sh verify) - idem dynamisch
 #  - STOCK = md5 van de mini index.html placeholder (v74-md5 0ad187b7... bestaat niet in harnas)
 PROOF_MD5=$(md5sum "$R/data_persist/oemplus/guard/modules/uib2/payload/overlay/apps/ecoenergy/oemplus/OemplusInject.js" | cut -d' ' -f1)
 PROOF2_MD5=$(md5sum "$R/data_persist/oemplus/guard/modules/uib2/payload/overlay/apps/system/controls/MainMenu/js/MainMenuCtrl.js" | cut -d' ' -f1)
@@ -201,7 +201,7 @@ case "$args" in
     # RONDE 2b: bind van een DIRECTORY (uib2 mount de hele kopie over /jci/gui) kopieert de
     # hele boom (cp -r), net als een echte bind-mount de boom zichtbaar maakt. keep-backup
     # ook als directory, zodat umount de stock terug kan zetten.
-    # LET OP: de mount-regel pas ERBIJ als de kopie gelukt is — bij cp-fout exit 1 ZONDER
+    # LET OP: de mount-regel pas ERBIJ als de kopie gelukt is - bij cp-fout exit 1 ZONDER
     # regel in /flags/mounts (anders denkt verify dat de mount er staat terwijl hij faalde).
     if [ -d "$src" ]; then
       rm -rf "/flags/keep.$b"; mkdir -p "/flags/keep.$b"
@@ -214,7 +214,7 @@ case "$args" in
     echo "/dev/root $dst relfs rw,relatime 0 0" >> /flags/mounts
     exit 0 ;;
   *"-o ro"*|*"-t vfat"*)
-    # parse: -t vfat -o ro DEV MNT — splits op spaties zonder glob
+    # parse: -t vfat -o ro DEV MNT - splits op spaties zonder glob
     dev=; mnt=
     rest=$args
     while [ -n "$rest" ]; do
@@ -303,7 +303,7 @@ chmod +x $R/tests/* 2>/dev/null || true
 : > $R/fakeproc/mounts
 : > $R/fakeproc/partitions
 printf 'MemFree: 100000 kB\nCached: 50000 kB\n' > $R/fakeproc/meminfo
-# sysfs usb-storage: ALLEEN de interne lezer (2-1.1 -> sda). Telefoon/ASIX hebben géén
+# sysfs usb-storage: ALLEEN de interne lezer (2-1.1 -> sda). Telefoon/ASIX hebben geen
 # usb-storage interface (zij zijn geen massaopslag), dus base = 1 interface.
 mkdir -p "$R/fakesys/block/sda/2-1.1"
 echo "Ultra Fast Media Reader" > "$R/fakesys/block/sda/2-1.1/product"

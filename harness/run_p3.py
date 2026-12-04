@@ -8,10 +8,10 @@ Schermen (echte v74-GUI in Chromium, nep-MMUI, root-inject = overlay incl. B2Sub
   S2 audiosettings/SoundTab   -- TabsCtrlStyle4 + sliders met tickmarks/labels (style12 pivot).
   S3 phone/RecentCalls        -- TabsCtrlStyle2 (2 tabs 354px: AllCalls/Gemist).
   S4 system/Communication     -- basis-List2 met losse knoppen? (ButtonCtrl niet in List2; controleer
-                                  .ButtonCtrl 존재 op dit scherm -> nee; gebruik syssettings/SystemTab
+                                  .ButtonCtrl ?? op dit scherm -> nee; gebruik syssettings/SystemTab
                                   met Dialog3-knoppen = P2. Voor P3: ButtonCtrl los wordt oa. gebruikt in
                                   eco-schermen; hier: check generieke .ButtonCtrl selector via een
-                                  kunstmatige insert NIET -- in plaats daarvan verifiëren we H1/H5 op
+                                  kunstmatige insert NIET -- in plaats daarvan verifieren we H1/H5 op
                                   de tab-knoppen (ook ButtonCtrl-instanties met eigen enabledClass).
 Checks per scherm: H1 hitbox-invariant (B2 aan == B2 uit), H2 focus-logica (cw/select), H4 font-size,
 H5 focus-klasse -> B2-beeld, H6 uit = OEM (pixel-gelijk), H7 presto (check_presto.py apart),
@@ -261,7 +261,7 @@ def main():
 
     # H6 + H1: B2 uit -> hitboxes identiek + screenshot pixel-gelijk aan stock
     # eerst stock-shots: we vergelijken B2-aan vs B2-uit op hetzelfde scherm (pixel-gelijk aan stock
-    # verifiëren we door B2-uit screenshot te vergelijken met een verse boot zonder injectie --
+    # verifieren we door B2-uit screenshot te vergelijken met een verse boot zonder injectie --
     # hier: B2-uit op S1 vergelijken met B2-uit op S1 (identiek) EN met body zonder klasse = OEM CSS
     # -> we doen: B2 uit, ga naar S1, meet hitboxes, shot; vergelijkt met hb_on (moet gelijk) en
     # vergelijkt de B2-uit shot met een 'stock' shot van S1 (zonder OemplusB2) -- die maken we door
@@ -331,7 +331,7 @@ def main():
 
     # H5: focus op een tab -> met B2 aan is er een focus-signaal. Tabs hebben geen focusedClass;
     # ButtonCtrl voegt focusedClass toe ALS gezet; TabsCtrl zet focusedClass niet -> de focus
-    # zit in de app-logica (currentlySelectedTab). We verifiëren H5 op een pijl-knop (heeft
+    # zit in de app-logica (currentlySelectedTab). We verifieren H5 op een pijl-knop (heeft
     # downClass Hit) en op een losse ButtonCtrl: simuleer focus via handleControllerEvent en
     # check dat de gefocuste tab 'Current' klasse wisselt (select) -- dat is H2. H5 visueel:
     # shot met focus op 2e tab (na 1x cw + select? tab-wissel = cw dan select). We doen: cw x1
@@ -344,7 +344,7 @@ def main():
     p.wait_for_timeout(400)
     shot(h, "p3-s1-displaytab-focus-cw.png")
     tf = h.ev(TABFOCUS_JS)
-    check("P3-H2b: na cw wisselt de focus (tab-classes of selectie verandert) -- verifiëren via app currentTab",
+    check("P3-H2b: na cw wisselt de focus (tab-classes of selectie verandert) -- verifieren via app currentTab",
           tf is not None and len(tf) == len(t0["tabs"]), tf)
 
     # H7 wordt apart gedraaid (check_presto.py) -- hier alleen melden

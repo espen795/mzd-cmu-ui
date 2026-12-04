@@ -1,12 +1,12 @@
 #!/bin/sh
-# gui-early.sh — SHIM voor modulaire boot-guard v2 (CMU v74), ronde 1 (besluit 2026-12-02:
-# AA blijft op kit 3.1; de guard start via DEZE regel in kit-aa-early.sh r.65 — de kit
+# gui-early.sh - SHIM voor modulaire boot-guard v2 (CMU v74), ronde 1 (besluit 2026-12-02:
+# AA blijft op kit 3.1; de guard start via DEZE regel in kit-aa-early.sh r.65 - de kit
 # controleert de inhoud van dit bestand niet, alleen het pad).
 # Staat op hetZELFDE pad als de huidige gui-early.sh (/data_persist/dev/gui/gui-early.sh),
 # zodat de kit-regel byte-identiek blijft. Taak van de shim (wortel van vertrouwen, miniem):
 #   1. uptime <= 120 (niet handmatig op een lopend systeem)
 #   2. md5 van guard.sh + guard-lib.sh tegen GUARD.md5
-#   3. start: sh guard.sh boot (losgekoppeld, geniced — de boot mag nietWaiting op de guard)
+#   3. start: sh guard.sh boot (losgekoppeld, geniced - de boot mag nietWaiting op de guard)
 # Klopt iets niet: exit 0 (fail-open).
 G=/data_persist/oemplus/guard
 MAXUP=120
@@ -17,7 +17,7 @@ u=${u%%.*}
 case "$u" in ''|*[!0-9]*) exit 0 ;; esac
 [ "$u" -le "$MAXUP" ] || exit 0
 [ -f "$G/guard.sh" ] && [ -f "$G/guard-lib.sh" ] && [ -f "$G/GUARD.md5" ] || exit 0
-# RONDE 2 fix (B1): GEEN awk — bb1.19-awk geeft bij een TOEWIJZING in het patroon
+# RONDE 2 fix (B1): GEEN awk - bb1.19-awk geeft bij een TOEWIJZING in het patroon
 # (`$2 = "guard.sh"`) lege uitvoer met rc 0, dus exp_g was leeg en de shim exitte 0
 # ZONDER de guard te starten (fail-open, maar Terminal verdween mee). Nu een read-lus:
 # 0 forks, geen awk-dialect, vergelijkt echt (==).
@@ -33,9 +33,9 @@ ag=$(md5sum "$G/guard.sh" 2>/dev/null | cut -d' ' -f1)
 al=$(md5sum "$G/guard-lib.sh" 2>/dev/null | cut -d' ' -f1)
 [ "$ag" = "$exp_g" ] || exit 0
 [ "$al" = "$exp_l" ] || exit 0
-# 2026-12-04 (Fable §C-7, late kit-start): dmesg-vangnet. De shim start normaal op
+# 2026-12-04 (Fable S.C-7, late kit-start): dmesg-vangnet. De shim start normaal op
 # 10-12 s; draait hij op uptime > 15 s, dan was de boot laat (kit/insmod-hang) en is er
-# geen dmesg van zo'n boot (Fable §B2). Vang dan eenmalig de kernelbuffer:
+# geen dmesg van zo'n boot (Fable S.B2). Vang dan eenmalig de kernelbuffer:
 #   dmesg > $G/log/late-<seq>.dmesg   (1 fork)
 # Max 3 bestanden; bij de 4e de oudste (laagste nummer) weg. Tellen via glob-lus
 # (0 forks), alleen rm bij rotatie. Nooit de boot vertragen of laten falen: alles

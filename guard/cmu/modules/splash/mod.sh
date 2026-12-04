@@ -1,6 +1,6 @@
 #!/bin/sh
-# mod.sh — module splash (eigen opstart-/uitzetvideo, bind-mount per .ivf-bestand).
-# Ontwerp: the splash research doc §5. sm.conf r.164/172: tranlogo start
+# mod.sh - module splash (eigen opstart-/uitzetvideo, bind-mount per .ivf-bestand).
+# Ontwerp: the splash research doc S.5. sm.conf r.164/172: tranlogo start
 # ~23 s (TranLogo.ivf), exitlogo bij uitzetten (ExitLogo.ivf); reset_board=no -> een kapotte
 # video reset het board NIET (speler exit, MMUI ziet normale exit).
 # Payload: payload/TranLogo.ivf + payload/ExitLogo.ivf (elk OPTIONEEL: alleen mounten wat
@@ -9,7 +9,7 @@
 # gestest dat de mount-stub dit slikt). RAM-only; reboot = fabriek; unmount = fabriek.
 # Faalt ALTIJD open (stock bij elke twijfel). Geen kit-wachttijd nodig: de splash is een los
 # bestand dat de AA-kit niet raakt; de mount gebeurt in de gewone guard-volgorde (order=5,
-# vóór uib2 order=20) ruim vóór de ~22,9 s deadline van tranlogo.
+# voor uib2 order=20) ruim voor de ~22,9 s deadline van tranlogo.
 # Paden als variabele zodat het bb119-harnas ze kan omleiden.
 AA_M=${AA_M:-/data_persist/oemplus/guard/modules/splash}
 RES=${RES:-/jci/resources}                       # doelmap (stock ivf's)
@@ -27,7 +27,7 @@ upg() { read -r u _ < "$UPTIME" 2>/dev/null; _UP=${u%%.*}; }
 mlog() { upg; printf '[%s] [%s] %s\n' "${_UP:-0}" "$MODNAME" "$*" >> "${G_LOG:-$AA_M/mod.log}" 2>/dev/null; }
 md5g() { _mf="$TMPD/.mg.$$"; mkdir -p "$TMPD" 2>/dev/null; md5sum "$1" > "$_mf" 2>/dev/null || { MD5V=; return 1; }; read -r MD5V _ < "$_mf" 2>/dev/null || MD5V=; rm -f "$_mf" 2>/dev/null; }
 # BOOT-TELLER (2026-12-04): in het harnas kan md5sum vervangen worden door een stub die
-# aanroepen telt in /flags/md5.calls — de boot-fase mag md5sum NOOIT aanroepen op een ivf
+# aanroepen telt in /flags/md5.calls - de boot-fase mag md5sum NOOIT aanroepen op een ivf
 # (zie besluit 2026-12-03/04). Buiten het harnas is dit de echte md5sum.
 MD5SUM=${MD5SUM:-md5sum}
 md5g() { _mf="$TMPD/.mg.$$"; mkdir -p "$TMPD" 2>/dev/null; $MD5SUM "$1" > "$_mf" 2>/dev/null || { MD5V=; return 1; }; read -r MD5V _ < "$_mf" 2>/dev/null || MD5V=; rm -f "$_mf" 2>/dev/null; }
@@ -95,7 +95,7 @@ upg
 
 case "$FASE" in
 check)
-    # alleen lezen: minstens één payload moet aanwezig + header-OK zijn; elk doelbestand
+    # alleen lezen: minstens een payload moet aanwezig + header-OK zijn; elk doelbestand
     # dat we zouden mounten moet bestaan en niet al gemount zijn.
     count_ok
     [ "$N_OK" -ge 1 ] || { mlog "check: geen geldige payload -> skip"; exit 1; }
@@ -109,7 +109,7 @@ check)
     exit 0
     ;;
 mount)
-    # mount ALLE geldige payloads (per bestand atomair). Minstens één moet lukken, anders rc1.
+    # mount ALLE geldige payloads (per bestand atomair). Minstens een moet lukken, anders rc1.
     count_ok
     [ "$N_OK" -ge 1 ] || { mlog "mount: geen geldige payload -> stock"; exit 1; }
     _ok=0
@@ -165,9 +165,9 @@ umount)
     exit $rc
     ;;
 health)
-    # gezond = Opera leeft na 180 s + minstens één ivf gemount (zelfde mechaniek als uib2/
+    # gezond = Opera leeft na 180 s + minstens een ivf gemount (zelfde mechaniek als uib2/
     # uiterm: "Opera leeft" is het criterium, besluit 2026-11-30 vraag 5). De splash kan
-    # Opera niet crashen (reset_board=no), maar een kapotte video mag ook geen hang geven —
+    # Opera niet crashen (reset_board=no), maar een kapotte video mag ook geen hang geven -
     # dat vangt dit oordeel: mount weg of Opera dood = ongezond.
     t=$T_ARG; case "$t" in ''|*[!0-9]*) upg; t=$_UP ;; esac
     [ "$t" -ge "$HEALTHY_AT" ] || { mlog "health: t=$t < $HEALTHY_AT -> rc3"; exit 3; }
@@ -185,14 +185,14 @@ health)
     ;;
 fingerprint)
     # fp identificeert de payload-set, in GELDIG state-formaat: waarden mogen alleen
-    # [a-z0-9._+:-] zijn (g_read_state) — hoofdletters/';' in de fp maakten hoofd én .bak
+    # [a-z0-9._+:-] zijn (g_read_state) - hoofdletters/';' in de fp maakten hoofd en .bak
     # onleesbaar -> verse state (state-verlies, 32-state-verlies.txt). Daarom:
     # splash:<md5-8 van TranLogo>:<md5-8 van ExitLogo> (kleine letters, geen ';', <= 64 tekens).
-    # 2026-12-04: GEEN md5 van de ivf (1,2 MB) — ook niet in fingerprint: de boot roept
+    # 2026-12-04: GEEN md5 van de ivf (1,2 MB) - ook niet in fingerprint: de boot roept
     # fingerprint aan met het 1 s mount-budget en een ivf-md5 loopt daar tegenaan (rc2,
     # 30-boot-splash8a.txt). Net als uib2 (PROOF = klein bestand): hier is de goedkopere
     # vingerafdruk de bestandsgrootte (stat, 0 zware forks) per gemount ivf:
-    # splash:<grootte-tran>:<grootte-exit> — identificeert de payload even goed (de payload-set
+    # splash:<grootte-tran>:<grootte-exit> - identificeert de payload even goed (de payload-set
     # is per bestandgrootte uniek; een verkeerde bind wijkt in grootte af, zie verify).
     _fp=
     for pair in $IVFS; do

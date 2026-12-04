@@ -25,12 +25,12 @@ for s in apply_inject.sh revert_inject.sh kopie_gelijk.sh kopie_vers.sh aa_wacht
   cp "$ROOT/tools/$s" $R/data_persist/oemplus-test/injectv15/
 done
 # M3 (eindreview): gui-early-patchbestand INSIDE de chroot (heredoc was gequote -> $ROOT was leeg,
-# waardoor het A10-blok vacuüm testte). Assert md5 a9cdde3e... zodat de opzet niet stil kan falen.
+# waardoor het A10-blok vacuum testte). Assert md5 a9cdde3e... zodat de opzet niet stil kan falen.
 mkdir -p $R/ge
 cp "$ROOT/../gui-early-v74/systemApp.js.patched" $R/ge/systemApp.js.patched
-# M3-fix (hercontrole): sm.conf/autorun/cpugauge-dummy's moeten VÓÓR J0 en BUITEN de gequote heredoc
-# (anders schrijft t.sh ná J0 in /jci/sm -> 2x "/jci onaangeroerd" FAIL). Het testscript mag zelf niet
-# in /jci schrijven ná J0; de dummy's staan er vóór J0, dus J0 neemt ze mee.
+# M3-fix (hercontrole): sm.conf/autorun/cpugauge-dummy's moeten VOOR J0 en BUITEN de gequote heredoc
+# (anders schrijft t.sh na J0 in /jci/sm -> 2x "/jci onaangeroerd" FAIL). Het testscript mag zelf niet
+# in /jci schrijven na J0; de dummy's staan er voor J0, dus J0 neemt ze mee.
 mkdir -p $R/jci/sm $R/data_persist/dev/bin $R/data/integration
 touch $R/data/integration/cpugauge_off_flag
 printf 'x' > $R/jci/sm/sm.conf
@@ -72,7 +72,7 @@ cp /jci/gui/apps/system/js/systemApp.js /tmp/sa-stock.js
 mount --bind /ge/systemApp.js.patched /jci/gui/apps/system/js/systemApp.js
 [ "$(md5sum /jci/gui/apps/system/js/systemApp.js | cut -d' ' -f1)" = "a9cdde3ecde4647183d1e4d6575978a7" ]; ok $? "M3/S1 setup: file-bind-mount actief, /jci/gui systemApp.js = a9cd (echte gui-early-stiuatie)"
 grep -q ' /jci/gui ' /proc/mounts; [ $? = 1 ]; ok $? "M3/S1: file-mount matcht NIET ' /jci/gui ' (pas op: pas matcht wel, zie stapel)"
-# sm.conf/autorun/cpugauge-dummy's staan er vóór J0 (buiten deze heredoc); stap0 mag ze AFWIJKING geven
+# sm.conf/autorun/cpugauge-dummy's staan er voor J0 (buiten deze heredoc); stap0 mag ze AFWIJKING geven
 ash $I/stap0_v74.sh 0 > /tmp/s0.log 2>&1; RC0=$?
 grep -q 'gui-early patch' /tmp/s0.log; G0=$?
 # faalt stap0 alleen om de chroot-dummy's (sm.conf/autorun/mounts), niet om systemApp? -> dan OK

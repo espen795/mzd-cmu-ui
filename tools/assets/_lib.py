@@ -2,7 +2,7 @@
 """_lib.py -- gedeelde helpers voor de B2Sub-asset-generatoren (P0..P4) in ui-oemplus-inject-v1.3/tools/assets/.
 
 Gesplitst uit ui-mockup-v1.0/submenus/tools/make_assets.py (BOUWPLAN.md P0): canvas/red_bar/band/key-helpers en de
-kleuren uit DESIGN-SYSTEEM.md §2. Elk pakket pN_*.py importeert dit bestand NIET via package, maar voegt de eigen map
+kleuren uit DESIGN-SYSTEEM.md S.2. Elk pakket pN_*.py importeert dit bestand NIET via package, maar voegt de eigen map
 aan sys.path (of draait vanaf deze dir), en schrijft naar ../common/oemplusb2/images/ (op de CMU:
 jci/gui/common/oemplusb2/images/; de CSS in ../css/ gebruikt url(../images/X.png)).
 
@@ -18,7 +18,7 @@ OUT = os.path.normpath(os.path.join(HERE, "..", "..", "overlay-src", "common", "
 os.makedirs(OUT, exist_ok=True)
 SS = 4  # supersample
 
-# DESIGN-SYSTEEM.md §2
+# DESIGN-SYSTEEM.md S.2
 RED = (200, 16, 46)        # accent Soul Red #C8102E
 WHITE = (255, 255, 255)    # text-focus
 LIGHT = (232, 234, 238)    # primary-outline #E8EAEE

@@ -1,20 +1,20 @@
 #!/bin/sh
-# guard-install.sh — installeer/upgrade de modulaire boot-guard v2 OP DE CMU (via SSH).
+# guard-install.sh - installeer/upgrade de modulaire boot-guard v2 OP DE CMU (via SSH).
 # Schrijft NOOIT naar de rootfs: de bestaande hook in usb_drivers.sh blijft byte-identiek.
 # Stappen (S1 uit het ontwerp):
 #   1. staging naar /data_persist/oemplus/guard.stage/ + manifest-controle (md5sum -c GUARD.md5)
 #   2. atomaire placing per bestand (cp -> .aanew -> md5 -> mv)
-#   3. shim: NIET automatisch activeren — aparte gate van the owner. Deze install plaatst alleen
+#   3. shim: NIET automatisch activeren - aparte gate van the owner. Deze install plaatst alleen
 #      de guard-map. De shim (shim/gui-early.sh) plaatst de operator handmatig op het
 #      gui-early-pad (AA-kit blijft leidend via aa-early.sh):
 #        cp $G/shim/gui-early.sh /data_persist/dev/gui/gui-early.sh.new
 #        mv /data_persist/dev/gui/gui-early.sh /data_persist/dev/gui/gui-early.sh.stock
 #        mv /data_persist/dev/gui/gui-early.sh.new /data_persist/dev/gui/gui-early.sh
 #   4. state initialiseren als die nog niet bestaat (alle modules off)
-#  M5 (review 2026-12-01): bij herinstallatie/upgrade blijven guard.state + .bak + log/ BEHOUDEN —
-#  state/ en log/ worden vóór de mv naar .old uit de oude map in de stage gezet.
+#  M5 (review 2026-12-01): bij herinstallatie/upgrade blijven guard.state + .bak + log/ BEHOUDEN -
+#  state/ en log/ worden voor de mv naar .old uit de oude map in de stage gezet.
 #  Alleen bij expliciete `--reset` wordt state gewist (alles off).
-#  Ronde 1 (besluit 2026-12-02): schaduwmodus verwijderd — AA blijft op kit 3.1, de guard
+#  Ronde 1 (besluit 2026-12-02): schaduwmodus verwijderd - AA blijft op kit 3.1, de guard
 #  wordt gestart via de bestaande gui-early-regel in kit-aa-early.sh (r.65).
 # Gebruik: sh guard-install.sh [--reset] <stage-dir>   (stage-dir bevat cmu/ van deze repo)
 G=/data_persist/oemplus/guard
@@ -52,7 +52,7 @@ for d in "$STG"/modules/*/; do
     ( cd "$d" && md5sum -c MANIFEST.md5 >/dev/null 2>&1 ) || { echo "module $d MANIFEST faalt"; rm -rf "$STG"; exit 1; }
 done
 # RONDE 2c (BLOCKER uib2-payload, besluit 2026-12-03): tree-modules (payload/overlay, bv. uib2)
-# krijgen hun VOLLEDIGE gui-kopie NIET mee in de staging — die wordt OP DE CMU opgebouwd ná
+# krijgen hun VOLLEDIGE gui-kopie NIET mee in de staging - die wordt OP DE CMU opgebouwd na
 # het plaatsen (uit de stock /jci/gui + overlay), zie onderaan. Oude gui-kopie bij upgrade
 # meenemen zodat arm niet opnieuw hoeft te bouwen als die nog geldig is.
 for d in "$STG"/modules/*/; do
@@ -87,7 +87,7 @@ if [ ! -f "$G/state/guard.state" ]; then
     for d in "$G"/modules/*/; do
         [ -d "$d" ] || continue
         # RONDE 2 fix (B1): geen awk-toewijzing (`$1="name"` is in bb1.19-awk een
-        # toewijzing, geen vergelijking) — read-lus, 0 forks, vergelijkt echt.
+        # toewijzing, geen vergelijking) - read-lus, 0 forks, vergelijkt echt.
         mod=
         while IFS='=' read -r k v || [ -n "$k" ]; do
             [ "$k" = name ] && { mod=$v; break; }
@@ -101,21 +101,21 @@ if [ ! -f "$G/state/guard.state" ]; then
     echo "end=$n" >> "$tmp"
     mv "$tmp" "$G/state/guard.state" 2>/dev/null && sync
 fi
-# GUARD.md5 verifiëren na placing
-( cd "$G" && md5sum -c GUARD.md5 >/dev/null 2>&1 ) && echo "guard v2 geïnstalleerd in $G (oude map: $G.old)" || echo "LET OP: GUARD.md5 na placing niet OK"
-echo "state: $( [ -f "$G/state/guard.state" ] && echo 'behouden/geïnitialiseerd' || echo 'GEEN' )$( [ "$RESET" = 1 ] && echo ' (--reset: gewist)' )"
+# GUARD.md5 verifieren na placing
+( cd "$G" && md5sum -c GUARD.md5 >/dev/null 2>&1 ) && echo "guard v2 geinstalleerd in $G (oude map: $G.old)" || echo "LET OP: GUARD.md5 na placing niet OK"
+echo "state: $( [ -f "$G/state/guard.state" ] && echo 'behouden/geinitialiseerd' || echo 'GEEN' )$( [ "$RESET" = 1 ] && echo ' (--reset: gewist)' )"
 
 # ---- S2 (ronde 1, besluit 2026-12-02): VERWIJDERD ----------------------------------------
-# Schaduwmodus vervalt (Fable §3.4 + owner decision: AA blijft op kit 3.1, guard alleen UI,
+# Schaduwmodus vervalt (Fable S.3.4 + owner decision: AA blijft op kit 3.1, guard alleen UI,
 # gestart via de bestaande gui-early-regel in kit-aa-early.sh r.65). Er wordt NIETS meer in
 # aa-early.sh ingevoegd. Uninstall --shadow-off is navenant een no-op (zie guard-uninstall.sh).
 
 echo "Volgende stap (aparte gate): shim op het gui-early-pad plaatsen, bv:"
 echo "  cp $G/shim/gui-early.sh /data_persist/dev/gui/gui-early.sh.new && mv /data_persist/dev/gui/gui-early.sh /data_persist/dev/gui/gui-early.sh.stock && mv /data_persist/dev/gui/gui-early.sh.new /data_persist/dev/gui/gui-early.sh"
 
-# ---- RONDE 2c: tree-modules — volledige gui-kopie OP DE CMU opbouwen (NOOIT tijdens boot) ---
+# ---- RONDE 2c: tree-modules - volledige gui-kopie OP DE CMU opbouwen (NOOIT tijdens boot) ---
 # Voor elke module met payload/overlay (uib2): cp -a /jci/gui -> $G/modules/<m>/gui, overlay
-# erover, kopie verifiëren (== stock + overlay) en MANIFEST-GUI.md5 schrijven. Bij falen:
+# erover, kopie verifieren (== stock + overlay) en MANIFEST-GUI.md5 schrijven. Bij falen:
 # module blijft geinstalleerd maar arm weigert (guard-status.sh arm controleert de kopie).
 G_JCI=${G_JCI:-/jci}
 G_TMP=${G_TMP:-/tmp/oemplus/guard}
@@ -129,10 +129,10 @@ for _td in "$G"/modules/*/; do
     [ -d "$_td/payload/overlay" ] || continue
     _tm=${_td##*/}
     if [ -f "$_td/MANIFEST-GUI.md5" ] && g_check_uib2_tree "$_td"; then
-        echo "tree-module $_tm: bestaande gui-kopie geldig (MANIFEST-GUI.md5) — behouden"
+        echo "tree-module $_tm: bestaande gui-kopie geldig (MANIFEST-GUI.md5) - behouden"
     elif g_build_uib2_tree "$_td"; then
         echo "tree-module $_tm: gui-kopie opgebouwd uit $G_JCI/gui + overlay (MANIFEST-GUI.md5 geschreven)"
     else
-        echo "LET OP: tree-module $_tm gui-kopie NIET opgebouwd — arm $_tm wordt geweigerd tot handmatig herstel"
+        echo "LET OP: tree-module $_tm gui-kopie NIET opgebouwd - arm $_tm wordt geweigerd tot handmatig herstel"
     fi
 done

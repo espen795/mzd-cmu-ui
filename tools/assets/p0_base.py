@@ -14,7 +14,7 @@ from _lib import OUT, SS, GREY, WHITE, canvas, done, red_bar, hfade_line
 
 
 def bg():
-    """B2SubBg.png 800x480: radiaal donker #030405 -> #15181d (DESIGN-SYSTEEM §2 bg)."""
+    """B2SubBg.png 800x480: radiaal donker #030405 -> #15181d (DESIGN-SYSTEEM S.2 bg)."""
     w, h = 800, 480
     im = Image.new("RGB", (w, h), (3, 4, 5))
     px = im.load()
@@ -58,7 +58,7 @@ def icon_home(name="B2IcnSbHome.png", col=GREY):
 
 
 def leftbtn(kind, state):
-    """LeftBtn PNG 94x416 (hitbox ongewijzigd, zie DESIGN-SYSTEEM §1): chevron op (31,272), state-kleur.
+    """LeftBtn PNG 94x416 (hitbox ongewijzigd, zie DESIGN-SYSTEEM S.1): chevron op (31,272), state-kleur.
 
     kind: "Back" (pijl links) of "FldrUp" (map-omhoog); state: En/Focus/Hit/Ds.
     Focus = wit + Soul-Red bar; Hit = feller vlak; Ds = gedimd.

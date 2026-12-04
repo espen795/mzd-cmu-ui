@@ -29,7 +29,7 @@ JS_RULES, CSS_RULES, strip_js, acorn_parse = ns["JS_RULES"], ns["CSS_RULES"], ns
 
 errors, notes = [], []
 MARK = ("OEMPLUS-INJECT", "OEMPLUS-B2")
-# Fable-B (2026-12-03): in de uib2-kopie заменен bestanden:
+# Fable-B (2026-12-03): in de uib2-kopie ??????? bestanden:
 #  - apps/system/controls/MainMenu/js/MainMenuCtrl.js = gegenereerd (origineel v74 + B2 + selector), marker OEMPLUS-B2
 #  - apps/system/js/systemApp.js = gui-early-patch + statische _oemplusB2Note + 4 aanroepen + autostart (zie onder)
 #  - apps/system/controls/MainMenu/css/MainMenuCtrl-orig.css = zuivere kopie van het v74-origineel (md5-check)
@@ -90,7 +90,7 @@ for f in jsfiles:
             _pre = _raw[:_i] if _i >= 0 else _raw
             import hashlib as _h
             # Fable-B (2026-12-03): na de gui-early-patch volgen statische B2-toevoegingen
-            # (_oemplusB2Note invoegen vóór _StatusPhoneCallMsgHandler + 4 aanroepen + autostart-blok).
+            # (_oemplusB2Note invoegen voor _StatusPhoneCallMsgHandler + 4 aanroepen + autostart-blok).
             # De gui-early-patch moet als PREFIX in het bestand zitten (md5 a9cdde3e... van de eerste
             # len(gui-early) bytes), niet tot aan de B2-marker.
             # Fable-B: de gui-early-patch moet IN het bestand zitten als blok (de invoeging van
@@ -100,7 +100,7 @@ for f in jsfiles:
             _ge_ref = open(os.path.join(MZD, "gui-early-v74", "systemApp.js.patched"), "rb").read()
             _anchor = b"systemApp.prototype._StatusPhoneCallMsgHandler"
             _gj = _ge_ref.find(_anchor)
-            _insert_at = _ge_ref[:_gj].rstrip(b"\r\n")   # gui-early tot net vóór de invoeg-plaats
+            _insert_at = _ge_ref[:_gj].rstrip(b"\r\n")   # gui-early tot net voor de invoeg-plaats
             _ok = _raw.startswith(_insert_at) and _raw[len(_insert_at):].find(_anchor) >= 0
             if not _ok:
                 errors.append("%s: gui-early-patch (a9cdde3e...) niet als basis blok aanwezig (Fable-B invoeging)" % rel)

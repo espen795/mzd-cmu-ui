@@ -35,7 +35,7 @@ import hlib
 # Chromium niet. KeyboardCtrl._cssRefresh (r.4950) leest divElt.currentStyle.left -> in Chromium gooit
 # dat, waardoor de Keyboard-template-wissel in het harnas blijft hangen. Shim naar getComputedStyle zodat
 # de Keyboard-schermen in het harnas WEL laden en echt gecheckt worden. De shim gaat in hlib.SHIM zodat
-# add_init_script hem vóór de eerste navigatie (page.goto in Harness.start) meekrijgt.
+# add_init_script hem voor de eerste navigatie (page.goto in Harness.start) meekrijgt.
 hlib.SHIM += ("\nObject.defineProperty(Element.prototype, 'currentStyle', { configurable: true,"
               " get: function(){ return getComputedStyle(this); } });\n")
 from hlib import Harness
@@ -69,7 +69,7 @@ class MountHarness(Harness):
         self.requests.append((self.phase, path))
         return Harness._serve(self, route)
     def start(self):
-        # currentStyle-shim zit in hlib.SHIM (zie boven) en wordt vóór de eerste navigatie gezet,
+        # currentStyle-shim zit in hlib.SHIM (zie boven) en wordt voor de eerste navigatie gezet,
         # zodat KeyboardCtrl._cssRefresh (r.4950) in Chromium werkt en de Keyboard-schermen laden.
         return Harness.start(self)
 
@@ -428,10 +428,10 @@ def main():
           lay_ok, {"switch": switched, "naar": lay2, "maat": btnrect, "bg": btnbg})
     shot(h, "p4-keyboard-sugg2.png")
 
-    # ================= H9 protected — SYNCHROON (R-cmu F1/V1) =================
+    # ================= H9 protected - SYNCHROON (R-cmu F1/V1) =================
     # De klasse moet eraf zijn op het moment van template-constructie / transitie-einde, niet pas na een wachttijd.
     # Daarom wrappen we hier (buitenom de inject-wrappers) instantiateTemplate + _transitionChange en registreren
-    # we de klasse exact op dat moment. Test vanuit een B2-submenu (fmradio/NowPlaying) én vanuit B2-home.
+    # we de klasse exact op dat moment. Test vanuit een B2-submenu (fmradio/NowPlaying) en vanuit B2-home.
     def h9_synchroon(h, p, van_label, naar_uia, naar_ctxt):
         # BELANGRIJK: save/restore de HUIDIGE instance-functies (de inject-wrappers!), niet de prototype-
         # functies -- anders veeg je de OemplusInject-wrapper weg en meet je thereafter het vangnet i.p.v. de hook.
@@ -473,7 +473,7 @@ def main():
           st["app"] == "backupparking" and st["subCls"] is False and len(inst) >= 1 and
           all(e[2] is False for e in inst) and all(e[3] is False for e in trans),
           {"events": evs})
-    # (c) ook warnguide + mobile911 (Opera-surface, wél zichtbaar) vanuit een B2-submenu
+    # (c) ook warnguide + mobile911 (Opera-surface, wel zichtbaar) vanuit een B2-submenu
     goto(h, "fmradio", "NowPlaying", 2600)
     evs = h9_synchroon(h, p, "submenu", "warnguide", "WarningList")
     inst = [e for e in evs if e[0] == "inst" and len(e) > 2]
@@ -497,7 +497,7 @@ def main():
     after = [r for ph, r in h.requests[n_boot:]]
     tmpl_loaded = [r for r in after if any(t in r for t in ("NowPlaying4Tmplt", "DialPad2Tmplt", "KeyboardTmplt", "Ump3Ctrl", "NowPlaying4Ctrl", "DialPad2Ctrl", "KeyboardCtrl"))]
     b2sub40 = [r for ph, r in h.requests if "B2Sub-40" in r]
-    check("H3: B2Sub-40 geladen vóór alle P4-template/control-CSS (prefix wint van late lazy-CSS)",
+    check("H3: B2Sub-40 geladen voor alle P4-template/control-CSS (prefix wint van late lazy-CSS)",
           len(b2sub40) >= 1 and len(tmpl_loaded) >= 5, {"b2sub40": b2sub40, "nTmpl": len(tmpl_loaded)})
     goto(h, "fmradio", "NowPlaying", 3000)
     bg = h.ev("(function(){ var el = document.querySelector('.NowPlaying4Ctrl'); return el ? getComputedStyle(el).backgroundImage : 'GEEN-EL'; })()")

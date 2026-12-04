@@ -314,18 +314,18 @@ TPMS_JS = """() => { var wg = framework._appInstances && framework._appInstances
 # ------------------------------------------------------------------ v1.4-r2: BORD-BOUW uit het manifest
 # Elke tegel claimt een scherm + staat; de claim wordt getoetst tegen de ECHTE staat bij de opname (manifest).
 BORD_TILES = [
-    ("ControlStatus · GEREED (alles klaar)", "p5-status-gereed.png", {"ctxt": "ControlStatus", "panel": False, "mode": "Status", "pil": "GEREED"}),
-    ("ControlStatus · NIET GEREED (accu + airco)", "p5-niet-gereed.png", {"ctxt": "ControlStatus", "panel": False, "mode": "Status", "pil": "NIET GEREED"}),
-    ("ControlStatus · TIME motor uit 42s / tot. 15m", "p5-time.png", {"ctxt": "ControlStatus", "panel": False, "mode": "Time"}),
-    ("ControlStatus · ERROR i-stop niet actief", "p5-error.png", {"ctxt": "ControlStatus", "panel": False, "mode": "Error"}),
-    ("ControlStatus · TPMS laag (Druk laag)", "p5-tpms-laag.png", {"ctxt": "ControlStatus", "panel": False, "mode": "Status", "tpms": "low"}),
-    ("ControlStatus · TPMS storing", "p5-tpms-storing.png", {"ctxt": "ControlStatus", "panel": False, "mode": "Status", "tpms": "fault"}),
-    ("ControlStatus · TPMS ok", "p5-tpms-ok.png", {"ctxt": "ControlStatus", "panel": False, "mode": "Status", "tpms": "ok"}),
-    ("ControlStatus · UMP open (KPI blijft rij 1)", "p5-controlstatus-ump-b2.png", {"ctxt": "ControlStatus", "panel": False, "ump": True}),
-    ("ControlStatus · OEM+ proefmenu open (geen lek)", "p5-controlstatus-aan.png", {"ctxt": "ControlStatus", "panel": True}),
-    ("FuelConsumption · staven rood (huidig helder)", "p5-fuel.png", {"ctxt": "FuelConsumption", "panel": False}),
-    ("Effectiveness · B2-kaarten, bomen eco-groen", "p5-effect-b2.png", {"ctxt": "Effectiveness", "panel": False}),
-    ("EnergyFlow · B2 (proefmenu dicht)", "p5-energyflow-b2.png", {"ctxt": "EnergyFlow", "panel": False}),
+    ("ControlStatus - GEREED (alles klaar)", "p5-status-gereed.png", {"ctxt": "ControlStatus", "panel": False, "mode": "Status", "pil": "GEREED"}),
+    ("ControlStatus - NIET GEREED (accu + airco)", "p5-niet-gereed.png", {"ctxt": "ControlStatus", "panel": False, "mode": "Status", "pil": "NIET GEREED"}),
+    ("ControlStatus - TIME motor uit 42s / tot. 15m", "p5-time.png", {"ctxt": "ControlStatus", "panel": False, "mode": "Time"}),
+    ("ControlStatus - ERROR i-stop niet actief", "p5-error.png", {"ctxt": "ControlStatus", "panel": False, "mode": "Error"}),
+    ("ControlStatus - TPMS laag (Druk laag)", "p5-tpms-laag.png", {"ctxt": "ControlStatus", "panel": False, "mode": "Status", "tpms": "low"}),
+    ("ControlStatus - TPMS storing", "p5-tpms-storing.png", {"ctxt": "ControlStatus", "panel": False, "mode": "Status", "tpms": "fault"}),
+    ("ControlStatus - TPMS ok", "p5-tpms-ok.png", {"ctxt": "ControlStatus", "panel": False, "mode": "Status", "tpms": "ok"}),
+    ("ControlStatus - UMP open (KPI blijft rij 1)", "p5-controlstatus-ump-b2.png", {"ctxt": "ControlStatus", "panel": False, "ump": True}),
+    ("ControlStatus - OEM+ proefmenu open (geen lek)", "p5-controlstatus-aan.png", {"ctxt": "ControlStatus", "panel": True}),
+    ("FuelConsumption - staven rood (huidig helder)", "p5-fuel.png", {"ctxt": "FuelConsumption", "panel": False}),
+    ("Effectiveness - B2-kaarten, bomen eco-groen", "p5-effect-b2.png", {"ctxt": "Effectiveness", "panel": False}),
+    ("EnergyFlow - B2 (proefmenu dicht)", "p5-energyflow-b2.png", {"ctxt": "EnergyFlow", "panel": False}),
 ]
 
 def bord(results_ref):
@@ -368,8 +368,8 @@ def bord(results_ref):
     B = _PILImage.new("RGB", (W, H), (16, 18, 22))
     d = ImageDraw.Draw(B)
     nok = sum(1 for r in results_ref if r["ok"]); nall = len(results_ref)
-    d.text((gap, 12), "P5-eco optie B — reviewronde 2 (2026-11-27) · inject-v1.5 · run_p5_eco %d/%d PASS" % (nok, nall), font=fT, fill=(240, 242, 245))
-    d.text((gap, 42), "Labels getoetst tegen p5-manifest.json (echte staat bij opname). Time-kaart 328x88 · KPI rij 1 · menu zonder lek · staven rood · Effectiviteit kaarten · TPMS 2 regels",
+    d.text((gap, 12), "P5-eco optie B - reviewronde 2 (2026-11-27) - inject-v1.5 - run_p5_eco %d/%d PASS" % (nok, nall), font=fT, fill=(240, 242, 245))
+    d.text((gap, 42), "Labels getoetst tegen p5-manifest.json (echte staat bij opname). Time-kaart 328x88 - KPI rij 1 - menu zonder lek - staven rood - Effectiviteit kaarten - TPMS 2 regels",
            font=fS, fill=(160, 166, 175))
     for i, (label, f, want) in enumerate(BORD_TILES):
         cx, cy = gap + (i % cols) * (tw + gap), top + (i // cols) * (th + 26 + gap)
@@ -731,7 +731,7 @@ def main():
           "B2EcoIstopEngine_Glow.png" in (bgs["engine"] or "") and "B2EcoIstopBatt.png" in (bgs["batt"] or "")
           and "B2EcoIstopBatt_Glow" not in (bgs["batt"] or "") and "B2EcoIstopAC.png" in (bgs["ac"] or ""), bgs)
     shot(h, "p5-niet-gereed.png", {"label_state": "niet gereed"})
-    set_istop(h, "TRUE", "TRUE", "TRUE", "TRUE")   # TPMS-tegels op een GEREED-scherm (alleen de banden variëren)
+    set_istop(h, "TRUE", "TRUE", "TRUE", "TRUE")   # TPMS-tegels op een GEREED-scherm (alleen de banden varieren)
     p.wait_for_timeout(800)
 
     # ---------- H5t: TPMS (warnguide read-only) ----------
@@ -812,7 +812,7 @@ def main():
     check("H5t TPMS: b2Off -> TPMS-divs weg uit de DOM + wrapper van prototype af",
           tp5["hooked"] is False and len(tp5["divs"]) == 0, tp5)
     check("H6 ControlStatus: b2Off -> TPMS state none, geen B2EcoTpms", tp5["state"] in (None, "none"), tp5)
-    # B2 weer aan, TPMS 다시 ok (cache count 0)
+    # B2 weer aan, TPMS ?? ok (cache count 0)
     h.ev("new Promise(function(res){ OemplusInject.b2On(function(ok){ res(ok); }); })")
     p.wait_for_timeout(900)
     goto(h, "ecoenergy", "ControlStatus", 2400)
@@ -915,9 +915,9 @@ def main():
     # NOOIT, dus ButtonCtrlFocused/Held komen in de auto niet voor; bij focusedClass:null doet
     # _setControllerHighlight classList.add(null) -> klasse "null", en _setClasses slaat null over.
     # De echte toestand: normale state = alleen enabledClass, GEEN gekleurd vlak (transparant).
-    # De fix-CSS (bg transparent + ButtonCtrlFocused/Held-regels) blijft als防御, maar de check test
+    # De fix-CSS (bg transparent + ButtonCtrlFocused/Held-regels) blijft als??, maar de check test
     # de WERKELIJKHEID: normale state transparant + B2EcoUp.png; gesimuleerde focus/hold-klassen
-    # (voor het geval useDebugClasses ooit aan) mogen óók geen rood/geel vlak geven.
+    # (voor het geval useDebugClasses ooit aan) mogen ook geen rood/geel vlak geven.
     m1 = h.ev("() => { var out = [], e = document.querySelector('.EcoEffectCtrl .switchElementBtn'); if (!e) return out; var st = [[], ['ButtonCtrlFocused'], ['ButtonCtrlHeld'], ['switchElementBtnHit']]; for (var i = 0; i < st.length; i++) { e.className = 'switchElementBtn ' + st[i].join(' '); var cs = getComputedStyle(e); out.push({s: st[i].join('+') || 'normaal', bg: cs.backgroundImage.replace(/^.*\\//, ''), bc: cs.backgroundColor}); } e.className = 'switchElementBtn'; return out; }")
     TRANSP = ("rgba(0, 0, 0, 0)", "transparent")
     # echte ButtonCtrl-gedrag checken: wat zet _setControllerHighlight bij focusedClass:null?
@@ -926,7 +926,7 @@ def main():
             and all(m["bc"] in TRANSP for m in m1)
             and m1[1]["bg"].startswith("B2EcoUp_Focus.png") and m1[2]["bg"].startswith("B2EcoUp_Hit.png") and m1[3]["bg"].startswith("B2EcoUp_Hit.png")
             and m1cls and m1cls.get("useDebug") is False and m1cls["props"]["focused"] is None)
-    check("P5 M1 A5: reële ButtonCtrl-toestand (useDebugClasses=false, focusedClass=null -> geen focus-klasse): normale state = B2EcoUp.png + transparant, GEEN rood/geel vlak; gesimuleerde ButtonCtrlFocused/Held/_Hit ook transparant met juiste PNG (fix-CSS als defensie)", m1ok, {"states": m1, "echt": m1cls})
+    check("P5 M1 A5: reele ButtonCtrl-toestand (useDebugClasses=false, focusedClass=null -> geen focus-klasse): normale state = B2EcoUp.png + transparant, GEEN rood/geel vlak; gesimuleerde ButtonCtrlFocused/Held/_Hit ook transparant met juiste PNG (fix-CSS als defensie)", m1ok, {"states": m1, "echt": m1cls})
     goto(h, "ecoenergy", "FuelConsumption", 2400)
     hide_panel(h)
     eco_data(h, "ISTOP")

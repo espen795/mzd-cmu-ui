@@ -1,7 +1,7 @@
 #!/bin/sh
-# mod.sh — module uiterm (Terminal-item in Applicaties, gui-early v2 gedrag).
+# mod.sh - module uiterm (Terminal-item in Applicaties, gui-early v2 gedrag).
 # Gedrag overgenomen uit ../gui-early-v74/gui-early.sh (2026-11-27):
-#   bind-mount van de gepatchte systemApp.js (a9cdde3e…) over /jci/gui/apps/system/js/systemApp.js
+#   bind-mount van de gepatchte systemApp.js (a9cdde3e...) over /jci/gui/apps/system/js/systemApp.js
 #   + inetd op 127.0.0.1:9997 (na ~20 s, als mzd-inetd.conf er is en inetd niet draait).
 # RAM-only; reboot = weg. Faalt altijd open (stock bij elke twijfel).
 # Paden als variabele zodat het bb119-harnas ze kan omleiden.
@@ -112,7 +112,7 @@ fingerprint)
 start_inetd)
     # losgekoppelde inetd-trigger (zoals gui-early v2: na ~20 s)
     [ -f "$INETD_CONF" ] || exit 0
-    # RONDE 2 fix (B2): zoek op de CONF in de cmdline, niet alleen op de procesnaam —
+    # RONDE 2 fix (B2): zoek op de CONF in de cmdline, niet alleen op de procesnaam -
     # een systeem-inetd die NIET op 9997 luistert (andere conf) moet hier NIET op
     # matchen (find_pidg zag elke inetd).
     # Uitrol 03-12: GEEN scan van alle /proc/*/cmdline met tr per proces (~150 forks onder nice 19

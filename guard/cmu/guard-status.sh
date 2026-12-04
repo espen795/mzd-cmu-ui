@@ -1,5 +1,5 @@
 #!/bin/sh
-# guard-status.sh — status | verify [mod|all] | arm <mod> [once|count N|auto] | disarm <mod|all> | rearm <mod> | log | boots
+# guard-status.sh - status | verify [mod|all] | arm <mod> [once|count N|auto] | disarm <mod|all> | rearm <mod> | log | boots
 # Draait OP DE CMU via SSH (mag op een lopend systeem; uptime-toets NIET van toepassing hier).
 # Ronde 1 fix (Fable top-5 #2): rearm-reden gaat door g_sanitize_waarde (geen spaties ->
 # state-schrijf wordt niet meer geweigerd), mislukken geeft exit 1 (was: exit 0), en
@@ -17,7 +17,7 @@ arg=${3:-}
 
 # state laden: hoofd, anders .bak. rc 0 = ok (STATE_SRC=0 hoofd, 1 = uit .bak), rc 1 = ongeldig.
 # Na laden uit .bak wordt het HOOFDBESTAND hersteld (anders faalt elke volgende
-# g_commit_state, omdat die het ongeldige hoofd naar .bak zou kopiëren).
+# g_commit_state, omdat die het ongeldige hoofd naar .bak zou kopieren).
 STATE_SRC=0
 load_state() {
     STATE_SRC=0
@@ -37,7 +37,7 @@ save_state() {
         g_read_state "$G_STATEFILE"
         return 0
     fi
-    # hoofd ongeldig? herstel uit .bak en probeer opnieuw (één keer)
+    # hoofd ongeldig? herstel uit .bak en probeer opnieuw (een keer)
     if ! g_read_state "$G_STATEFILE" 2>/dev/null && g_read_state "$G_STATEBAK" 2>/dev/null; then
         g_write_state 2>/dev/null
         if g_build_state "$tmp" && g_commit_state "$tmp"; then
@@ -52,13 +52,13 @@ save_state() {
 # RONDE 2c: module met payload/overlay = tree-module (uib2): de volledige gui-kopie
 # ($d/gui) moet paraat zijn; bij arm wordt die ter plekke aufgebaut (alleen hier, NOOIT boot).
 is_tree_mod() { [ -d "$(g_mod_dir "$1")/payload/overlay" ]; }
-ensure_tree() {  # $1=mod — als tree-module: kopie opbouwen als die ontbreekt/faalt; rc 0 = paraat
+ensure_tree() {  # $1=mod - als tree-module: kopie opbouwen als die ontbreekt/faalt; rc 0 = paraat
     d=$(g_mod_dir "$1")
     [ -n "$d" ] || return 1
     [ -d "$d/payload/overlay" ] || return 0   # geen tree-module -> niets te doen
     if g_check_uib2_tree "$d"; then echo "$1: gui-kopie al paraat"; return 0; fi
     echo "$1: gui-kopie (her)opbouwen uit $G_JCI/gui + overlay ..."
-    # RONDE 2c: bij een gefaalde build de (incomplete) kopie opruimen — anders zou een
+    # RONDE 2c: bij een gefaalde build de (incomplete) kopie opruimen - anders zou een
     # volgende check een halve boom als "paraats" kunnen zien.
     g_build_uib2_tree "$d" || { rm -rf "$d/gui" "$d/MANIFEST-GUI.md5" 2>/dev/null; return 1; }
     g_check_uib2_tree "$d" || { rm -rf "$d/gui" "$d/MANIFEST-GUI.md5" 2>/dev/null; return 1; }
@@ -81,7 +81,7 @@ verify_mod() {
             return 0
         fi
         g_log "verify: $1 FAALT (gui-kopie ontbreekt/incompleet)"
-        echo "$1: FAALT (gui-kopie ontbreekt of MANIFEST-GUI.md5 wijkt af — bouw opnieuw via arm)"
+        echo "$1: FAALT (gui-kopie ontbreekt of MANIFEST-GUI.md5 wijkt af - bouw opnieuw via arm)"
         return 1
     fi
     g_log "verify: $1 OK (MANIFEST.md5 klopt)"
@@ -135,13 +135,13 @@ arm)
     [ -n "$mod" ] || { echo "gebruik: arm <mod> [once|count N|auto]"; exit 1; }
     d=$(g_mod_dir "$mod")
     [ -n "$d" ] || { echo "module '$mod' bestaat niet"; exit 1; }
-    # RONDE 2b: integriteit vóór het wapenen (enige boot-onafhankelijke moment naast install)
+    # RONDE 2b: integriteit voor het wapenen (enige boot-onafhankelijke moment naast install)
     if ! g_check_manifest "$d"; then
         g_log "arm geweigerd: $mod MANIFEST.md5 faalt"
         echo "arm geweigerd: $mod MANIFEST.md5 faalt (herstel het bestand, bv. via herinstallatie)"; exit 1
     fi
     # RONDE 2c (BLOCKER uib2-payload): tree-module -> volledige gui-kopie opbouwen/controleren
-    # VÓÓR het wapenen (alleen hier + install; NOOIT tijdens boot). Bij falen: arm geweigerd,
+    # VOOR het wapenen (alleen hier + install; NOOIT tijdens boot). Bij falen: arm geweigerd,
     # state onaangeroerd (mode blijft off).
     if ! ensure_tree "$mod"; then
         g_log "arm geweigerd: $mod gui-kopie niet paraat"

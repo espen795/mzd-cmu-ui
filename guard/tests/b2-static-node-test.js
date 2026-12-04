@@ -5,13 +5,13 @@
 //
 // Scenario's:
 //   a) normaal: B2, registerCtrlLoaded 1x, CSS-link = MainMenuCtrl.css, body.OemplusB2Home
-//   b) B2-constructor gooit VROEG (createStructure, vóór body.addEventListener): origineel op dezelfde
+//   b) B2-constructor gooit VROEG (createStructure, voor body.addEventListener): origineel op dezelfde
 //      plek, parentDiv schoon, vlag gezet, CSS -> -orig.css
-//   b2) B2-constructor gooit LAAT (_setFocus, ná body.addEventListener) [T3]: body-luisteraars opgeruimd,
+//   b2) B2-constructor gooit LAAT (_setFocus, na body.addEventListener) [T3]: body-luisteraars opgeruimd,
 //       addEventListener hersteld via prototype-pad (hasOwnProperty false, geen stapeling) [B4]
 //   b3) idem maar body heeft addEventListener als EIGEN property: herstel naar de originele eigen functie [B4]
 //   c) vlag vooraf gezet: origineel, geen B2-code, CSS -> -orig.css
-//   d) bewaakte B2-methode gooit (gesaboteerd VÓÓR newHome, prototype) [T2]: geen exceptie naar buiten,
+//   d) bewaakte B2-methode gooit (gesaboteerd VOOR newHome, prototype) [T2]: geen exceptie naar buiten,
 //      vlag gezet, CSS blijft MainMenuCtrl.css (B3: levende B2-home houdt B2-CSS), body-klasse blijft;
 //      volgende Home origineel + CSS -> -orig.css
 //   e) vlag gewist ("B2 aan" na terugval): volgende Home B2, CSS terug naar MainMenuCtrl.css
@@ -206,7 +206,7 @@ function newHome(ctx) {
   ok("a addEventListener is de prototype-methode", ctx.body.addEventListener === ctx.body.__proto.addEventListener);
 }
 
-// ---------- b) B2-constructor gooit VROEG (createStructure, vóór body.addEventListener) ----------
+// ---------- b) B2-constructor gooit VROEG (createStructure, voor body.addEventListener) ----------
 {
   const ctx = makeContext();
   loadMerged(ctx);
@@ -225,7 +225,7 @@ function newHome(ctx) {
   ok("b volgende Home houdt -orig.css", isOrigCss(ctx), href(ctx));
 }
 
-// ---------- b2) B2-constructor gooit LAAT (_setFocus, ná body.addEventListener) [T3+B4 prototype-pad] ----------
+// ---------- b2) B2-constructor gooit LAAT (_setFocus, na body.addEventListener) [T3+B4 prototype-pad] ----------
 {
   // referentie: hoeveel body-luisteraars voegt een SCHONE originele Home toe?
   const ref = makeContext();
@@ -279,7 +279,7 @@ function newHome(ctx) {
   ok("c CSS-link -> -orig.css bij origineel Home (B2)", isOrigCss(ctx), href(ctx));
 }
 
-// ---------- d) bewaakte B2-methode gooit (gesaboteerd VÓÓR newHome) [T2 + B3] ----------
+// ---------- d) bewaakte B2-methode gooit (gesaboteerd VOOR newHome) [T2 + B3] ----------
 {
   const ctx = makeContext();
   loadMerged(ctx);
@@ -451,7 +451,7 @@ function newHome(ctx) {
       const swapItems = () => sys._masterApplicationDataList.items.filter((it) => it.appData && it.appData.appName === "oemplusuiswap");
       ok("j swapHook: item toegevoegd aan _masterApplicationDataList", swapItems().length === 1, "items=" + sys._masterApplicationDataList.items.map((i) => i.appData.appName).join(","));
       ok("j swapHook: appName in _applicationsCtxtWiseAppNames.Applications", sys._applicationsCtxtWiseAppNames.Applications.indexOf("oemplusuiswap") !== -1);
-      // v2.2 fixronde B2: apply() draait swapHook() VÓÓR termHook()/ritHook(); swapHook wrappt zich over een
+      // v2.2 fixronde B2: apply() draait swapHook() VOOR termHook()/ritHook(); swapHook wrappt zich over een
       // evt. bestaande oemplus-laag heen (swapMakeWrapper), termHook slaat over als er al een swap-wrapper
       // zit, ritHook wrappt zich boven swap/term. Keten in deze mock: orig <- swap <- rit.
       // De BUITENSTE laag is de rit-wrapper; een swap-select moet DAARDOOR naar de swap-laag eronder. */
@@ -499,7 +499,7 @@ function newHome(ctx) {
       // (List2Ctrl.js r.5567). Bouw een levende List2Ctrl-achtige instantie: dataList uit
       // _buildApplicationsDataList (master + appNames), properties.selectCallback = de ctxtTable-callback
       // (zoals List2Tmplt dat doorgeeft aan de constructor, die hem in this.properties merge-t). Tik = _itemSelect.
-      // LET OP: dit block staat VÓÓR de swapDeinit-simulatie (die item+appName weghaalt); de live-pad checks
+      // LET OP: dit block staat VOOR de swapDeinit-simulatie (die item+appName weghaalt); de live-pad checks
       // gebruiken de nog-intacte lijsten. De "na b2Off"-check herstelt item+appName nadrukkelijk (echt pad).
       {
         const mkList2Ctrl = () => {

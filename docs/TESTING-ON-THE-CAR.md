@@ -10,6 +10,10 @@ ssh -p 2222 cmu@<CMU_IP>
 
 ## 0. Prepare the repo on the host
 
+> Two install routes: the **runtime inject** (sections 1-3 below, RAM-only) and the
+> **permanent guard install** (`guard/docs/ROLLOUT.md` - recommended once the inject is
+> proven; recovery sticks in `guard/docs/RECOVERY.md`).
+
 1. Put your own CMU dumps in place (see `stock/README.md`):
    - `stock/v74/jci/gui/` - a copy of `/jci/gui` from your own v74 CMU
    - `stock/v74/MD5SUMS.cmu` - md5 list made **on the CMU** (see `stock/README.md`)
@@ -21,7 +25,8 @@ ssh -p 2222 cmu@<CMU_IP>
    ```
 
    This patches the 4 ecoenergy templates from `stock/v74/jci/gui`, copies `src/` and `overlay-src/`
-   into `overlay/`, and verifies each stock file against `stock/v74/MD5SUMS.cmu`. It writes
+   into `overlay/`, generates the static B2 MainMenuCtrl.js / MainMenuCtrl.css / systemApp.js,
+   and verifies each stock file against `stock/v74/MD5SUMS.cmu`. It writes
    `overlay/ORIGINAL-MD5.txt`, `overlay/OVERLAY-MD5.txt` and `overlay/SHA256SUMS`.
    Static Presto/ES5 check:
 
@@ -29,7 +34,7 @@ ssh -p 2222 cmu@<CMU_IP>
    python3 tools/check_presto.py
    ```
 
-3. Copy the payload to the CMU (into `/data_persist/oemplus-test/injectv15/`): the scripts
+3. Copy the payload to the CMU (into `/data_persist/oemplus-test/injectv23/`): the scripts
    `tools/{apply_inject,revert_inject,kopie_gelijk,kopie_vers,aa_wacht,mount_inject,terug_inject}.sh`
    plus `overlay/` and a `TOOLS-MD5.txt` (md5 of the scripts themselves, made on the host).
    Also create the test copy of the GUI (on the CMU):
@@ -46,7 +51,7 @@ Chromium with a mock MMUI, and simulates the bind mount by switching the served 
 
 ```
 sh harness/build_root.sh                 # builds harness/root-stock and harness/root-inject
-sh harness/run_all_v15.sh                # runs every v1.5 suite in sequence, summary in harness/run_all_v15.log
+sh harness/run_all_v15.sh                # runs the suites in sequence (v2.x additions: run_a11.py, run_a1a2.py)
 ```
 
 Individual suites (v1.5):
@@ -80,7 +85,7 @@ All scripts run on the CMU and write only under `/data_persist/oemplus-test/`. T
 2. **Apply the overlay to the test copy** (not active yet):
 
    ```
-   sh /data_persist/oemplus-test/injectv15/apply_inject.sh
+   sh /data_persist/oemplus-test/injectv23/apply_inject.sh
    ```
 
    Prechecks: scripts match `TOOLS-MD5.txt`, the test copy is a full-tree md5-exact copy of `/jci/gui`
@@ -91,7 +96,7 @@ All scripts run on the CMU and write only under `/data_persist/oemplus-test/`. T
 4. **Mount**:
 
    ```
-   sh /data_persist/oemplus-test/injectv15/mount_inject.sh camera-ok
+   sh /data_persist/oemplus-test/injectv23/mount_inject.sh camera-ok
    ```
 
    Prechecks include: AA-guard OK, overlay applied, full-tree check, >= 40 MB MemFree and >= 200 MB
@@ -109,7 +114,7 @@ All scripts run on the CMU and write only under `/data_persist/oemplus-test/`. T
 6. **Revert**:
 
    ```
-   sh /data_persist/oemplus-test/injectv15/terug_inject.sh
+   sh /data_persist/oemplus-test/injectv23/terug_inject.sh
    ```
 
    This unmounts `/jci/gui` and reboots the CMU. **Do not drive between mount and reboot** - the patched
@@ -119,7 +124,7 @@ All scripts run on the CMU and write only under `/data_persist/oemplus-test/`. T
 8. After the reboot, wait for `aa_wacht.sh` OK again, then remove the overlay from the test copy:
 
    ```
-   sh /data_persist/oemplus-test/injectv15/revert_inject.sh
+   sh /data_persist/oemplus-test/injectv23/revert_inject.sh
    ```
 
    This restores the 4 original templates (from `/jci/gui` or the backup), deletes the 270 added files and

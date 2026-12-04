@@ -75,7 +75,7 @@ class Layout:
 # ---------------------------------------------------------------- echt embleem (v2)
 class RealLogo:
     """Geometry measured from the real factory emblem (stock/splash/trace.json, see trace_logo.py).
-    Alle coördinaten in schermpixels (800x480), dezelfde plek als in TranLogo.ivf."""
+    Alle coordinaten in schermpixels (800x480), dezelfde plek als in TranLogo.ivf."""
 
     def __init__(self, path=None):
         import json

@@ -1,18 +1,18 @@
 #!/bin/sh
-# guard.sh — modulaire boot-guard v2 (CMU v74, busybox 1.19 ash). Kern.
+# guard.sh - modulaire boot-guard v2 (CMU v74, busybox 1.19 ash). Kern.
 # Boot-fase (voorgrond in de hook via de shim) + watch-fase (losgekoppeld).
 #
 # RONDE 1 (owner decision 2026-12-02, Fable stap 1 + top-5): KERN vereenvoudigd/versneld.
-#  - ÉÉN strikt pad per module: teller (durable, teruggelezen) -> mount -> verify.
-#    mount-grens: uptime <= mount_deadline_s (UI: 20 s, Fable §1 punt 4).
+#  - EEN strikt pad per module: teller (durable, teruggelezen) -> mount -> verify.
+#    mount-grens: uptime <= mount_deadline_s (UI: 20 s, Fable S.1 punt 4).
 #  - WEG: class opera/hooked, asynchrone teller (bump &), vroege stick-probe L1,
 #    schaduwmodus, de twee vaste `sleep 1`.
-#  - Blijft: L2 (stick in systeem-mounts, watch) + L3 (één herstart) + ON-stick.
+#  - Blijft: L2 (stick in systeem-mounts, watch) + L3 (een herstart) + ON-stick.
 #  - Faalt ALTIJD open: elke twijfel = module niet mounten = fabriek. Geen set -e.
 # RONDE 2b (owner decision 2026-12-03, leidend): de boot-fase doet ALLEEN wat per boot nodig is:
-#  a. firmware-sentinel = v74 (één bestand lezen; bij afwijking niets doen),
+#  a. firmware-sentinel = v74 (een bestand lezen; bij afwijking niets doen),
 #  b. USB-vlag/stick-check (OFF/ON),
-#  c. crash-detectie: teller durable ophogen vóór mount, oordeel later in de watch
+#  c. crash-detectie: teller durable ophogen voor mount, oordeel later in de watch
 #     (gezond = Opera leeft), MAXFAIL -> off-auto,
 #  d. mount + controleren dat de mount in /proc/mounts staat.
 #  Integriteit (MANIFEST/md5 van module-bestanden) ALLEEN bij install/arm (guard-install.sh,
@@ -21,7 +21,7 @@
 # Zie the boot-guard v2 design doc (besluit onderaan) en
 # the rollout review doc (Stap 1, Top-5).
 
-# padvariabelen komen uit guard-lib.sh (harnas overschrijft G_* vóór sourcen in tests)
+# padvariabelen komen uit guard-lib.sh (harnas overschrijft G_* voor sourcen in tests)
 . "${G_LIB:-/data_persist/oemplus/guard/guard-lib.sh}"
 
 MODE=${1:-boot}
@@ -45,7 +45,7 @@ done_() {  # fail-open eindpunt boot-fase
     exit 0
 }
 
-# run_mod <naam> <fase> [arg] — module in subproces met tijdslimiet (seconden uit module.conf).
+# run_mod <naam> <fase> [arg] - module in subproces met tijdslimiet (seconden uit module.conf).
 # rc: 0 ok, 1 nee (schoon), 2 fout+niet teruggedraaid (STRIKT geteld), 3 geen oordeel.
 # Budget in HELE seconden (Fable top-5 #4: geen deling naar 1 s; de module heeft eigen
 # grenzen en de watchdog van 12 s is de harde grens). Fallback doodt het kind echt.
@@ -59,7 +59,7 @@ run_mod() {
     g_isnum "$budget_s" || budget_s=1500
     mb=$((budget_s / 1000)); [ "$mb" -lt 1 ] && mb=1
     [ "$mb" -gt 12 ] && mb=12
-    # uitrol 03-12: in de watch (geniced, niet tijdkritisch) nooit krapper dan 15 s — health/
+    # uitrol 03-12: in de watch (geniced, niet tijdkritisch) nooit krapper dan 15 s - health/
     # fingerprint liepen tijdens de Opera-start tegen de 1 s-grens aan (rc 2 -> strikt tellen).
     [ "$MODE" = watch ] && [ "$mb" -lt 15 ] && mb=15
     # mod.sh krijgt ALLE padvariabelen mee via env; T0 = boot-start in s
@@ -106,7 +106,7 @@ hit_module() {
 }
 # usb_off <mod> <laag>: mode=off-usb + reden (persistent). rc 0 = geschreven.
 # RONDE 2 fix (M2): alleen voor modules met een run-marker of een gewapende modus
-# (trial|proven|count|once) — een module die off/off-auto/off-user was, krijgt GEEN
+# (trial|proven|count|once) - een module die off/off-auto/off-user was, krijgt GEEN
 # off-usb (een stick zet nooit iets aan dat the owner uit had; de vorige modus staat in why).
 usb_off() {
     m=$1
@@ -133,8 +133,8 @@ usb_off() {
 if [ "$MODE" = boot ]; then
     # Uitrol 03-12: EERST wachten tot de AA-kit (aa-early.sh) klaar is. De guard draaide tegelijk
     # met de kit in het venster 11-18 s; op de CMU kostte dat de kit zijn aapa-tijdsgrens (7 s).
-    # De kit start de shim al vóór zijn eigen werk (aa-early r.65), dus zonder wachten botsen ze.
-    # Vóór start_watchdog: de wachttijd valt niet onder het 12 s-budget van de boot-fase.
+    # De kit start de shim al voor zijn eigen werk (aa-early r.65), dus zonder wachten botsen ze.
+    # Voor start_watchdog: de wachttijd valt niet onder het 12 s-budget van de boot-fase.
     g_wait_kit
     start_watchdog
     g_upd_cs; g_upd
@@ -145,14 +145,14 @@ if [ "$MODE" = boot ]; then
     g_log "==== boot ==== guard $G_VERSION (kit: $G_KITWAIT)"
 
     # o@m W1 (2026-12-04): vlag (tranlogoend.pid) al aanwezig bij t0 < 15 s kan alleen als
-    # /var/run persistent is (verse boot: TranLogoEnd-speler start pas ~26 s, p0-meting §C1).
+    # /var/run persistent is (verse boot: TranLogoEnd-speler start pas ~26 s, p0-meting S.C1).
     # Dan wordt de vlag deze boot genegeerd (g_mount_gate -> fall back op mount_gate_max_s).
-    # Drempel 15 s: ruim boven normale guard-t0 (10–12 s), ver onder de vlag (~26 s).
+    # Drempel 15 s: ruim boven normale guard-t0 (10-12 s), ver onder de vlag (~26 s).
     # Live beforehand read-only: mount | grep -E ' /var/run| /tmp '; ls -la /var/run
     G_GATE_STALE=0
     if [ -e "$G_RUN/tranlogoend.pid" ] && [ "$T0_S" -lt 15 ]; then
         G_GATE_STALE=1
-        g_log "gate: vlag al aanwezig bij start (persistent /var/run?) @${T0_S}s — genegeerd deze boot (W1)"
+        g_log "gate: vlag al aanwezig bij start (persistent /var/run?) @${T0_S}s - genegeerd deze boot (W1)"
     fi
 
     # fase 0: globaal, alleen lezen
@@ -171,15 +171,15 @@ if [ "$MODE" = boot ]; then
     else done_ "state ongeldig (hoofd + .bak)"; fi
     [ "$src" = 2 ] && g_log "state uit .bak geladen (hoofd ongeldig)"
 
-    # modules één keer parsen (cache). LET OP: GEEN command-substitutie — de MP_* cache
+    # modules een keer parsen (cache). LET OP: GEEN command-substitutie - de MP_* cache
     # wordt in een subshell gezet en zou verdwijnen; g_load_modules zet MODS globaal.
     g_load_modules >/dev/null
     [ -n "$MODS" ] || done_ "geen geldige modules"
 
     # plan: per module wanted? (mode off/off-* = skip)
-    # RONDE 2b: exclusie uib2 <-> uiterm — als uib2 gemount wordt, mount uiterm NOOIT deze boot
+    # RONDE 2b: exclusie uib2 <-> uiterm - als uib2 gemount wordt, mount uiterm NOOIT deze boot
     # (beide claimen (een deel van) /jci/gui; de kopie van uib2 bevat de Terminal-patch al).
-    # Als uib2 UIT is of uitvalt, mount uiterm zelfstandig. Een fout in de één zet de ander
+    # Als uib2 UIT is of uitvalt, mount uiterm zelfstandig. Een fout in de een zet de ander
     # nooit uit (aparte tellers/state per module).
     WANTED=
     for e in $MODS; do
@@ -191,11 +191,11 @@ if [ "$MODE" = boot ]; then
         esac
     done
     # RONDE 2b exclusie uib2 <-> uiterm, DYNAMISCH op claims (niet op namen): twee gewapende
-    # modules wier claims overlappen (de één is een prefix van de ander, bv. /jci/gui vs
-    # /jci/gui/apps/system/js/systemApp.js) hebben één eigenaar per boot: de module met de
+    # modules wier claims overlappen (de een is een prefix van de ander, bv. /jci/gui vs
+    # /jci/gui/apps/system/js/systemApp.js) hebben een eigenaar per boot: de module met de
     # KORTSTE claim (grootste boom, dekt de ander) wint. De verliezer blijft wanted maar
     # wordt in de mount-fase overgeslagen ZOLANG de winnaar ook mount; valt de winnaar uit
-    # (niet gemount), mount de verliezer zelfstandig (fallback). Een fout/off-auto van de één
+    # (niet gemount), mount de verliezer zelfstandig (fallback). Een fout/off-auto van de een
     # verandert de state van de ander nooit (aparte tellers/state per module).
     # EXCL_WIN: spatie-gescheiden "verliezer:winnaar"-paren.
     EXCL_WIN=
@@ -219,7 +219,7 @@ if [ "$MODE" = boot ]; then
         done
     done
     # mount-volgorde: kortste claim eerst (breedste boom eerst), zodat de winnaar van een
-    # claim-conflict vóór de verliezer mount (anders bezet de verliezer het pad eerst).
+    # claim-conflict voor de verliezer mount (anders bezet de verliezer het pad eerst).
     # Insertie-sort op claim-lengte, 0 forks.
     if [ -n "$EXCL_WIN" ]; then
         _sorted=
@@ -253,7 +253,7 @@ if [ "$MODE" = boot ]; then
         done
     }
     [ -n "$WANTED" ] || done_ "geen module gewapend"
-    # watch-only: géén mount-pad, alleen de watch-fase starten (anders raakt de teller/mount-grens)
+    # watch-only: geen mount-pad, alleen de watch-fase starten (anders raakt de teller/mount-grens)
     if [ -n "$WATCH_ONLY" ]; then
         g_log "watch-only boot: geen mount-pad voor $WANTED"
         g_upd_cs
@@ -264,7 +264,7 @@ if [ "$MODE" = boot ]; then
         exit 0
     fi
 
-    # B1: maxfail/maxshort-controle VÓÓR de mount (boot-fase; state is hier geladen)
+    # B1: maxfail/maxshort-controle VOOR de mount (boot-fase; state is hier geladen)
     boot_maxfail_check() {   # $1=mod -> rc 0 = ok (mount mag), 1 = skip (off-auto geschreven)
         m=$1
         g_state_getg "$m" mode; st=$SG
@@ -297,11 +297,11 @@ if [ "$MODE" = boot ]; then
         return 0
     }
 
-    # ---- fase 1: per module ÉÉN strikt pad: teller -> mount -> verify -----------------------
+    # ---- fase 1: per module EEN strikt pad: teller -> mount -> verify -----------------------
     # mount-grens: uptime <= mount_deadline_s (Fable: UI 20 s; Opera wacht niet, F7).
-    # RONDE 2b (proccount): de teller-write is GEBATCHT — alle gewapende modules krijgen hun
-    # teller in memory (fail+1 / short+1 / once->off / count--) en er gaat ÉÉN g_write_state
-    # heen vóór de eerste mount (B1: durable + teruggelezen vóór mount). Een module die
+    # RONDE 2b (proccount): de teller-write is GEBATCHT - alle gewapende modules krijgen hun
+    # teller in memory (fail+1 / short+1 / once->off / count--) en er gaat EEN g_write_state
+    # heen voor de eerste mount (B1: durable + teruggelezen voor mount). Een module die
     # uiteindelijk niet mount, krijgt de teller in memory terug; de eind-write persist.
     BUMP_OK=0
     for m in $WANTED; do
@@ -312,7 +312,7 @@ if [ "$MODE" = boot ]; then
         g_upd
         g_log "[$m] pad start (mode=$st up=$G_UP s)"
         case "$st" in
-            once)   g_state_set "$m" mode off ;;                                   # once UIT vóór de mount (top-5 #5c)
+            once)   g_state_set "$m" mode off ;;                                   # once UIT voor de mount (top-5 #5c)
             count)  eval "n=\${ST_mod_${_san}_count_n:-}"; g_isnum "$n" || n=1
                     if [ "$n" -gt 1 ]; then g_state_set "$m" count_n $((n - 1))
                     else g_state_set "$m" mode off; fi ;;
@@ -322,7 +322,7 @@ if [ "$MODE" = boot ]; then
                     g_state_set "$m" short $((s + 1)) ;;
         esac
     done
-    # B1: één durable schrijfactie voor ALLE tellers, vóór de eerste mount
+    # B1: een durable schrijfactie voor ALLE tellers, voor de eerste mount
     if g_write_state; then
         g_log "teller geschreven+teruggelezen (alle modules)"
         g_log "teller geschreven"   # expliciete markerregel (tests asserten hierop)
@@ -340,22 +340,22 @@ if [ "$MODE" = boot ]; then
         eval "st=\${ST_mod_${_san}_mode:-}"
         # B1: zonder succesvolle gebatchte teller-write mount NIHAND (fail-open)
         [ "$BUMP_OK" = 1 ] || { g_log "[$m] bump fail -> blocked, NIET gemount"; continue; }
-        # B1-doorcheck ná de teller: fail>=maxfail (nu na de bump) -> off-auto, NIET mounten
+        # B1-doorcheck na de teller: fail>=maxfail (nu na de bump) -> off-auto, NIET mounten
         boot_maxfail_check "$m" || { g_log "[$m] maxfail na teller -> off-auto, niet gemount"; continue; }
 
         # RONDE 2b exclusie: deze module is verliezer van een claim-conflict EN de winnaar
-        # is deze boot WEL gemount -> overslaan (één eigenaar van het claim-pad per boot).
+        # is deze boot WEL gemount -> overslaan (een eigenaar van het claim-pad per boot).
         skip=
         for pair in $EXCL_WIN; do
             loser=${pair%%:*}; winner=${pair#*:}
             [ "$loser" = "$m" ] || continue
             if g_is_run "$winner"; then
-                skip=1; g_log "[$m] exclusie: $winner gemount -> $m overgeslagen (claim-conflict, één eigenaar)"
+                skip=1; g_log "[$m] exclusie: $winner gemount -> $m overgeslagen (claim-conflict, een eigenaar)"
             fi
         done
         if [ "$skip" = 1 ]; then
             # RONDE 2 fix (M1): exclusie-skip zet de teller TERUG (niet gemount = niet
-            # geteld, kit m3) — anders loopt fail op bij elke gezonde boot van de winnaar
+            # geteld, kit m3) - anders loopt fail op bij elke gezonde boot van de winnaar
             # en staat de verliezer na 3 boots ten onrechte op off-auto (fallback weg).
             case "$st" in
                 trial)  g_state_getg "$m" fail; f=$SG; g_isnum "$f" && [ "$f" -gt 0 ] && g_state_set "$m" fail $((f - 1)) ;;
@@ -365,19 +365,19 @@ if [ "$MODE" = boot ]; then
         fi
 
         # (b) mount-grens: ZONDER mount_gate alleen de oude mount_deadline_s.
-        # mount_gate=intro (Fable §B3, o@m W2 2026-12-04): de gate-toets staat DIRECT vóór
+        # mount_gate=intro (Fable S.B3, o@m W2 2026-12-04): de gate-toets staat DIRECT voor
         # de mount (niet hier), omdat check+mount ~8 s kosten en anders systemApp.js al geladen
         # kan zijn. Hier alleen het fallback-pad voor modules zonder gate.
         eval "gate=\${MP_${_san}_mount_gate:-}"
         if [ "$gate" = intro ]; then
-            : # gate-toets gebeurt direct vóór run_mod mount (hieronder)
+            : # gate-toets gebeurt direct voor run_mod mount (hieronder)
         else
         eval "dl=\${MP_${_san}_mount_deadline_s:-}"; g_isnum "$dl" || dl=20
         g_upd; up=$G_UP
         if [ "$up" -gt "$dl" ]; then
             g_log "[$m] uptime ${up}s > mount_deadline_s ${dl}s -> blocked (mount-grens)"
             BOOTLINE="$BOOTLINE $m=deadline"
-            # teller terug (module mount deze boot niet; kit m3) — in memory; eind-write dekt het
+            # teller terug (module mount deze boot niet; kit m3) - in memory; eind-write dekt het
             case "$st" in
                 trial)  g_state_getg "$m" fail; f=$SG; g_isnum "$f" && [ "$f" -gt 0 ] && g_state_set "$m" fail $((f - 1)) ;;
                 proven) g_state_getg "$m" short; s=$SG; g_isnum "$s" && [ "$s" -gt 0 ] && g_state_set "$m" short $((s - 1)) ;;
@@ -389,7 +389,7 @@ if [ "$MODE" = boot ]; then
         # (c) check + claim-bezet + mount + verify
         # RONDE 2b (owner decision 2026-12-03): GEEN manifest/md5 per boot. Integriteit checkt
         # alleen guard-install.sh / guard-status.sh arm|verify. Een kapot module-bestand wordt
-        # door de crash-teller (teller vóór mount + oordeel in de watch) gevangen.
+        # door de crash-teller (teller voor mount + oordeel in de watch) gevangen.
         run_mod "$m" check || { g_log "[$m] check faalt -> blocked"; BOOTLINE="$BOOTLINE $m=checkfail"
             # RONDE 2 fix (M1): checkfail zet de teller TERUG (niet gemount = niet geteld)
             case "$st" in
@@ -412,12 +412,12 @@ if [ "$MODE" = boot ]; then
                 esac
                 continue; fi
         fi
-        # o@m W2 (2026-12-04): gate-toets direct vóór de mount-aanroep (na run_mod check
-        # en claim-bezet), niet eerder — check+mount kosten samen ~8 s en anders kan
+        # o@m W2 (2026-12-04): gate-toets direct voor de mount-aanroep (na run_mod check
+        # en claim-bezet), niet eerder - check+mount kosten samen ~8 s en anders kan
         # systemApp.js al geladen zijn. Voor ALLE modules met mount_gate=intro (splash,
         # splashloop, uib2, uiterm): de start van de speler (splashloop) staat dus even
-        # later in de boot dan de mount van de andere modules, maar nog steeds vóór de
-        # intro (~26 s) — splashloop houdt zijn eigen loop_start_max_s=20 als harde grens.
+        # later in de boot dan de mount van de andere modules, maar nog steeds voor de
+        # intro (~26 s) - splashloop houdt zijn eigen loop_start_max_s=20 als harde grens.
         if [ "$gate" = intro ]; then
             g_mount_gate "$m" || {
                 g_log "[$m] mount_gate=intro geweigerd ($G_GATE_WHY) -> blocked, GEEN fail++"
@@ -447,7 +447,7 @@ if [ "$MODE" = boot ]; then
                 else g_log "[$m] mount/verify rc=2 (actief, niet teruggedraaid) -> strikt geteld"; BOOTLINE="$BOOTLINE $m=rc2"; fi ;;
             *) g_log "[$m] mount/verify rc=$mrc -> niet gemount"; BOOTLINE="$BOOTLINE $m=blocked" ;;
         esac
-        # rc!=0 (en !=2): teller terug (niet gemount; kit m3) — in memory
+        # rc!=0 (en !=2): teller terug (niet gemount; kit m3) - in memory
         if [ "$mrc" != 0 ] && [ "$mrc" != 2 ]; then
             case "$st" in
                 trial)  g_state_getg "$m" fail; f=$SG; g_isnum "$f" && [ "$f" -gt 0 ] && g_state_set "$m" fail $((f - 1)) ;;
@@ -464,7 +464,7 @@ if [ "$MODE" = boot ]; then
     g_boots_line "$BOOTLINE"
     g_log "boot-fase klaar @$G_UPCS: $BOOTLINE"
 
-    # harnas: géén achtergrond-watch starten (run-bb119-tests.sh/inner.sh draait watch expliciet)
+    # harnas: geen achtergrond-watch starten (run-bb119-tests.sh/inner.sh draait watch expliciet)
     [ -n "${G_HARNESS:-}" ] || g_start_bg_nice $G_SH "$G_ROOT/guard.sh" watch   # uitrol 03-12: G_LIB is op de CMU leeg -> pad was /guard.sh -> watch startte nooit
     kill_watchdog
     exit 0
@@ -486,7 +486,7 @@ verdict_healthy() {
     run_mod "$m" fingerprint > "$G_TMP/fp.$$" 2>/dev/null; read -r fp < "$G_TMP/fp.$$" 2>/dev/null
     # 2026-12-04: run-fp en state-fp moeten in HETZELFDE formaat vergeleken worden.
     # g_mark_run/g_state_set sanitizen beide (max 64 tekens), maar de ruwe run-fp hier nog
-    # niet — sanitizeeer hem hier zodat de vergelijking met de state-fp klopt (anders matcht
+    # niet - sanitizeeer hem hier zodat de vergelijking met de state-fp klopt (anders matcht
     # een 72-tekens fp nooit en raakt een module nooit proven).
     g_sanitize_waarde_g "$fp"; fp=$SV
     g_san_g "$m"; _san=$G_SAN
@@ -511,8 +511,8 @@ verdict_healthy() {
     else
         # B3: fp wisselt -> vastleggen op de werkelijke set; proven -> trial
         # 2026-12-04 (state-verlies, 32-state-verlies.txt): fp wordt via g_state_set
-        # gesanitizerd weggeschreven (guard-lib.sh) — een fp met verboden tekens kan zo NOOIT
-        # een ongeldige state maken. Log wél als de fp afdwaalt van het geldige formaat.
+        # gesanitizerd weggeschreven (guard-lib.sh) - een fp met verboden tekens kan zo NOOIT
+        # een ongeldige state maken. Log wel als de fp afdwaalt van het geldige formaat.
         case "$fp" in *[!a-z0-9._+:-]*|"") g_log "[$m] fp ongeldig formaat -> gesanitizerd weggeschreven (run=[$fp])" ;; esac
         g_state_set "$m" fp "$fp"
         g_state_set "$m" healthy 1
@@ -591,7 +591,7 @@ if [ "$MODE" = watch ]; then
     MAXW=$G_CONF_MAXWATCH_S
     l3_done=0
     it=0
-    mkdir -p "$G_TMP/verdict" 2>/dev/null   # B2: één oordeel per module per boot
+    mkdir -p "$G_TMP/verdict" 2>/dev/null   # B2: een oordeel per module per boot
     while :; do
         g_upd; t=$G_UP
         [ "$t" -lt "$MAXW" ] || break
@@ -603,9 +603,9 @@ if [ "$MODE" = watch ]; then
         if [ "$hrc" = 1 ]; then
             g_log "watch: stick in systeem-mounts: $hits @${t}s"
             # RONDE 2b punt 3: AA-OFF (of OEMPLUS-OFF = "all") zet OOK de kit-marker
-            # /data_persist/dev/aa/DISABLE, zodat kit 3.1 aa-early.sh de AA-patch óók uitzet
+            # /data_persist/dev/aa/DISABLE, zodat kit 3.1 aa-early.sh de AA-patch ook uitzet
             # (AA blijft op kit 3.1; de guard beheert alleen de UI, maar de stick is de
-            # noodgreep voor álle mods). Teruggelezen vóórdat de vlag als gezet telt.
+            # noodgreep voor alle mods). Teruggelezen voordat de vlag als gezet telt.
             case " $hits " in
                 *" all "*|*" aa "*)
                     _aa=${G_AA_DIR:-/data_persist/dev/aa}
@@ -651,7 +651,7 @@ if [ "$MODE" = watch ]; then
                 }
             fi
         fi
-        # ON-bestanden heffen off-usb op (OFF wint als beide aanwezig — hier: alleen als geen OFF-hit)
+        # ON-bestanden heffen off-usb op (OFF wint als beide aanwezig - hier: alleen als geen OFF-hit)
         if [ "$hrc" != 1 ]; then
             ons=$(g_stick_on_in_system_mounts) && orc=0 || orc=1
             # RONDE 2 fix (M2): ON-stick heft alleen off-usb op als de why met 'stick-'
@@ -668,11 +668,11 @@ if [ "$MODE" = watch ]; then
                 done
             fi
         fi
-        # RONDE 2 fix (B2): inetd voor het Terminal-item (127.0.0.1:9997) — de stock
+        # RONDE 2 fix (B2): inetd voor het Terminal-item (127.0.0.1:9997) - de stock
         # gui-early startte die na 20 s, na de shim-wissel deed niemand het meer.
-        # Eén keer per boot zodra t >= 20 en uiterm óf uib2 gemount is; uiterm is
-        # eigenaar van de inetd-logica (ook als uib2 gemount is — de B2-kopie
-        # bevat de Terminal-patch al, maar de listener moet er wél zijn).
+        # Een keer per boot zodra t >= 20 en uiterm of uib2 gemount is; uiterm is
+        # eigenaar van de inetd-logica (ook als uib2 gemount is - de B2-kopie
+        # bevat de Terminal-patch al, maar de listener moet er wel zijn).
         if [ ! -e "$G_TMP/inetd" ] && [ "$t" -ge 20 ]; then
             if g_is_run uiterm || g_is_run uib2; then
                 udir=$(g_mod_dir uiterm)
@@ -686,7 +686,7 @@ if [ "$MODE" = watch ]; then
                     G_LOG="$G_LOG"; export G_LOG
                     MODNAME=uiterm; export MODNAME
                     T0="$t"; export T0
-                    # uitrol 03-12: NIET via g_run_timed — onder nice 19 tijdens de Opera-start werd
+                    # uitrol 03-12: NIET via g_run_timed - onder nice 19 tijdens de Opera-start werd
                     # de 3 s-timeout altijd geraakt (rc 143, inetd nooit gestart). start_inetd zelf
                     # blokkeert niet (inetd gaat via setsid op de achtergrond), dus losgekoppeld starten.
                     g_start_bg $G_SH "$udir/mod.sh" start_inetd
@@ -695,7 +695,7 @@ if [ "$MODE" = watch ]; then
                 fi
             fi
         fi
-        # gezond-oordeel per gemounte module — B2: max ÉÉN oordeel per module per boot
+        # gezond-oordeel per gemounte module - B2: max EEN oordeel per module per boot
         for m in "$G_RUN_DIR"/*; do m=${m##*/}; [ -e "$G_RUN_DIR/$m" ] || continue
             [ -e "$G_TMP/verdict/$m" ] && continue
             g_san_g "$m"; eval "ha=\${MP_${G_SAN}_health_at:-}"; g_isnum "$ha" || ha=180

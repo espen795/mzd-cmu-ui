@@ -89,7 +89,7 @@ def mirror_pts(P):
 
 
 def paths():
-    """Lijst (stroke, [dichte polylines in ref-coordinaten]) — links en gespiegeld rechts."""
+    """Lijst (stroke, [dichte polylines in ref-coordinaten]) - links en gespiegeld rechts."""
     res = []
     for s in STROKES:
         if s["kind"] == "lens":

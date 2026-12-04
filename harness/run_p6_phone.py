@@ -319,7 +319,7 @@ def main():
     # populateer de dialog zoals _populateDialogCtrl dat doet (contact + placeholder-foto)
     h.ev("""(function(){ var a = framework.getAppInstance('phone'); var t = a._currentContextTemplate;
         if (t && t.dialog3Ctrl) t.dialog3Ctrl._setDialogConfig({contentStyle:'style04', text1:'Test Contact',
-          text2:'Mobiel +31 6 00000000', imagePath1:'common/images/icons/IcnContactImagePlaceholder_Active.png'}); })()""")
+          text2:'Mobiel 555-0100', imagePath1:'common/images/icons/IcnContactImagePlaceholder_Active.png'}); })()""")
     p.wait_for_timeout(400)
     on = h.ev(DLG_JS)
     p.screenshot(path=os.path.join(SHOTS, "p6-incoming-aan.png"))
@@ -411,7 +411,7 @@ def main():
     hide_panel(h)
     h.ev("""(function(){ var a = framework.getAppInstance('phone'); var t = a._currentContextTemplate;
         if (t && t.dialog3Ctrl) t.dialog3Ctrl._setDialogConfig({contentStyle:'style04', text1:'Second Contact',
-          text2:'Werk +31 20 0000000', imagePath1:'common/images/icons/IcnContactImagePlaceholder_Inactive.png'}); })()""")
+          text2:'Werk 555-0200', imagePath1:'common/images/icons/IcnContactImagePlaceholder_Inactive.png'}); })()""")
     p.wait_for_timeout(400)
     cw = h.ev(DLG_JS)
     p.screenshot(path=os.path.join(SHOTS, "p6-callwaiting-aan.png"))
@@ -450,7 +450,7 @@ def main():
     # contact-data zoals de app ze zet (placeholder, want geen imagePath)
     h.ev("""(function(){ var a = framework.getAppInstance('phone'); var t = a._currentContextTemplate;
         if (t && t.inCall2Ctrl) { t.inCall2Ctrl.setContact1Config({isActive: true, contactName: 'Test Contact',
-          phoneNumber: '+31 6 00000000', phoneType: 'Mobiel'}); t.inCall2Ctrl.setContact1ElapsedTime(83); } })()""")
+          phoneNumber: '555-0100', phoneType: 'Mobiel'}); t.inCall2Ctrl.setContact1ElapsedTime(83); } })()""")
     p.wait_for_timeout(500)
     ic_on = h.ev(INCALL_JS)
     p.screenshot(path=os.path.join(SHOTS, "p6-activecall-aan.png"))
@@ -502,8 +502,8 @@ def main():
     goto(h, "phone", "ActiveCall1", 3200)
     hide_panel(h)
     h.ev("""(function(){ var a = framework.getAppInstance('phone'); var t = a._currentContextTemplate;
-        if (t && t.inCall2Ctrl) { t.inCall2Ctrl.setContact1Config({isActive: true, contactName: 'Test Contact', phoneNumber: '+31 6 0'});
-          t.inCall2Ctrl.setContact2Config({isActive: false, contactName: 'Second Contact', phoneNumber: '+31 20 0'}); } })()""")
+        if (t && t.inCall2Ctrl) { t.inCall2Ctrl.setContact1Config({isActive: true, contactName: 'Test Contact', phoneNumber: '555-0000'});
+          t.inCall2Ctrl.setContact2Config({isActive: false, contactName: 'Second Contact', phoneNumber: '555-0200'}); } })()""")
     p.wait_for_timeout(500)
     ic4 = h.ev(INCALL_JS)
     p.screenshot(path=os.path.join(SHOTS, "p6-activecall1-aan.png"))

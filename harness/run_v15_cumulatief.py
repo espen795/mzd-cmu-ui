@@ -13,7 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 B2H = os.path.join(os.path.dirname(os.path.abspath(__file__)), "lib")
 sys.path.insert(0, B2H)
 import hlib
-# currentStyle-shim (Presto-heritage) zodat álle controls in Chromium laden; geen productiecode.
+# currentStyle-shim (Presto-heritage) zodat alle controls in Chromium laden; geen productiecode.
 hlib.SHIM += ("\nObject.defineProperty(Element.prototype, 'currentStyle', { configurable: true,"
               " get: function(){ return getComputedStyle(this); } });\n")
 from hlib import Harness

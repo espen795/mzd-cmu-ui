@@ -152,7 +152,7 @@ def run_imageset(imageset, tag):
     hide_panel(h)
     h.ev("""(function(){ var a = framework.getAppInstance('phone'); var t = a._currentContextTemplate;
         if (t && t.dialog3Ctrl) t.dialog3Ctrl._setDialogConfig({contentStyle:'style04', text1:'Test Contact',
-          text2:'Mobiel +31 6 00000000', imagePath1:'common/images/icons/IcnContactImagePlaceholder_Active.png'}); })()""")
+          text2:'Mobiel 555-0100', imagePath1:'common/images/icons/IcnContactImagePlaceholder_Active.png'}); })()""")
     p.wait_for_timeout(500)
     d = h.ev(DLG_JS)
     p.screenshot(path=os.path.join(SHOTS, "a11-incoming-%s.png" % tag))
@@ -166,7 +166,7 @@ def run_imageset(imageset, tag):
     hide_panel(h)
     h.ev("""(function(){ var a = framework.getAppInstance('phone'); var t = a._currentContextTemplate;
         if (t && t.inCall2Ctrl) { t.inCall2Ctrl.setContact1Config({isActive: true, contactName: 'Test Contact',
-          phoneNumber: '+31 6 00000000', phoneType: 'Mobiel'}); t.inCall2Ctrl.setContact1ElapsedTime(83); } })()""")
+          phoneNumber: '555-0100', phoneType: 'Mobiel'}); t.inCall2Ctrl.setContact1ElapsedTime(83); } })()""")
     p.wait_for_timeout(600)
     ic = h.ev(INCALL_JS)
     p.screenshot(path=os.path.join(SHOTS, "a11-active-%s.png" % tag))
