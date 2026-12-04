@@ -27,3 +27,11 @@ settings.conf
 # own neutral placeholder photo (no brand logo) is needed for the build
 !overlay-src/common/oemplusb2/images/B2EcoCarPhoto_B.jpg
 harness/RESULTS*.json
+# splash: user-derived factory frames/m plano never committed; the finished renders in splash/out/ ARE shipped
+splash/ref/
+stock/splash/
+# guard: uib2 overlay payload is built per user at bundle time
+!guard/cmu/modules/uib2/payload/README.txt
+guard/cmu/modules/uib2/payload/overlay/
+# guard test roots
+/tmp/guardv2-bb119/
